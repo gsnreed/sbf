@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zwei grüne Lichter nebeneinander vor einer Schleuse. Frage 30, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350">
+  <circle cx="170" cy="175" r="155" fill="#3CB54A" stroke="#2B2B2B" stroke-width="14"/>
+  <circle cx="670" cy="175" r="155" fill="#3CB54A" stroke="#2B2B2B" stroke-width="14"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zwei rote Lichter nebeneinander: Brücke, Sperrwerk oder Schleuse geschlossen. Frage 28, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+  <circle cx="165" cy="180" r="155" fill="#E3142A" stroke="#2B2B2B" stroke-width="14"/>
+  <circle cx="655" cy="180" r="155" fill="#E3142A" stroke="#2B2B2B" stroke-width="14"/>
+</svg>

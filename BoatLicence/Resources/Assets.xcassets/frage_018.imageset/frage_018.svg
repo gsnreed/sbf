@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen A.4: Begegnungsverbot. Frage 18, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect x="0" y="0" width="600" height="900" fill="#D9141E"/>
+  <rect x="90" y="90" width="420" height="720" fill="#FFFFFF"/>
+  <polygon points="32.1,90 147.9,90 567.9,810 452.1,810" fill="#D9141E"/>
+  <path d="M225,790 L315,620 L250,620 L250,195 A25,25 0 0 0 200,195 L200,620 L135,620 Z" fill="#000000"/>
+  <path d="M400,175 L490,345 L425,345 L425,765 A25,25 0 0 1 375,765 L375,345 L310,345 Z" fill="#000000"/>
+</svg>

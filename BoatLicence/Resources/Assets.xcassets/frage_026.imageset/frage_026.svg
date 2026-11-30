@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen E.11: Ende einer Gebots- oder Verbotsstrecke. Frage 26, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect x="0" y="0" width="600" height="900" fill="#0F4DBC"/>
+  <polygon points="0,0 46,0 600,831 600,900 554,900 0,69" fill="#FFFFFF"/>
+</svg>

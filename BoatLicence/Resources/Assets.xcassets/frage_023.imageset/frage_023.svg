@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen A.7 Festmacheverbot und A.5 Liegeverbot. Frage 23, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="600" viewBox="0 0 1260 600">
+  <rect x="0" y="0" width="600" height="600" fill="#D9141E"/>
+  <rect x="90" y="90" width="420" height="420" fill="#FFFFFF"/>
+  <polygon points="19.3,90 160.7,90 580.7,510 439.3,510" fill="#D9141E"/>
+  <rect x="90" y="455" width="390" height="55" fill="#000000"/>
+  <polygon points="232,340 368,340 392,456 208,456" fill="#000000"/>
+  <rect x="245" y="265" width="110" height="80" fill="#000000"/>
+  <path d="M190,280 L190,215 Q190,160 300,160 Q410,160 410,215 L410,280 Z" fill="#000000"/>
+  <polygon points="130,282 505,318 505,353 130,317" fill="#000000"/>
+  <g transform="translate(660,0)">
+    <rect x="0" y="0" width="600" height="600" fill="#D9141E"/>
+    <rect x="90" y="90" width="420" height="420" fill="#FFFFFF"/>
+    <polygon points="19.3,90 160.7,90 580.7,510 439.3,510" fill="#D9141E"/>
+    <rect x="190" y="160" width="72" height="300" fill="#000000"/>
+    <path d="M226,196 L352,196 A74,74 0 0 1 352,344 L226,344" fill="none" stroke="#000000" stroke-width="72"/>
+  </g>
+</svg>

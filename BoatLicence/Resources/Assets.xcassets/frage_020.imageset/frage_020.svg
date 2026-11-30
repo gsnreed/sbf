@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen: Mindestabstand in Metern (40 m). Frage 20, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect x="0" y="0" width="900" height="600" fill="#D9141E"/>
+  <rect x="90" y="90" width="720" height="420" fill="#FFFFFF"/>
+  <polygon points="435,90 810,90 810,510 435,510 235,300" fill="#000000"/>
+  <path d="M545,445 L545,155 L460,335 L578,335" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="miter"/>
+  <rect x="628" y="157" width="140" height="286" rx="70" ry="70" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+</svg>
