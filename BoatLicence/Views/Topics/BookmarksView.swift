@@ -9,9 +9,9 @@ struct BookmarksView: View {
         Group {
             if bookmarked.isEmpty {
                 ContentUnavailableView(
-                    "No Bookmarks Yet",
+                    "Noch keine Fragen gemerkt",
                     systemImage: "bookmark",
-                    description: Text("Tap the bookmark icon while answering a question to save it here.")
+                    description: Text("Tippe beim Beantworten auf das Lesezeichen-Symbol, um eine Frage hier zu speichern.")
                 )
             } else {
                 List {
@@ -19,14 +19,14 @@ struct BookmarksView: View {
                         Button {
                             model.startSession(.bookmarks)
                         } label: {
-                            Label("Practise \(bookmarked.count) bookmarked", systemImage: "play.fill")
+                            Label("Merkliste üben (\(bookmarked.count))", systemImage: "play.fill")
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
                     }
 
-                    Section("Saved questions") {
+                    Section("Gemerkte Fragen") {
                         ForEach(bookmarked) { question in
                             Button {
                                 model.startSession(.bookmarks, startingAt: question.id)
@@ -42,7 +42,7 @@ struct BookmarksView: View {
                                 Button(role: .destructive) {
                                     model.progress.toggleBookmark(question.id)
                                 } label: {
-                                    Label("Remove", systemImage: "bookmark.slash")
+                                    Label("Entfernen", systemImage: "bookmark.slash")
                                 }
                             }
                         }
@@ -52,6 +52,6 @@ struct BookmarksView: View {
             }
         }
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle("Bookmarks")
+        .navigationTitle("Merkliste")
     }
 }

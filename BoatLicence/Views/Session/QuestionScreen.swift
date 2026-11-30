@@ -50,18 +50,18 @@ struct QuestionScreen: View {
             guard newValue != nil else { return }
             celebrate()
         }
-        .confirmationDialog("Leave this session?", isPresented: $showExitDialog, titleVisibility: .visible) {
-            Button("Leave – resume later") {
+        .confirmationDialog("Lernrunde verlassen?", isPresented: $showExitDialog, titleVisibility: .visible) {
+            Button("Verlassen – später fortsetzen") {
                 model.closeSession()
             }
             if session.answeredCount > 0 {
-                Button("End session & show summary") {
+                Button("Runde beenden & Auswertung zeigen") {
                     session.finish()
                 }
             }
-            Button("Keep practising", role: .cancel) {}
+            Button("Weiter üben", role: .cancel) {}
         } message: {
-            Text("Your answers are already saved. You can continue this session from the home screen.")
+            Text("Deine Antworten sind bereits gespeichert. Du kannst die Lernrunde auf dem Startbildschirm fortsetzen.")
         }
     }
 
@@ -88,7 +88,7 @@ struct QuestionScreen: View {
                         .background(Theme.card, in: Circle())
                         .overlay(Circle().strokeBorder(Theme.cardBorder))
                 }
-                .accessibilityLabel("Exit session")
+                .accessibilityLabel("Lernrunde verlassen")
 
                 Spacer()
 
@@ -103,7 +103,7 @@ struct QuestionScreen: View {
                         .contentTransition(.numericText())
                 }
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("Question \(session.position) of \(session.count)")
+                .accessibilityLabel("Frage \(session.position) von \(session.count)")
 
                 Spacer()
 
@@ -134,7 +134,7 @@ struct QuestionScreen: View {
                     .overlay(Circle().strokeBorder(Theme.cardBorder))
                     .symbolEffect(.bounce, value: isBookmarked)
             }
-            .accessibilityLabel(isBookmarked ? "Remove bookmark" : "Bookmark question")
+            .accessibilityLabel(isBookmarked ? "Von der Merkliste entfernen" : "Frage merken")
         }
     }
 
@@ -147,14 +147,14 @@ struct QuestionScreen: View {
             }
             .buttonStyle(SecondaryButtonStyle())
             .disabled(!session.canGoBack)
-            .accessibilityLabel("Previous question")
+            .accessibilityLabel("Vorherige Frage")
 
             if session.isCurrentAnswered {
                 Button {
                     session.goToNext()
                 } label: {
                     Label(
-                        session.isLastQuestion ? "Finish" : "Next question",
+                        session.isLastQuestion ? "Beenden" : "Nächste Frage",
                         systemImage: session.isLastQuestion ? "flag.checkered" : "arrow.right"
                     )
                 }
@@ -163,7 +163,7 @@ struct QuestionScreen: View {
                 Button {
                     session.goToNext()
                 } label: {
-                    Text(session.isLastQuestion ? "Skip & finish" : "Skip")
+                    Text(session.isLastQuestion ? "Überspringen & beenden" : "Überspringen")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SecondaryButtonStyle())
@@ -202,7 +202,7 @@ struct QuestionContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
-                Chip(text: "No. \(question.number)", systemImage: "number")
+                Chip(text: "Nr. \(question.number)", systemImage: "number")
                 Chip(text: question.topic, systemImage: Theme.icon(forTopic: question.topic), tint: Theme.ocean)
                 Spacer(minLength: 0)
                 BinBadge(bin: currentBin)
@@ -297,7 +297,7 @@ struct AnswerButton: View {
             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(PressableCardStyle())
-        .accessibilityLabel("Answer \(letter): \(text)")
+        .accessibilityLabel("Antwort \(letter): \(text)")
         .accessibilityValue(accessibilityValue)
     }
 
@@ -358,8 +358,8 @@ struct AnswerButton: View {
     private var accessibilityValue: String {
         switch state {
         case .idle: return ""
-        case .correct(let wasSelected): return wasSelected ? "Your answer, correct" : "Correct answer"
-        case .incorrect: return "Your answer, incorrect"
+        case .correct(let wasSelected): return wasSelected ? "Deine Antwort, richtig" : "Richtige Antwort"
+        case .incorrect: return "Deine Antwort, falsch"
         case .dimmed: return ""
         }
     }
@@ -376,7 +376,7 @@ struct FeedbackCard: View {
                     .font(.title2)
                     .foregroundStyle(answer.wasCorrect ? Theme.correct : Theme.wrong)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(answer.wasCorrect ? "Correct!" : "Not quite")
+                    Text(answer.wasCorrect ? "Richtig!" : "Leider falsch")
                         .font(.headline)
                         .foregroundStyle(Theme.primaryText)
                     Text(binChangeText)
@@ -405,11 +405,11 @@ struct FeedbackCard: View {
 
     private var binChangeText: String {
         if answer.previousBin == answer.newBin {
-            return answer.newBin == .mastered ? "Still mastered – well done." : "Stays in \(answer.newBin.title)."
+            return answer.newBin == .mastered ? "Weiterhin gemeistert – sehr gut!" : "Bleibt in „\(answer.newBin.title)“."
         }
         if answer.reachedMastery {
-            return "Mastered! Correct three times in a row."
+            return "Gemeistert! Dreimal hintereinander richtig."
         }
-        return "Moved from \(answer.previousBin.title) to \(answer.newBin.title)."
+        return "Von „\(answer.previousBin.title)“ nach „\(answer.newBin.title)“ verschoben."
     }
 }

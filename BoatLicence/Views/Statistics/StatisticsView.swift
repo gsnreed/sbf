@@ -18,34 +18,34 @@ struct StatisticsView: View {
             .padding(.bottom, 24)
         }
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle("Statistics")
-        .confirmationDialog("Reset all learning progress?", isPresented: $confirmReset, titleVisibility: .visible) {
-            Button("Reset Progress", role: .destructive) {
+        .navigationTitle("Statistik")
+        .confirmationDialog("Gesamten Lernfortschritt zurücksetzen?", isPresented: $confirmReset, titleVisibility: .visible) {
+            Button("Fortschritt zurücksetzen", role: .destructive) {
                 withAnimation { model.resetProgress() }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Every question returns to Not Answered and all statistics are cleared. Bookmarks are kept. This cannot be undone.")
+            Text("Alle Fragen kommen zurück nach „Unbeantwortet“ und alle Statistiken werden gelöscht. Die Merkliste bleibt erhalten. Das kann nicht rückgängig gemacht werden.")
         }
     }
 
     private func overview(_ stats: LearningStatistics) -> some View {
         VStack(spacing: 12) {
-            SectionHeader(title: "Overview", systemImage: "gauge.with.dots.needle.67percent")
+            SectionHeader(title: "Übersicht", systemImage: "gauge.with.dots.needle.67percent")
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                StatTile(title: "Total questions", value: "\(stats.totalQuestions)", systemImage: "books.vertical.fill", tint: Theme.ocean)
-                StatTile(title: "Total attempts", value: "\(stats.totalAttempts)", systemImage: "hand.tap.fill", tint: Theme.navy)
-                StatTile(title: "Accuracy", value: stats.accuracy?.percentText ?? "–", systemImage: "target", tint: Theme.correct)
-                StatTile(title: "Overall progress", value: stats.masteryProgress.percentText, systemImage: "sailboat.fill", tint: Theme.turquoise)
-                StatTile(title: "Correct answers", value: "\(stats.totalCorrect)", systemImage: "checkmark.circle.fill", tint: Theme.correct)
-                StatTile(title: "Wrong answers", value: "\(stats.totalIncorrect)", systemImage: "xmark.circle.fill", tint: Theme.wrong)
+                StatTile(title: "Fragen gesamt", value: "\(stats.totalQuestions)", systemImage: "books.vertical.fill", tint: Theme.ocean)
+                StatTile(title: "Versuche gesamt", value: "\(stats.totalAttempts)", systemImage: "hand.tap.fill", tint: Theme.navy)
+                StatTile(title: "Trefferquote", value: stats.accuracy?.percentText ?? "–", systemImage: "target", tint: Theme.correct)
+                StatTile(title: "Gesamtfortschritt", value: stats.masteryProgress.percentText, systemImage: "sailboat.fill", tint: Theme.turquoise)
+                StatTile(title: "Richtige Antworten", value: "\(stats.totalCorrect)", systemImage: "checkmark.circle.fill", tint: Theme.correct)
+                StatTile(title: "Falsche Antworten", value: "\(stats.totalIncorrect)", systemImage: "xmark.circle.fill", tint: Theme.wrong)
             }
         }
     }
 
     private func bins(_ stats: LearningStatistics) -> some View {
         VStack(spacing: 12) {
-            SectionHeader(title: "Learning Bins", systemImage: "tray.2.fill")
+            SectionHeader(title: "Lernfächer", systemImage: "tray.2.fill")
             VStack(spacing: 14) {
                 BinDistributionBar(statistics: stats, height: 14)
                 ForEach(LearningBin.allCases) { bin in
@@ -74,7 +74,7 @@ struct StatisticsView: View {
 
     private var topics: some View {
         VStack(spacing: 12) {
-            SectionHeader(title: "By Topic", systemImage: "list.bullet.rectangle.fill")
+            SectionHeader(title: "Nach Thema", systemImage: "list.bullet.rectangle.fill")
             VStack(spacing: 0) {
                 ForEach(Array(model.topics.enumerated()), id: \.element) { index, topic in
                     let topicStats = model.statistics(forTopic: topic)
@@ -89,7 +89,7 @@ struct StatisticsView: View {
                                 .foregroundStyle(Theme.accent)
                         }
                         BinDistributionBar(statistics: topicStats, height: 8)
-                        Text("\(topicStats.answeredQuestions)/\(topicStats.totalQuestions) answered · \(topicStats.masteredQuestions) mastered · accuracy \(topicStats.accuracy?.percentText ?? "–")")
+                        Text("\(topicStats.answeredQuestions)/\(topicStats.totalQuestions) beantwortet · \(topicStats.masteredQuestions) gemeistert · Trefferquote \(topicStats.accuracy?.percentText ?? "–")")
                             .font(.caption)
                             .foregroundStyle(Theme.secondaryText)
                     }
@@ -108,7 +108,7 @@ struct StatisticsView: View {
             Button(role: .destructive) {
                 confirmReset = true
             } label: {
-                Label("Reset Progress", systemImage: "arrow.counterclockwise")
+                Label("Fortschritt zurücksetzen", systemImage: "arrow.counterclockwise")
                     .font(.headline)
                     .foregroundStyle(Theme.wrong)
                     .frame(maxWidth: .infinity)
@@ -116,7 +116,7 @@ struct StatisticsView: View {
                     .background(Theme.wrong.opacity(0.1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             if model.skippedQuestionCount > 0 {
-                Text("\(model.skippedQuestionCount) invalid entries in the question database were skipped.")
+                Text("\(model.skippedQuestionCount) ungültige Einträge in der Fragendatenbank wurden übersprungen.")
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
                     .multilineTextAlignment(.center)

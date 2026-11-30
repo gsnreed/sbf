@@ -35,7 +35,7 @@ struct BinCard: View {
                             .font(.title2.weight(.bold).monospacedDigit())
                             .foregroundStyle(Theme.primaryText)
                             .contentTransition(.numericText())
-                        Text(count == 1 ? "question" : "questions")
+                        Text(count == 1 ? "Frage" : "Fragen")
                             .font(.caption)
                             .foregroundStyle(Theme.secondaryText)
                     }
@@ -52,8 +52,8 @@ struct BinCard: View {
         }
         .buttonStyle(PressableCardStyle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(bin.title), \(count) of \(total) questions")
-        .accessibilityHint(count > 0 ? "Starts a practice session with these questions" : "This bin is empty")
+        .accessibilityLabel("\(bin.title), \(count) von \(total) Fragen")
+        .accessibilityHint(count > 0 ? "Startet eine Lernrunde mit diesen Fragen" : "Dieses Fach ist leer")
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -101,10 +101,10 @@ struct ResumeCard: View {
                 .foregroundStyle(Theme.accentGradient)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Continue where you left off")
+                Text("Weitermachen, wo du aufgehört hast")
                     .font(.headline)
                     .foregroundStyle(Theme.primaryText)
-                Text("\(saved.mode.title) · \(saved.answeredCount) of \(saved.questionIDs.count) answered")
+                Text("\(saved.mode.title) · \(saved.answeredCount) von \(saved.questionIDs.count) beantwortet")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondaryText)
                     .lineLimit(1)
@@ -115,7 +115,7 @@ struct ResumeCard: View {
             Button {
                 model.resumeSavedSession()
             } label: {
-                Text("Resume")
+                Text("Fortsetzen")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14)
@@ -131,7 +131,7 @@ struct ResumeCard: View {
                     .foregroundStyle(Theme.secondaryText)
                     .frame(width: 28, height: 28)
             }
-            .accessibilityLabel("Discard saved session")
+            .accessibilityLabel("Gespeicherte Lernrunde verwerfen")
         }
         .nauticalCard(padding: 14)
     }

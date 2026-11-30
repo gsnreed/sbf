@@ -6,7 +6,7 @@ import Foundation
 /// Optional JSON fields: `number`, `topic`, `explanation`, `image`.
 /// Missing or empty optional fields are handled gracefully when decoding.
 struct Question: Identifiable, Hashable, Codable {
-    static let defaultTopic = "General"
+    static let defaultTopic = "Allgemein"
 
     let id: String
     let number: Int

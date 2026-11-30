@@ -17,7 +17,7 @@ struct TopicQuestionsView: View {
                     Button {
                         model.startSession(.topic(topic))
                     } label: {
-                        Label("Practise all \(topicQuestions.count)", systemImage: "play.fill")
+                        Label("Alle \(topicQuestions.count) üben", systemImage: "play.fill")
                     }
                     .buttonStyle(PrimaryButtonStyle())
                 }
@@ -30,7 +30,7 @@ struct TopicQuestionsView: View {
                 ContentUnavailableView.search(text: searchText)
                     .listRowBackground(Color.clear)
             } else {
-                Section("Questions") {
+                Section("Fragen") {
                     ForEach(filtered) { question in
                         Button {
                             model.startSession(.topic(topic), startingAt: question.id)
@@ -49,6 +49,6 @@ struct TopicQuestionsView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle(topic)
-        .searchable(text: $searchText, prompt: "Number or text in \(topic)")
+        .searchable(text: $searchText, prompt: "Nummer oder Text in \(topic)")
     }
 }

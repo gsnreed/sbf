@@ -22,14 +22,14 @@ struct TopicListView: View {
                         .listRowBackground(Theme.card)
                     }
                 } footer: {
-                    Text("\(model.questions.count) questions in \(model.topics.count) topics")
+                    Text("\(model.questions.count) Fragen in \(model.topics.count) Themen")
                 }
             }
         }
         .scrollContentBackground(.hidden)
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle("Topics")
-        .searchable(text: $searchText, prompt: "Question number or text")
+        .navigationTitle("Themen")
+        .searchable(text: $searchText, prompt: "Fragennummer oder Text")
     }
 
     @ViewBuilder
@@ -39,7 +39,7 @@ struct TopicListView: View {
             ContentUnavailableView.search(text: searchText)
                 .listRowBackground(Color.clear)
         } else {
-            Section("\(results.count) \(results.count == 1 ? "result" : "results")") {
+            Section("\(results.count) Treffer") {
                 ForEach(results) { question in
                     Button {
                         model.startSession(.topic(question.topic), startingAt: question.id)
@@ -75,12 +75,12 @@ private struct TopicRow: View {
                         .font(.headline)
                         .foregroundStyle(Theme.primaryText)
                     Spacer()
-                    Text("\(statistics.totalQuestions) \(statistics.totalQuestions == 1 ? "question" : "questions")")
+                    Text("\(statistics.totalQuestions) \(statistics.totalQuestions == 1 ? "Frage" : "Fragen")")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)
                 }
                 BinDistributionBar(statistics: statistics, height: 6)
-                Text("\(statistics.masteredQuestions) mastered · \(statistics.masteryProgress.percentText) progress")
+                Text("\(statistics.masteredQuestions) gemeistert · \(statistics.masteryProgress.percentText) Fortschritt")
                     .font(.caption)
                     .foregroundStyle(Theme.secondaryText)
             }

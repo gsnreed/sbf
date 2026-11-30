@@ -1,37 +1,37 @@
-# Boat Licence – iOS Learning App
+# Bootsführerschein – iOS-Lern-App
 
-A native SwiftUI app for preparing for a boat driving licence exam. Multiple-choice questions
-are sorted automatically into five learning bins; a question counts as mastered once it has
-been answered correctly three times in a row.
+Eine native SwiftUI-App zur Vorbereitung auf die Bootsführerscheinprüfung. Multiple-Choice-Fragen
+werden automatisch in fünf Lernfächer einsortiert; eine Frage gilt als gemeistert, sobald sie
+dreimal hintereinander richtig beantwortet wurde.
 
-The original project brief is in [`boat-licence-learning-app-prompt.md`](boat-licence-learning-app-prompt.md).
+Die ursprüngliche Projektbeschreibung steht in [`boat-licence-learning-app-prompt.md`](boat-licence-learning-app-prompt.md).
 
-## Requirements
+## Voraussetzungen
 
-- Xcode 16 or newer (the project uses folder-synced groups)
-- iOS 17.0+ (iPhone, portrait), light and dark mode
-- No backend, no account, fully offline
+- Xcode 16 oder neuer (das Projekt nutzt mit dem Dateisystem synchronisierte Ordner)
+- iOS 17.0+ (iPhone, Hochformat), heller und dunkler Modus
+- Kein Server, kein Konto, funktioniert komplett offline
 
-## Getting started
+## Loslegen
 
-1. Open `BoatLicence.xcodeproj` in Xcode.
-2. Select the **BoatLicence** target → *Signing & Capabilities* and choose your team
-   (and change the bundle identifier `com.example.BoatLicence` if you like).
-3. Choose an iPhone simulator and press **⌘R** to run, **⌘U** to run the unit tests.
+1. `BoatLicence.xcodeproj` in Xcode öffnen.
+2. Im Target **BoatLicence** unter *Signing & Capabilities* das eigene Team auswählen
+   (und bei Bedarf die Bundle-ID `com.example.BoatLicence` ändern).
+3. Einen iPhone-Simulator wählen und mit **⌘R** starten, mit **⌘U** die Unit-Tests ausführen.
 
-From the command line:
+Über die Kommandozeile:
 
 ```bash
 xcodebuild test -project BoatLicence.xcodeproj -scheme BoatLicence -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
-Every file inside `BoatLicence/` and `BoatLicenceTests/` is part of its target automatically —
-just drop new files into the folders, no need to add them in Xcode.
+Alle Dateien in `BoatLicence/` und `BoatLicenceTests/` gehören automatisch zu ihrem Target –
+neue Dateien einfach in die Ordner legen, in Xcode muss nichts hinzugefügt werden.
 
-## Replacing the question database
+## Fragenkatalog austauschen
 
-The questions live in **`BoatLicence/Resources/questions.json`**. Replace that file with your own
-catalogue; nothing else needs to change.
+Die Fragen liegen in **`BoatLicence/Resources/questions.json`**. Diese Datei durch den eigenen
+Katalog ersetzen; sonst muss nichts geändert werden.
 
 ```json
 {
@@ -40,77 +40,87 @@ catalogue; nothing else needs to change.
       "id": "q001",
       "number": 1,
       "topic": "Navigation",
-      "question": "What does a red lateral buoy indicate?",
-      "answers": ["Option A", "Option B", "Option C", "Option D"],
+      "question": "Was bedeutet eine rote Lateraltonne?",
+      "answers": ["Antwort A", "Antwort B", "Antwort C", "Antwort D"],
       "correctAnswer": 0,
-      "explanation": "Optional explanation shown after answering.",
+      "explanation": "Optionale Erklärung, die nach dem Antworten angezeigt wird.",
       "image": "lateral_marks.png"
     }
   ]
 }
 ```
 
-| Field | Required | Notes |
+| Feld | Pflicht | Hinweise |
 |---|---|---|
-| `id` | yes | Unique and **stable**: learning progress is stored per `id`, so keep IDs unchanged when you edit questions. |
-| `question` | yes | Question text. |
-| `answers` | yes | Normally 4 answers. |
-| `correctAnswer` | yes | Zero-based index (0–3). |
-| `number` | no | Shown in the app and searchable. Defaults to the position in the file. |
-| `topic` | no | Defaults to "General". Topics appear in the order they first occur. |
-| `explanation` | no | `null`, `""` or a missing key all mean "no explanation". |
-| `image` | no | File name of an image, see below. `null`, `""` or missing means no image. |
+| `id` | ja | Eindeutig und **dauerhaft**: Der Lernfortschritt wird pro `id` gespeichert, daher IDs beim Überarbeiten von Fragen nicht ändern. |
+| `question` | ja | Fragetext. |
+| `answers` | ja | Normalerweise 4 Antworten. |
+| `correctAnswer` | ja | Index ab 0 (0–3). |
+| `number` | nein | Wird in der App angezeigt und ist durchsuchbar. Standard: Position in der Datei. |
+| `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
+| `explanation` | nein | `null`, `""` oder ein fehlender Schlüssel bedeuten „keine Erklärung“. |
+| `image` | nein | Dateiname eines Bildes, siehe unten. `null`, `""` oder fehlend bedeutet kein Bild. |
 
-Broken entries (missing required fields, `correctAnswer` out of range, duplicate IDs) are
-skipped rather than breaking the app; the Statistics screen shows how many were skipped.
+Fehlerhafte Einträge (fehlende Pflichtfelder, `correctAnswer` außerhalb des Bereichs, doppelte
+IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wie viele es waren.
 
-### Images
+Für Themen mit typischen Namen wie „Betonnung“, „Lichter“, „Schallsignale“, „Ausweichregeln“,
+„Navigation“, „Sicherheit“, „Wetter“, „Seemannschaft“, „Motor“ oder „Recht“ wählt die App
+automatisch ein passendes Symbol (siehe `Theme.icon(forTopic:)`).
 
-Put PNG or JPEG files into **`BoatLicence/Resources/QuestionImages/`** and reference them by
-file name in the `image` field (e.g. `"image": "north_cardinal.png"`). If a referenced image
-is missing, the question still works and shows a small "Image not available" placeholder.
-Tapping an image opens it full screen with pinch-to-zoom.
+### Bilder
 
-The three sample images and the app icon are simple placeholders generated for the demo.
+PNG- oder JPEG-Dateien in **`BoatLicence/Resources/QuestionImages/`** ablegen und im Feld `image`
+mit ihrem Dateinamen angeben (z. B. `"image": "north_cardinal.png"`). Fehlt ein angegebenes
+Bild, funktioniert die Frage trotzdem und zeigt den Hinweis „Bild nicht verfügbar“.
+Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
 
-## Learning system
+Die drei Beispielbilder und das App-Symbol sind einfache, generierte Platzhalter.
 
-| Current bin | Answer | New bin |
+## Lernsystem
+
+| Aktuelles Fach | Antwort | Neues Fach |
 |---|---|---|
-| Not Answered | Correct | 1x Correct |
-| Wrong Answered | Correct | 1x Correct |
-| 1x Correct | Correct | 2x Correct |
-| 2x Correct | Correct | 3x Correct (mastered) |
-| 3x Correct | Correct | 3x Correct |
-| any | Wrong | Wrong Answered |
+| Unbeantwortet | richtig | 1x richtig |
+| Falsch beantwortet | richtig | 1x richtig |
+| 1x richtig | richtig | 2x richtig |
+| 2x richtig | richtig | 3x richtig (gemeistert) |
+| 3x richtig | richtig | 3x richtig |
+| beliebig | falsch | Falsch beantwortet |
 
-For every question the app stores the current streak, total attempts, total correct/incorrect
-answers, the date of the last attempt and the current bin. Progress is saved as JSON in the
-app's Application Support folder after every answer.
+Pro Frage speichert die App die aktuelle Serie richtiger Antworten, die Zahl der Versuche,
+der richtigen und falschen Antworten, das Datum des letzten Versuchs und das aktuelle Fach.
+Der Fortschritt wird nach jeder Antwort als JSON im Ordner „Application Support“ der App gespeichert.
 
-## Features
+## Funktionen
 
-- **Home**: overall progress, answered count, success rate, mastered count, bin distribution
-  and one tappable card per bin.
-- **Learning modes**: by topic (with search by number or text), 1 to End, Random (no
-  repeats within a session) and practice by bin (shuffled). Empty bins show a friendly message.
-- **Question screen**: number, topic, current bin, optional image, four answers, instant
-  green/red feedback, explanation, bin change, progress bar, back, skip and exit.
-- **Extras**: bookmarks, session summary with "review mistakes", mastery animation,
-  per-topic statistics, reset with confirmation, resume an interrupted session.
+- **Startseite**: Gesamtfortschritt, Anzahl beantworteter Fragen, Erfolgsquote, gemeisterte
+  Fragen, Verteilung auf die Fächer und eine antippbare Karte pro Lernfach.
+- **Lernmodi**: nach Thema (mit Suche nach Nummer oder Text), 1 bis Ende, Zufällig (ohne
+  Wiederholung innerhalb einer Runde) und nach Lernfach (gemischt). Leere Fächer zeigen einen
+  freundlichen Hinweis.
+- **Fragebildschirm**: Nummer, Thema, aktuelles Fach, optionales Bild, vier Antworten, sofortiges
+  Feedback in Grün/Rot, Erklärung, Fachwechsel, Fortschrittsbalken, Zurück, Überspringen und Verlassen.
+- **Extras**: Merkliste, Auswertung nach jeder Runde mit „Fehler wiederholen“, Animation beim
+  Meistern einer Frage, Statistik pro Thema, Zurücksetzen mit Bestätigung, unterbrochene Runde fortsetzen.
 
-## Project structure
+Die gesamte Oberfläche ist auf Deutsch; die Entwicklungsregion des Projekts ist Deutsch, sodass
+auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen. Die Beispielfragen sind
+noch auf Englisch und werden durch den eigenen Katalog ersetzt.
+
+## Projektstruktur
 
 ```
 BoatLicence/
-  App/            App entry point and root view (session presentation, empty-bin notice)
-  Models/         Question, LearningBin, QuestionProgress, session models
-  Services/       QuestionRepository (JSON loading), ProgressStore (persistence),
+  App/            Einstiegspunkt und Root-View (Anzeige der Lernrunden, Hinweis bei leerem Fach)
+  Models/         Question, LearningBin, QuestionProgress, Modelle für Lernrunden
+  Services/       QuestionRepository (JSON laden), ProgressStore (Speicherung),
                   ProgressManager, LearningStatistics, LearningSession, AppModel
-  Theme/          Colours, waves and reusable UI components
-  Views/          Home, Topics (incl. search & bookmarks), Session, Statistics
+  Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
+  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik
   Resources/      questions.json, QuestionImages/, Assets.xcassets
-BoatLicenceTests/ Unit tests for bins, persistence, loading, modes, sessions, statistics
+BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 
-The models and services have no UI dependencies, so the learning logic is fully unit tested.
+Modelle und Services haben keine Abhängigkeit zur Oberfläche, daher ist die Lernlogik
+vollständig durch Unit-Tests abgedeckt.

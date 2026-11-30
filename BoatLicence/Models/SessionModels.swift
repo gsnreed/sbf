@@ -2,7 +2,7 @@ import Foundation
 
 /// The kind of learning session. Codable so an interrupted session can be resumed.
 enum SessionMode: Codable, Hashable {
-    /// Every question in database order ("1 to End").
+    /// Every question in database order ("1 bis Ende").
     case sequential
     /// Every question, shuffled.
     case random
@@ -17,12 +17,12 @@ enum SessionMode: Codable, Hashable {
 
     var title: String {
         switch self {
-        case .sequential: return "1 to End"
-        case .random: return "Random"
+        case .sequential: return "1 bis Ende"
+        case .random: return "Zufällig"
         case .bin(let bin): return bin.title
         case .topic(let topic): return topic
-        case .bookmarks: return "Bookmarks"
-        case .review: return "Review Mistakes"
+        case .bookmarks: return "Merkliste"
+        case .review: return "Fehler wiederholen"
         }
     }
 }
