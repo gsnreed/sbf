@@ -64,7 +64,7 @@
       "id": "sbf-005",
       "number": 5,
       "topic": "Basisfragen",
-      "question": "Wie lang ist die Dauer eines langen Tons (-)?",
+      "question": "Wie lang ist die Dauer eines langen Tons (—)?",
       "answers": [
         "Etwa 4 - 6 Sekunden.",
         "Etwa 2 - 6 Sekunden.",
@@ -229,7 +229,7 @@
       "id": "sbf-016",
       "number": 16,
       "topic": "Basisfragen",
-      "question": "Welche Bedeutung hat folgendes Schallsignal?\n(• - • - • - • - • -)",
+      "question": "Welche Bedeutung hat folgendes Schallsignal?\n(• — • — • — • — • —)",
       "answers": [
         "Bleib-weg-Signal, Gefahrenbereich sofort verlassen.",
         "Allgemeines Gefahr- und Warnsignal.",
@@ -2419,7 +2419,7 @@
       "id": "sbf-162",
       "number": 162,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— •)",
       "answers": [
         "Wenden über Steuerbord.",
         "Kursänderung über Steuerbord.",
@@ -2434,7 +2434,7 @@
       "id": "sbf-163",
       "number": 163,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- • •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— • •)",
       "answers": [
         "Wenden über Backbord.",
         "Wenden über Steuerbord.",
@@ -2449,7 +2449,7 @@
       "id": "sbf-164",
       "number": 164,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- - •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— — •)",
       "answers": [
         "Überholen an der Steuerbordseite des Vorausfahrenden.",
         "Überholen an der Backbordseite des Vorausfahrenden.",
@@ -2464,7 +2464,7 @@
       "id": "sbf-165",
       "number": 165,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- - • •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— — • •)",
       "answers": [
         "Überholen an der Backbordseite des Vorausfahrenden.",
         "Überholen an der Steuerbordseite des Vorausfahrenden.",
@@ -2479,7 +2479,7 @@
       "id": "sbf-166",
       "number": 166,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- - - •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— — — •)",
       "answers": [
         "Hafen oder Nebenwasserstraße; Ein- oder Ausfahrt mit Kursänderung nach Steuerbord.",
         "Überholen an der Backbordseite des Vorausfahrenden.",
@@ -2494,7 +2494,7 @@
       "id": "sbf-167",
       "number": 167,
       "topic": "Spezifische Fragen Binnen",
-      "question": "Was bedeutet dieses Schallsignal?\n(- - - • •)",
+      "question": "Was bedeutet dieses Schallsignal?\n(— — — • •)",
       "answers": [
         "Hafen oder Nebenwasserstraße; Ein- oder Ausfahrt mit Kursänderung nach Backbord.",
         "Überholen an der Backbordseite des Vorausfahrenden.",
