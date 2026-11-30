@@ -172,8 +172,8 @@ struct BinBadge: View {
     let bin: LearningBin
 
     var body: some View {
-        Chip(text: bin == .mastered ? "Mastered" : bin.title, systemImage: bin.systemImage, tint: bin.color)
-            .accessibilityLabel("Learning status: \(bin.title)")
+        Chip(text: bin == .mastered ? "Gemeistert" : bin.title, systemImage: bin.systemImage, tint: bin.color)
+            .accessibilityLabel("Lernstand: \(bin.title)")
     }
 }
 
@@ -233,7 +233,7 @@ struct QuestionRow: View {
             if isBookmarked {
                 Image(systemName: "bookmark.fill")
                     .foregroundStyle(Theme.sandAccent)
-                    .accessibilityLabel("Bookmarked")
+                    .accessibilityLabel("Gemerkt")
             }
         }
         .padding(.vertical, 4)

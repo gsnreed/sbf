@@ -61,8 +61,8 @@ struct QuestionImageView: View {
                         .padding(8)
                 }
                 .onTapGesture { showFullScreen = true }
-                .accessibilityLabel("Question illustration")
-                .accessibilityHint("Double-tap to enlarge")
+                .accessibilityLabel("Abbildung zur Frage")
+                .accessibilityHint("Doppeltippen zum Vergrößern")
                 .accessibilityAddTraits(.isButton)
                 .fullScreenCover(isPresented: $showFullScreen) {
                     ZoomableImageView(image: uiImage)
@@ -71,14 +71,14 @@ struct QuestionImageView: View {
             HStack(spacing: 10) {
                 Image(systemName: "photo")
                     .font(.title3)
-                Text("Image not available")
+                Text("Bild nicht verfügbar")
                     .font(.subheadline)
             }
             .foregroundStyle(Theme.secondaryText)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 18)
             .background(Theme.cardBorder.opacity(0.35), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .accessibilityLabel("The image for this question is not available")
+            .accessibilityLabel("Das Bild zu dieser Frage ist nicht verfügbar")
         }
     }
 }
@@ -121,7 +121,7 @@ private struct ZoomableImageView: View {
                     .background(.white.opacity(0.2), in: Circle())
             }
             .padding(16)
-            .accessibilityLabel("Close image")
+            .accessibilityLabel("Bild schließen")
         }
     }
 }

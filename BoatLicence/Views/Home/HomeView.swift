@@ -42,7 +42,7 @@ struct HomeView: View {
 
     private func binsSection(_ stats: LearningStatistics) -> some View {
         VStack(spacing: 12) {
-            SectionHeader(title: "Learning Bins", systemImage: "tray.2.fill")
+            SectionHeader(title: "Lernfächer", systemImage: "tray.2.fill")
             ForEach(LearningBin.allCases) { bin in
                 BinCard(bin: bin, count: stats.count(in: bin), total: stats.totalQuestions) {
                     model.startSession(.bin(bin))
@@ -53,12 +53,12 @@ struct HomeView: View {
 
     private var modesSection: some View {
         VStack(spacing: 12) {
-            SectionHeader(title: "Learning Modes", systemImage: "safari.fill")
+            SectionHeader(title: "Lernmodi", systemImage: "safari.fill")
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 NavigationLink(value: HomeRoute.topics) {
                     ModeTile(
-                        title: "By Topic",
-                        subtitle: "\(model.topics.count) topics · search",
+                        title: "Nach Thema",
+                        subtitle: "\(model.topics.count) Themen · Suche",
                         systemImage: "list.bullet.rectangle.fill",
                         tint: Theme.ocean
                     )
@@ -69,8 +69,8 @@ struct HomeView: View {
                     model.startSession(.sequential)
                 } label: {
                     ModeTile(
-                        title: "1 to End",
-                        subtitle: "All \(model.questions.count) in order",
+                        title: "1 bis Ende",
+                        subtitle: "Alle \(model.questions.count) der Reihe nach",
                         systemImage: "arrow.right.to.line",
                         tint: Theme.navy
                     )
@@ -81,8 +81,8 @@ struct HomeView: View {
                     model.startSession(.random)
                 } label: {
                     ModeTile(
-                        title: "Random",
-                        subtitle: "Shuffled, no repeats",
+                        title: "Zufällig",
+                        subtitle: "Gemischt, ohne Wiederholung",
                         systemImage: "shuffle",
                         tint: Theme.turquoise
                     )
@@ -91,8 +91,8 @@ struct HomeView: View {
 
                 NavigationLink(value: HomeRoute.bookmarks) {
                     ModeTile(
-                        title: "Bookmarks",
-                        subtitle: "\(model.progress.bookmarks.count) saved",
+                        title: "Merkliste",
+                        subtitle: "\(model.progress.bookmarks.count) gemerkt",
                         systemImage: "bookmark.fill",
                         tint: Theme.sandAccent
                     )
@@ -108,10 +108,10 @@ struct HomeView: View {
                         .frame(width: 44, height: 44)
                         .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Detailed Statistics")
+                        Text("Detaillierte Statistik")
                             .font(.headline)
                             .foregroundStyle(Theme.primaryText)
-                        Text("Progress by topic and bin")
+                        Text("Fortschritt nach Thema und Fach")
                             .font(.subheadline)
                             .foregroundStyle(Theme.secondaryText)
                     }
@@ -136,10 +136,10 @@ private struct HomeHeader: View {
         VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Label("Boat Licence", systemImage: "sailboat.fill")
+                    Label("Bootsführerschein", systemImage: "sailboat.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.sand)
-                    Text("Ready to set sail?")
+                    Text("Klar zum Ablegen?")
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(.white)
                 }
@@ -151,7 +151,7 @@ private struct HomeHeader: View {
                         .frame(width: 44, height: 44)
                         .background(.white.opacity(0.14), in: Circle())
                 }
-                .accessibilityLabel("Statistics")
+                .accessibilityLabel("Statistik")
             }
 
             HStack(spacing: 20) {
@@ -160,7 +160,7 @@ private struct HomeHeader: View {
                     VStack(spacing: 0) {
                         Text(statistics.masteryProgress.percentText)
                             .font(.title2.weight(.bold).monospacedDigit())
-                        Text("progress")
+                        Text("Fortschritt")
                             .font(.caption2)
                             .foregroundStyle(.white.opacity(0.75))
                     }
@@ -168,16 +168,16 @@ private struct HomeHeader: View {
                 }
                 .frame(width: 110, height: 110)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Overall learning progress \(statistics.masteryProgress.percentText)")
+                .accessibilityLabel("Gesamtfortschritt \(statistics.masteryProgress.percentText)")
 
                 Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 14) {
                     GridRow {
-                        HeaderStat(value: "\(statistics.totalQuestions)", label: "Questions")
-                        HeaderStat(value: "\(statistics.answeredQuestions)", label: "Answered")
+                        HeaderStat(value: "\(statistics.totalQuestions)", label: "Fragen")
+                        HeaderStat(value: "\(statistics.answeredQuestions)", label: "Beantwortet")
                     }
                     GridRow {
-                        HeaderStat(value: statistics.accuracy?.percentText ?? "–", label: "Success rate")
-                        HeaderStat(value: "\(statistics.masteredQuestions)", label: "Mastered")
+                        HeaderStat(value: statistics.accuracy?.percentText ?? "–", label: "Erfolgsquote")
+                        HeaderStat(value: "\(statistics.masteredQuestions)", label: "Gemeistert")
                     }
                 }
             }

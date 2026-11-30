@@ -17,21 +17,21 @@ enum LearningBin: Int, CaseIterable, Codable, Identifiable, Comparable {
 
     var title: String {
         switch self {
-        case .notAnswered: return "Not Answered"
-        case .wrong: return "Wrong Answered"
-        case .correct1: return "1x Correct"
-        case .correct2: return "2x Correct"
-        case .mastered: return "3x Correct"
+        case .notAnswered: return "Unbeantwortet"
+        case .wrong: return "Falsch beantwortet"
+        case .correct1: return "1x richtig"
+        case .correct2: return "2x richtig"
+        case .mastered: return "3x richtig"
         }
     }
 
     var subtitle: String {
         switch self {
-        case .notAnswered: return "Never attempted"
-        case .wrong: return "Last answer was wrong"
-        case .correct1: return "Correct once in a row"
-        case .correct2: return "Correct twice in a row"
-        case .mastered: return "Mastered"
+        case .notAnswered: return "Noch nie beantwortet"
+        case .wrong: return "Letzte Antwort war falsch"
+        case .correct1: return "Einmal in Folge richtig"
+        case .correct2: return "Zweimal in Folge richtig"
+        case .mastered: return "Gemeistert"
         }
     }
 

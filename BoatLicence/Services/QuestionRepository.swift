@@ -21,11 +21,11 @@ struct QuestionRepository {
         var errorDescription: String? {
             switch self {
             case .fileNotFound(let name):
-                return "The question database \"\(name)\" was not found in the app bundle."
+                return "Die Fragendatenbank „\(name)“ wurde im App-Bundle nicht gefunden."
             case .unreadable(let reason):
-                return "The question database could not be read: \(reason)"
+                return "Die Fragendatenbank konnte nicht gelesen werden: \(reason)"
             case .noValidQuestions:
-                return "The question database does not contain any valid questions."
+                return "Die Fragendatenbank enthält keine gültigen Fragen."
             }
         }
     }

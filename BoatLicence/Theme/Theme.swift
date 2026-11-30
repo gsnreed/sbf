@@ -41,16 +41,16 @@ enum Theme {
     static func icon(forTopic topic: String) -> String {
         let name = topic.lowercased()
         let mapping: [(keywords: [String], symbol: String)] = [
-            (["buoy", "mark", "beacon", "tonne"], "flag.fill"),
-            (["light"], "lightbulb.fill"),
-            (["sound", "signal", "schall"], "speaker.wave.2.fill"),
-            (["right of way", "collision", "rules", "ausweich", "vorfahrt"], "arrow.triangle.swap"),
-            (["navigation", "chart", "karte"], "safari.fill"),
-            (["safety", "emergency", "sicherheit", "notfall"], "lifepreserver.fill"),
-            (["weather", "wetter", "wind"], "cloud.sun.rain.fill"),
-            (["seamanship", "knot", "boat", "seemannschaft"], "sailboat.fill"),
-            (["engine", "motor"], "gearshape.fill"),
-            (["law", "regulation", "recht"], "book.closed.fill"),
+            (["schall", "sound"], "speaker.wave.2.fill"),
+            (["licht", "light"], "lightbulb.fill"),
+            (["betonnung", "tonne", "seezeichen", "zeichen", "buoy", "mark", "beacon"], "flag.fill"),
+            (["ausweich", "vorfahrt", "fahrregel", "kollision", "right of way", "collision", "rules"], "arrow.triangle.swap"),
+            (["navigation", "seekarte", "karte", "gezeiten", "chart"], "safari.fill"),
+            (["sicherheit", "notfall", "seenot", "rettung", "safety", "emergency"], "lifepreserver.fill"),
+            (["wetter", "wind", "weather"], "cloud.sun.rain.fill"),
+            (["seemannschaft", "knoten", "manöver", "seamanship", "knot", "boat"], "sailboat.fill"),
+            (["motor", "antrieb", "technik", "engine"], "gearshape.fill"),
+            (["recht", "gesetz", "vorschrift", "verordnung", "law", "regulation"], "book.closed.fill"),
         ]
         for entry in mapping where entry.keywords.contains(where: { name.contains($0) }) {
             return entry.symbol

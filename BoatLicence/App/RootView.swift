@@ -36,7 +36,7 @@ struct EmptyNoticeSheet: View {
         VStack(spacing: 8) {
             Spacer(minLength: 0)
             EmptyStateView(title: notice.title, message: notice.message, systemImage: notice.systemImage)
-            Button("Got it") { dismiss() }
+            Button("Verstanden") { dismiss() }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.horizontal, 24)
             Spacer(minLength: 0)
@@ -51,8 +51,8 @@ struct DatabaseErrorView: View {
 
     var body: some View {
         EmptyStateView(
-            title: "Question database unavailable",
-            message: message + "\n\nCheck that questions.json is included in the app target and is valid JSON.",
+            title: "Fragendatenbank nicht verfügbar",
+            message: message + "\n\nPrüfe, ob questions.json zum App-Target gehört und gültiges JSON enthält.",
             systemImage: "exclamationmark.triangle.fill"
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -25,10 +25,10 @@ struct MasteredCelebrationView: View {
             }
             .frame(width: 140, height: 120)
 
-            Text("Mastered!")
+            Text("Gemeistert!")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(.white)
-            Text("Correct three times in a row")
+            Text("Dreimal hintereinander richtig")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
         }

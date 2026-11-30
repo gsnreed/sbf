@@ -195,38 +195,38 @@ final class AppModel {
         switch mode {
         case .bin(.notAnswered):
             return EmptyNotice(
-                title: "Every question answered",
-                message: "You've attempted every question at least once. Keep practising the other bins to master them.",
+                title: "Alle Fragen beantwortet",
+                message: "Du hast jede Frage mindestens einmal beantwortet. Übe mit den anderen Fächern weiter, um sie zu meistern.",
                 systemImage: "checkmark.circle.fill"
             )
         case .bin(.wrong):
             return EmptyNotice(
-                title: "No mistakes to review",
-                message: "There are no wrongly answered questions right now. Smooth sailing!",
+                title: "Keine Fehler zu wiederholen",
+                message: "Im Moment gibt es keine falsch beantworteten Fragen. Gute Fahrt!",
                 systemImage: "sailboat.fill"
             )
         case .bin(.mastered):
             return EmptyNotice(
-                title: "Nothing mastered yet",
-                message: "Answer a question correctly three times in a row to master it.",
+                title: "Noch nichts gemeistert",
+                message: "Beantworte eine Frage dreimal hintereinander richtig, um sie zu meistern.",
                 systemImage: "checkmark.seal"
             )
         case .bin(let bin):
             return EmptyNotice(
-                title: "\(bin.title) is empty",
-                message: "No questions are in this bin right now. Keep practising and questions will move here.",
+                title: "„\(bin.title)“ ist leer",
+                message: "In diesem Fach liegen gerade keine Fragen. Übe weiter, dann wandern Fragen hierher.",
                 systemImage: "tray"
             )
         case .bookmarks:
             return EmptyNotice(
-                title: "No bookmarks yet",
-                message: "Tap the bookmark icon while answering a question to save it here.",
+                title: "Noch keine Fragen gemerkt",
+                message: "Tippe beim Beantworten auf das Lesezeichen-Symbol, um eine Frage hier zu speichern.",
                 systemImage: "bookmark"
             )
         default:
             return EmptyNotice(
-                title: "No questions",
-                message: "There are no questions to practise here.",
+                title: "Keine Fragen",
+                message: "Hier gibt es keine Fragen zum Üben.",
                 systemImage: "tray"
             )
         }
