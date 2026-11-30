@@ -77,16 +77,16 @@ Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit a
 
 ## Schallsignale
 
-Schallsignale sind kein Bild, sondern stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `-`.
+Schallsignale sind kein Bild, sondern stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `—`.
 
 | Nr. | Zeichen |
 |---|---|
 | 4 | `(•)` |
-| 5 | `(-)` |
-| 16 | `(• - • - • - • - • -)` |
-| 162 | `(- •)` |
-| 163 | `(- • •)` |
-| 164 | `(- - •)` |
-| 165 | `(- - • •)` |
-| 166 | `(- - - •)` |
-| 167 | `(- - - • •)` |
+| 5 | `(—)` |
+| 16 | `(• — • — • — • — • —)` |
+| 162 | `(— •)` |
+| 163 | `(— • •)` |
+| 164 | `(— — •)` |
+| 165 | `(— — • •)` |
+| 166 | `(— — — •)` |
+| 167 | `(— — — • •)` |

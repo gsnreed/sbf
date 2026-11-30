@@ -37,9 +37,9 @@ final class QuestionRepositoryTests: XCTestCase {
     func testSoundSignalsAreWrittenAsText() throws {
         let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
         XCTAssertTrue(questions[3].question.contains("(•)"), "Q4: short tone")
-        XCTAssertTrue(questions[4].question.contains("(-)"), "Q5: long tone")
-        XCTAssertTrue(questions[161].question.hasSuffix("(- •)"), "Q162")
-        XCTAssertTrue(questions[166].question.hasSuffix("(- - - • •)"), "Q167")
+        XCTAssertTrue(questions[4].question.contains("(—)"), "Q5: long tone")
+        XCTAssertTrue(questions[161].question.hasSuffix("(— •)"), "Q162")
+        XCTAssertTrue(questions[166].question.hasSuffix("(— — — • •)"), "Q167")
     }
 
     func testEveryReferencedImageOrPlaceholderExists() throws {

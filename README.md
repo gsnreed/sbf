@@ -46,7 +46,7 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
   "id": "sbf-162",
   "number": 162,
   "topic": "Spezifische Fragen Binnen",
-  "question": "Was bedeutet dieses Schallsignal?\n(- •)",
+  "question": "Was bedeutet dieses Schallsignal?\n(— •)",
   "answers": ["Wenden über Steuerbord.", "Kursänderung über Steuerbord.", "Kursänderung nach Backbord.", "Wenden über Backbord."],
   "correctAnswer": 0,
   "explanation": null,
@@ -57,8 +57,8 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 - **Richtige Antwort**: Wie im amtlichen Katalog ist immer die erste Antwort (a) richtig, daher ist
   `correctAnswer` überall `0`. Die App **mischt die Antworten** bei jeder Lernrunde neu; die
   Reihenfolge wird mit der Runde gespeichert, sodass eine fortgesetzte Runde gleich aussieht.
-- **Schallsignale** stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `-`
-  (z. B. Frage 167: `(- - - • •)`).
+- **Schallsignale** stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `—` (Geviertstrich)
+  (z. B. Frage 167: `(— — — • •)`).
 - **IDs** (`sbf-001` … `sbf-300`) bitte nicht ändern: Der Lernfortschritt wird pro `id` gespeichert.
 
 | Feld | Pflicht | Hinweise |
