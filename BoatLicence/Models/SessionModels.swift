@@ -46,6 +46,8 @@ struct SavedSession: Codable, Equatable {
     let currentQuestionID: String?
     let currentIndex: Int
     let answers: [String: SessionAnswer]
+    /// Shuffled answer order per question; optional so sessions saved by older versions still load.
+    let answerOrders: [String: [Int]]?
     let updatedAt: Date
 
     var answeredCount: Int { answers.count }

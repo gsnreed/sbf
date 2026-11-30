@@ -16,7 +16,7 @@ struct Question: Identifiable, Hashable, Codable {
     /// Zero-based index into `answers`.
     let correctAnswer: Int
     let explanation: String?
-    /// File name (or relative path) of an image bundled with the app, e.g. `"lateral_marks.png"`.
+    /// Name of an image bundled with the app, e.g. `"frage_017"` (asset catalog) or `"frage_017.png"`.
     let image: String?
 
     init(

@@ -171,6 +171,7 @@ final class AppModel {
             questions: list,
             startIndex: index,
             answers: answers,
+            answerOrders: saved.answerOrders ?? [:],
             progress: progress
         )
         activeSession = session

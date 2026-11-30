@@ -41,6 +41,10 @@ enum Theme {
     static func icon(forTopic topic: String) -> String {
         let name = topic.lowercased()
         let mapping: [(keywords: [String], symbol: String)] = [
+            // The three sections of the official SBF-Binnen catalogue.
+            (["segeln"], "sailboat.fill"),
+            (["binnen"], "ferry.fill"),
+            (["basisfragen"], "book.closed.fill"),
             (["schall", "sound"], "speaker.wave.2.fill"),
             (["licht", "light"], "lightbulb.fill"),
             (["betonnung", "tonne", "seezeichen", "zeichen", "buoy", "mark", "beacon"], "flag.fill"),
