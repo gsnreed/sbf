@@ -1,0 +1,227 @@
+{
+  "questions": [
+    {
+      "id": "q001",
+      "number": 1,
+      "topic": "Buoyage",
+      "question": "In IALA Region A, on which side do you keep a red lateral mark when entering a harbour from seaward?",
+      "answers": [
+        "On your port (left) side",
+        "On your starboard (right) side",
+        "On either side, as long as you keep clear",
+        "It marks the middle of the channel – pass directly over it"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In IALA Region A, red (can-shaped) marks are port-hand marks and green (cone-shaped) marks are starboard-hand marks when following the conventional direction of buoyage, i.e. entering from seaward.",
+      "image": "lateral_marks.png"
+    },
+    {
+      "id": "q002",
+      "number": 2,
+      "topic": "Buoyage",
+      "question": "What does the topmark of a north cardinal mark look like?",
+      "answers": [
+        "Two black cones, both pointing downward",
+        "Two black cones, points facing each other",
+        "Two black cones, both pointing upward",
+        "Two black cones, bases facing each other"
+      ],
+      "correctAnswer": 2,
+      "explanation": "North: both cones point up. South: both point down. East: bases together (points apart). West: points together.",
+      "image": null
+    },
+    {
+      "id": "q003",
+      "number": 3,
+      "topic": "Buoyage",
+      "question": "On which side of a north cardinal mark is the safe water?",
+      "answers": [
+        "To the south of the mark",
+        "To the north of the mark",
+        "To the east of the mark",
+        "All around the mark"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A cardinal mark is named after the side on which it should be passed: pass a north cardinal mark on its north side.",
+      "image": "north_cardinal.png"
+    },
+    {
+      "id": "q004",
+      "number": 4,
+      "topic": "Right of Way",
+      "question": "Two power-driven vessels are crossing so as to involve risk of collision. Which vessel must keep out of the way?",
+      "answers": [
+        "The larger vessel",
+        "The faster vessel",
+        "The vessel that has the other on her own port side",
+        "The vessel that has the other on her own starboard side"
+      ],
+      "correctAnswer": 3,
+      "explanation": "COLREG Rule 15: the vessel which has the other on her own starboard side shall keep out of the way and, if possible, avoid crossing ahead of her.",
+      "image": "crossing_situation.png"
+    },
+    {
+      "id": "q005",
+      "number": 5,
+      "topic": "Right of Way",
+      "question": "Two power-driven vessels meet on reciprocal courses (head-on). What should they do?",
+      "answers": [
+        "Both alter course to starboard",
+        "Both alter course to port",
+        "The smaller vessel stops",
+        "Both keep their course and speed"
+      ],
+      "correctAnswer": 0,
+      "explanation": "COLREG Rule 14: in a head-on situation each vessel alters course to starboard so that they pass port to port.",
+      "image": null
+    },
+    {
+      "id": "q006",
+      "number": 6,
+      "topic": "Right of Way",
+      "question": "A power-driven vessel meets a sailing vessel under sail. Which one normally gives way?",
+      "answers": [
+        "The sailing vessel",
+        "The power-driven vessel",
+        "Whichever vessel is to windward",
+        "Neither – both alter course to starboard"
+      ],
+      "correctAnswer": 1,
+      "explanation": "COLREG Rule 18: a power-driven vessel underway keeps out of the way of a sailing vessel – unless the sailing vessel is overtaking (Rule 13).",
+      "image": null
+    },
+    {
+      "id": "q007",
+      "number": 7,
+      "topic": "Lights & Signals",
+      "question": "What colour is the sidelight on a vessel's starboard side?",
+      "answers": [
+        "Red",
+        "White",
+        "Green",
+        "Yellow"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Starboard sidelight green, port sidelight red. Memory aid: \"There's no red port left.\"",
+      "image": null
+    },
+    {
+      "id": "q008",
+      "number": 8,
+      "topic": "Lights & Signals",
+      "question": "In restricted visibility you hear one prolonged blast at intervals of not more than two minutes. What does it mean?",
+      "answers": [
+        "A vessel at anchor",
+        "A power-driven vessel making way through the water",
+        "A power-driven vessel underway but stopped",
+        "A sailing vessel underway"
+      ],
+      "correctAnswer": 1,
+      "explanation": "COLREG Rule 35(a). Two prolonged blasts mean underway but stopped; a sailing vessel sounds one prolonged followed by two short blasts.",
+      "image": null
+    },
+    {
+      "id": "q009",
+      "number": 9,
+      "topic": "Lights & Signals",
+      "question": "Vessels are in sight of one another. What does one short blast on the horn mean?",
+      "answers": [
+        "I am altering my course to port",
+        "I am operating astern propulsion",
+        "I am altering my course to starboard",
+        "I do not understand your intentions"
+      ],
+      "correctAnswer": 2,
+      "explanation": "COLREG Rule 34: one short blast – altering to starboard; two short – altering to port; three short – operating astern propulsion; at least five short and rapid – doubt about the other vessel's intentions.",
+      "image": null
+    },
+    {
+      "id": "q010",
+      "number": 10,
+      "topic": "Safety",
+      "question": "Which word introduces a distress call by radiotelephony?",
+      "answers": [
+        "PAN-PAN",
+        "SECURITE",
+        "SOS",
+        "MAYDAY"
+      ],
+      "correctAnswer": 3,
+      "explanation": "MAYDAY signals grave and imminent danger. PAN-PAN is the urgency signal, SECURITE the safety signal.",
+      "image": null
+    },
+    {
+      "id": "q011",
+      "number": 11,
+      "topic": "Safety",
+      "question": "Someone falls overboard. What should you do first?",
+      "answers": [
+        "Shout \"Man overboard!\", throw a lifebuoy and keep the person in sight",
+        "Immediately jump in after the person",
+        "Note the time and continue on course",
+        "Call the coast guard and wait for instructions"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Raise the alarm, throw a buoyancy aid immediately and assign someone to keep pointing at the casualty. Then begin the recovery manoeuvre and send a distress call if needed.",
+      "image": null
+    },
+    {
+      "id": "q012",
+      "number": 12,
+      "topic": "Seamanship",
+      "question": "Which side of a vessel is the port side?",
+      "answers": [
+        "The right-hand side when facing the bow",
+        "The left-hand side when facing the bow",
+        "The rear of the vessel",
+        "The side facing the quay"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": "q013",
+      "number": 13,
+      "topic": "Seamanship",
+      "question": "Which knot makes a fixed loop at the end of a line that will not slip or jam?",
+      "answers": [
+        "Clove hitch",
+        "Reef knot",
+        "Bowline",
+        "Sheet bend"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The bowline forms a fixed loop that does not slip under load and is still easy to untie afterwards.",
+      "image": null
+    },
+    {
+      "id": "q014",
+      "number": 14,
+      "topic": "Weather",
+      "question": "The barometer is falling rapidly. What does this usually indicate?",
+      "answers": [
+        "Settled weather with light winds",
+        "Fog is about to clear",
+        "An approaching low-pressure system with strengthening wind",
+        "A rise in water temperature"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A rapid fall in pressure (for example 3 hPa or more in three hours) is a sign of an approaching depression and deteriorating weather.",
+      "image": ""
+    },
+    {
+      "id": "q015",
+      "number": 15,
+      "topic": "Navigation",
+      "question": "How long is one nautical mile?",
+      "answers": [
+        "1,000 metres",
+        "1,609 metres",
+        "1,852 metres",
+        "2,000 metres"
+      ],
+      "correctAnswer": 2,
+      "explanation": "One nautical mile is 1,852 m, which corresponds to one minute of latitude.",
+      "image": null
+    }
+  ]
+}
