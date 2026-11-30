@@ -77,26 +77,26 @@ IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wi
 
 ### Bilder
 
-65 Fragen haben eine Abbildung. Welche das sind, steht mit Fragetext und richtiger Antwort in der
-**[Bilder-Checkliste](Bilder-Checkliste.md)**. Das Feld `image` enthält jeweils einen Namen wie
-`frage_017`.
+65 Fragen haben eine Abbildung. Alle sind als Vektorgrafiken (SVG) im Asset-Katalog
+`BoatLicence/Resources/Assets.xcassets` angelegt; das Feld `image` enthält den Namen des
+Image Sets, z. B. `frage_017`. Eine Übersicht mit Fragetext und richtiger Antwort steht in der
+**[Bilder-Checkliste](Bilder-Checkliste.md)**.
 
-**Eigenes Bild hinzufügen (empfohlen: Vektorgrafik):**
+**Bild ersetzen oder neu hinzufügen (empfohlen: Vektorgrafik):**
 
-1. In Xcode `BoatLicence/Resources/Assets.xcassets` öffnen und ein neues *Image Set* mit genau
-   dem Bildnamen anlegen, z. B. `frage_017`.
+1. In Xcode `Assets.xcassets` öffnen und das Image Set mit dem Bildnamen anlegen bzw. auswählen,
+   z. B. `frage_017`.
 2. Die SVG- oder PDF-Datei in das Feld „Universal“ ziehen und im Attributes Inspector
    *Preserve Vector Data* sowie *Scales: Single Scale* wählen.
-3. Fertig – die App verwendet ab sofort dieses Bild. Alternativ funktioniert auch eine
-   hochaufgelöste PNG-/JPEG-Datei `frage_017.png` in `BoatLicence/Resources/QuestionImages/`.
+3. Alternativ funktioniert auch eine hochaufgelöste PNG-/JPEG-Datei `frage_017.png` in
+   `BoatLicence/Resources/QuestionImages/`.
 
-**Vorlagen:** Bis ein eigenes Bild existiert, zeigt die App die niedrig aufgelöste Abbildung aus dem
-PDF (`QuestionImages/Vorlagen/frage_017_vorlage.png`) mit dem Hinweis „Vorlage“. Ist ein Bild
-fertig, kann die zugehörige Vorlage gelöscht werden. Die Abbildungen der Binnen-Fragen sind im
-PDF nur in Graustufen enthalten – die Lichterfarben stehen in der richtigen Antwort.
+iOS unterstützt in SVGs nur einen Teil des Standards: Texte in Pfade umwandeln, keine Filter,
+Masken, eingebetteten Bitmaps oder CSS-`<style>`-Blöcke verwenden.
 
-Fehlt ein Bild ganz, funktioniert die Frage trotzdem und zeigt „Bild nicht verfügbar“.
-Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
+Fehlt ein Bild, sucht die App eine Vorlage `<Bildname>_vorlage` (z. B. eine niedrig aufgelöste
+Abbildung) und zeigt sie mit dem Hinweis „Vorlage“; fehlt auch die, zeigt die Frage
+„Bild nicht verfügbar“. Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
 
 ## Lernsystem
 
@@ -138,7 +138,7 @@ BoatLicence/
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
   Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik
-  Resources/      questions.json (300 Fragen), QuestionImages/Vorlagen/, Assets.xcassets
+  Resources/      questions.json (300 Fragen), Assets.xcassets (inkl. 65 Fragen-Bilder als SVG)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 

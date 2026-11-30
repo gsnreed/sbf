@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wind von links, beide Boote mit Wind von Backbord: das luvseitige Boot B ist ausweichpflichtig. Frage 186. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+  <rect x="2" y="2" width="896" height="476" fill="#DCE8F0" stroke="#333333" stroke-width="4"/>
+  <g transform="translate(110,150) rotate(0)">
+    <polygon points="-62,-17 18,-17 18,-31 62,0 18,31 18,17 -62,17" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <path d="M0,0 L8,40 L15,12 L22,40 L30,0" transform="translate(-42,-11) scale(0.6)" fill="none" stroke="#000000" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(400,125) rotate(0) scale(1.6)">
+    <path d="M-58,-10 Q-92,-18 -135,-34 M-58,10 Q-92,18 -135,34 M-62,0 L-122,0" fill="none" stroke="#7FA3C0" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M64,0 C46,-21 0,-25 -58,-18 L-58,18 C0,25 46,21 64,0 Z" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <rect x="-46" y="-10" width="30" height="20" rx="4" fill="none" stroke="#000000" stroke-width="2"/>
+    <path d="M58,0 Q38,9 16,11" fill="none" stroke="#000000" stroke-width="2.5"/>
+    <path d="M14,0 Q-2,46 -44,50 L14,0 Z" fill="#F3EBD3" stroke="#000000" stroke-width="3"/>
+    <line x1="14" y1="0" x2="-44" y2="50" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="14" cy="0" r="5" fill="#000000"/>
+  </g>
+  <circle cx="535" cy="60" r="30" fill="#FFFFFF" fill-opacity="0.85"/>
+  <path d="M2,0 L2,40 L18,40 Q30,40 30,29.5 Q30,19.5 17,19.5 L2,19.5 M2,0 L16,0 Q27,0 27,9.75 Q27,19.5 16,19.5" transform="translate(520,40) scale(1)" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(660,345) rotate(-95) scale(1.6)">
+    <path d="M-58,-10 Q-92,-18 -135,-34 M-58,10 Q-92,18 -135,34 M-62,0 L-122,0" fill="none" stroke="#7FA3C0" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M64,0 C46,-21 0,-25 -58,-18 L-58,18 C0,25 46,21 64,0 Z" fill="#FFFFFF" stroke="#000000" stroke-width="3.5"/>
+    <rect x="-46" y="-10" width="30" height="20" rx="4" fill="none" stroke="#000000" stroke-width="2"/>
+    <path d="M58,0 Q38,9 16,11" fill="none" stroke="#000000" stroke-width="2.5"/>
+    <path d="M14,0 Q-2,46 -44,50 L14,0 Z" fill="#F3EBD3" stroke="#000000" stroke-width="3"/>
+    <line x1="14" y1="0" x2="-44" y2="50" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="14" cy="0" r="5" fill="#000000"/>
+  </g>
+  <circle cx="765" cy="290" r="30" fill="#FFFFFF" fill-opacity="0.85"/>
+  <path d="M0,40 L15,0 L30,40 M6,25 L24,25" transform="translate(750,270) scale(1)" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

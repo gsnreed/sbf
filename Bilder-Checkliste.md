@@ -1,13 +1,17 @@
 # Bilder-Checkliste
 
-Diese Fragen brauchen ein Bild. Die App sucht zuerst nach einem Bild mit dem Namen aus der Spalte
-„Bildname“ (am besten als Vektorgrafik im Asset-Katalog, siehe README). Solange es fehlt, zeigt sie
-die niedrig aufgelöste Vorlage aus dem PDF (`QuestionImages/Vorlagen/<Bildname>_vorlage.png`).
+Alle 65 Abbildungen des Fragenkatalogs sind als Vektorgrafiken (SVG) im Asset-Katalog
+`BoatLicence/Resources/Assets.xcassets` angelegt – jeweils als Image Set mit dem Namen aus der
+Spalte „Bildname“ und mit *Preserve Vector Data*.
 
-Die Abbildungen der spezifischen Binnen-Fragen sind im PDF nur in Graustufen enthalten – die
-Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit aufgeführt ist.
+Die Farben der Abbildungen, die im PDF nur in Graustufen enthalten sind, ergeben sich aus der
+richtigen Antwort (Antwort a, hier mit aufgeführt), den Lichter- und Zeichenregeln sowie den
+Grauwerten des PDFs. Grün in Frage 113 und der weiße Winkel mit schwarzem Rand in Frage 199
+wurden abgestimmt; in Frage 188 trägt Boot C sein Segel wie im PDF auf der rechten Seite.
 
-| Erledigt | Nr. | Bildname | Frage | Richtige Antwort | Vorlage |
+Ein Bild ersetzen: einfach die SVG-Datei im jeweiligen Image Set austauschen (gleicher Dateiname).
+
+| Erledigt | Nr. | Bildname | Frage | Richtige Antwort | Datei |
 |---|---|---|---|---|---|
 | ☑ | 17 | `frage_017` | Welche Bedeutung hat folgendes Tafelzeichen? | Überholverbot. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_017.imageset/frage_017.svg) |
 | ☑ | 18 | `frage_018` | Welche Bedeutung hat folgendes Tafelzeichen? | Begegnungsverbot an einer Engstelle. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_018.imageset/frage_018.svg) |
@@ -25,7 +29,7 @@ Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit a
 | ☑ | 30 | `frage_030` | Was bedeuten diese Lichter vor einer Schleuse? | Einfahrt frei, Gegenverkehr gesperrt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_030.imageset/frage_030.svg) |
 | ☑ | 107 | `frage_107` | Was bedeutet dieses Tafelzeichen? | Liegestelle für Fahrzeuge mit explosiven Stoffen, für Kleinfahrzeuge verboten. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_107.imageset/frage_107.svg) |
 | ☑ | 108 | `frage_108` | Was bedeuten diese Tafelzeichen? *(im PDF 2 Teilbilder – zu einem Bild zusammenfassen)* | Liegestelle für Fahrzeuge ohne gefährliche Güter, auch für Kleinfahrzeuge. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_108.imageset/frage_108.svg) |
-| ☐ | 110 | `frage_110` | Welche Bedeutung hat das nachstehende Tafelzeichen? | Empfohlene Durchfahrtsöffnung, Durchfahrt in beide Richtungen erlaubt. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_110_vorlage.png) |
+| ☑ | 110 | `frage_110` | Welche Bedeutung hat das nachstehende Tafelzeichen? | Empfohlene Durchfahrtsöffnung, Durchfahrt in beide Richtungen erlaubt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_110.imageset/frage_110.svg) |
 | ☑ | 111 | `frage_111` | Welche Bedeutung haben die nachstehenden Tafelzeichen? | Empfohlene Durchfahrt, Durchfahrt in Gegenrichtung verboten. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_111.imageset/frage_111.svg) |
 | ☑ | 112 | `frage_112` | Was bedeuten diese Tafelzeichen an Brücken? | Durchfahrt nur zwischen den beiden Tafeln erlaubt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_112.imageset/frage_112.svg) |
 | ☑ | 113 | `frage_113` | Was bedeuten diese Tafelzeichen an Brücken? | Empfohlene Durchfahrt nur zwischen den beiden Tafeln. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_113.imageset/frage_113.svg) |
@@ -55,12 +59,12 @@ Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit a
 | ☑ | 155 | `frage_155` | Was bedeutet diese Tag- und Nachtbezeichnung? *(im PDF 2 Teilbilder – zu einem Bild zusammenfassen)* | Schutzbedürftiges Fahrzeug, Vorbeifahrt in möglichst weitem Abstand, Geschwindigkeit vermindern, Sog und Wellenschlag vermeiden. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_155.imageset/frage_155.svg) |
 | ☑ | 156 | `frage_156` | Was bedeutet dieses Tafelzeichen? | Gesperrte Wasserfläche, jedoch für Kleinfahrzeuge ohne Antriebsmaschine befahrbar. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_156.imageset/frage_156.svg) |
 | ☑ | 157 | `frage_157` | Was bedeutet dieses Tafelzeichen? | Fahrverbot für Fahrzeuge mit Maschinenantrieb. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_157.imageset/frage_157.svg) |
-| ☐ | 180 | `frage_180` | Wer ist ausweichpflichtig bzw. wer ist nicht ausweichpflichtig? | Das Fahrzeug unter Segel ist ausweichpflichtig. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_180_vorlage.png) |
-| ☐ | 183 | `frage_183` | Zwei Kleinfahrzeuge unter Segel A und B liegen auf Kollisionskurs; A führt einen schwarzen Kegel. Wer ist ausweichpflichtig? | Fahrzeug A ist ausweichpflichtig. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_183_vorlage.png) |
-| ☐ | 185 | `frage_185` | Zwei Kleinfahrzeuge A und B unter Segel liegen auf Kollisionskurs (Skizze). Wer ist ausweichpflichtig? | A ist ausweichpflichtig. Segelfahrzeuge mit Wind von Backbord müssen Segelfahrzeugen mit Wind von Steuerbord ausweichen. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_185_vorlage.png) |
-| ☐ | 186 | `frage_186` | Zwei Kleinfahrzeuge unter Segel liegen auf Kollisionskurs. Wer ist ausweichpflichtig? | B ist ausweichpflichtig. Das luvseitige Boot muss dem leeseitigen ausweichen. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_186_vorlage.png) |
-| ☐ | 188 | `frage_188` | Der seitliche Abstand zwischen den Booten A, B und C verringert sich ständig. Welches Boot kann seinen Kurs beibehalten? | Boot A, weil leeseitig. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_188_vorlage.png) |
-| ☐ | 189 | `frage_189` | Wer ist wem gegenüber kurshaltepflichtig? | A gegenüber B und C, B gegenüber C. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_189_vorlage.png) |
+| ☑ | 180 | `frage_180` | Wer ist ausweichpflichtig bzw. wer ist nicht ausweichpflichtig? | Das Fahrzeug unter Segel ist ausweichpflichtig. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_180.imageset/frage_180.svg) |
+| ☑ | 183 | `frage_183` | Zwei Kleinfahrzeuge unter Segel A und B liegen auf Kollisionskurs; A führt einen schwarzen Kegel. Wer ist ausweichpflichtig? | Fahrzeug A ist ausweichpflichtig. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_183.imageset/frage_183.svg) |
+| ☑ | 185 | `frage_185` | Zwei Kleinfahrzeuge A und B unter Segel liegen auf Kollisionskurs (Skizze). Wer ist ausweichpflichtig? | A ist ausweichpflichtig. Segelfahrzeuge mit Wind von Backbord müssen Segelfahrzeugen mit Wind von Steuerbord ausweichen. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_185.imageset/frage_185.svg) |
+| ☑ | 186 | `frage_186` | Zwei Kleinfahrzeuge unter Segel liegen auf Kollisionskurs. Wer ist ausweichpflichtig? | B ist ausweichpflichtig. Das luvseitige Boot muss dem leeseitigen ausweichen. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_186.imageset/frage_186.svg) |
+| ☑ | 188 | `frage_188` | Der seitliche Abstand zwischen den Booten A, B und C verringert sich ständig. Welches Boot kann seinen Kurs beibehalten? | Boot A, weil leeseitig. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_188.imageset/frage_188.svg) |
+| ☑ | 189 | `frage_189` | Wer ist wem gegenüber kurshaltepflichtig? | A gegenüber B und C, B gegenüber C. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_189.imageset/frage_189.svg) |
 | ☑ | 192 | `frage_192` | Ein Kleinfahrzeug unter Segel kreuzt nachts das Fahrwasser. An Backbord tauchen die nachstehenden Lichter eines Fahrzeugs auf, das in spitzem Winkel den Kurs des Kleinfahrzeugs unter Segel kreuzen will. Was bedeuten diese Lichter? | Kleinfahrzeug mit Maschinenantrieb. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_192.imageset/frage_192.svg) |
 | ☑ | 193 | `frage_193` | Ein Kleinfahrzeug unter Segel kreuzt nachts das Fahrwasser. An Backbord tauchen die nachstehenden Lichter eines Fahrzeugs auf, das in spitzem Winkel den Kurs des Kleinfahrzeugs unter Segel kreuzen will. Wer ist ausweichpflichtig? | Kleinfahrzeug mit Maschinenantrieb. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_193.imageset/frage_193.svg) |
 | ☑ | 196 | `frage_196` | Was bedeuten nachts auf einer Binnenschifffahrtsstraße die nachstehenden Lichter? | Sog und Wellenschlag vermeiden. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_196.imageset/frage_196.svg) |
@@ -71,9 +75,9 @@ Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit a
 | ☑ | 202 | `frage_202` | Was bedeutet dieses Tafelzeichen? | Wendeverbot. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_202.imageset/frage_202.svg) |
 | ☑ | 203 | `frage_203` | Was bedeutet dieses Tafelzeichen? | Empfohlener Wendeplatz. Stillliegen für alle Fahrzeuge verboten. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_203.imageset/frage_203.svg) |
 | ☑ | 204 | `frage_204` | Was bedeutet dieses Tafelzeichen? | Wehr. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_204.imageset/frage_204.svg) |
-| ☐ | 243 | `frage_243` | Welche Bedeutung haben diese Tafeln an der nachstehenden gekennzeichneten Brücke? | Empfohlene Durchfahrt mit Gegenverkehr und seitlicher Begrenzung der erlaubten Brückendurchfahrt. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_243_vorlage.png) |
+| ☑ | 243 | `frage_243` | Welche Bedeutung haben diese Tafeln an der nachstehenden gekennzeichneten Brücke? | Empfohlene Durchfahrt mit Gegenverkehr und seitlicher Begrenzung der erlaubten Brückendurchfahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_243.imageset/frage_243.svg) |
 | ☑ | 244 | `frage_244` | Was bedeutet dieses Tafelzeichen an einer Brückendurchfahrt? | Verbot der Durchfahrt und Sperrung der Schifffahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_244.imageset/frage_244.svg) |
-| ☐ | 295 | `frage_295` | Welche Manöver hat das Boot auf dem eingezeichneten Kurs an den Punkten 1, 2 und 3 gefahren? | 1 Wende, 2 Halse, 3 Q-Wende. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_295_vorlage.png) |
+| ☑ | 295 | `frage_295` | Welche Manöver hat das Boot auf dem eingezeichneten Kurs an den Punkten 1, 2 und 3 gefahren? | 1 Wende, 2 Halse, 3 Q-Wende. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_295.imageset/frage_295.svg) |
 
 ## Schallsignale
 
