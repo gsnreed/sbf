@@ -4,32 +4,51 @@ import XCTest
 final class QuestionRepositoryTests: XCTestCase {
     private let repository = QuestionRepository()
 
-    // MARK: Bundled sample database
+    // MARK: Bundled catalogue (SBF Binnen, August 2023)
 
-    func testBundledSampleDatabaseLoads() throws {
+    func testBundledCatalogueLoads() throws {
         let result = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self))
-        XCTAssertGreaterThanOrEqual(result.questions.count, 10)
+        XCTAssertEqual(result.questions.count, 300)
         XCTAssertEqual(result.skippedCount, 0)
 
         let ids = result.questions.map(\.id)
         XCTAssertEqual(Set(ids).count, ids.count, "IDs must be unique")
-        let numbers = result.questions.map(\.number)
-        XCTAssertEqual(Set(numbers).count, numbers.count, "Numbers must be unique")
+        XCTAssertEqual(result.questions.map(\.number), Array(1...300), "Numbers 1–300 in order")
 
         for question in result.questions {
             XCTAssertEqual(question.answers.count, 4, question.id)
-            XCTAssertTrue((0...3).contains(question.correctAnswer), question.id)
+            XCTAssertEqual(Set(question.answers).count, 4, "Answers must differ: \(question.id)")
+            // In the official catalogue answer a is always correct; the app shuffles the display order.
+            XCTAssertEqual(question.correctAnswer, 0, question.id)
         }
-        XCTAssertGreaterThan(QuestionRepository.topics(in: result.questions).count, 1)
     }
 
-    func testEveryReferencedSampleImageExists() throws {
+    func testCatalogueTopicsMatchTheOfficialSections() throws {
+        let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
+        XCTAssertEqual(
+            QuestionRepository.topics(in: questions),
+            ["Basisfragen", "Spezifische Fragen Binnen", "Spezifische Fragen Segeln"]
+        )
+        XCTAssertEqual(questions.filter { $0.topic == "Basisfragen" }.map(\.number), Array(1...72))
+        XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen Binnen" }.map(\.number), Array(73...253))
+        XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen Segeln" }.map(\.number), Array(254...300))
+    }
+
+    func testSoundSignalsAreWrittenAsText() throws {
+        let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
+        XCTAssertTrue(questions[3].question.contains("(•)"), "Q4: short tone")
+        XCTAssertTrue(questions[4].question.contains("(-)"), "Q5: long tone")
+        XCTAssertTrue(questions[161].question.hasSuffix("(- •)"), "Q162")
+        XCTAssertTrue(questions[166].question.hasSuffix("(- - - • •)"), "Q167")
+    }
+
+    func testEveryReferencedImageOrPlaceholderExists() throws {
         let bundle = Bundle(for: AppModelAnchor.self)
         let questions = try repository.loadBundled(bundle: bundle).questions
         let withImages = questions.filter { $0.image != nil }
-        XCTAssertFalse(withImages.isEmpty, "The sample should demonstrate image support")
+        XCTAssertFalse(withImages.isEmpty)
         for question in withImages {
-            XCTAssertNotNil(QuestionImageLoader.image(named: question.image!, bundle: bundle), question.image!)
+            XCTAssertNotNil(QuestionImageLoader.resolve(named: question.image!, bundle: bundle), question.image!)
         }
     }
 

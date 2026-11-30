@@ -22,6 +22,50 @@ final class LearningSessionTests: XCTestCase {
         XCTAssertEqual(model.progress.progress(for: question.id).totalAttempts, 1)
     }
 
+    // MARK: Answer shuffling
+
+    func testAnswerOrderIsAPermutationAndShuffled() throws {
+        let (model, _) = TestData.makeModel()
+        let session = try XCTUnwrap(model.startSession(.sequential))
+        var sawShuffledOrder = false
+        for question in session.questions {
+            let order = session.answerOrder(for: question)
+            XCTAssertEqual(order.sorted(), [0, 1, 2, 3], question.id)
+            if order != [0, 1, 2, 3] { sawShuffledOrder = true }
+        }
+        // 10 questions: the chance that none is shuffled is (1/24)^10.
+        XCTAssertTrue(sawShuffledOrder)
+    }
+
+    func testSelectingAnswerUsesOriginalIndexRegardlessOfDisplayPosition() throws {
+        let (model, _) = TestData.makeModel()
+        let session = try XCTUnwrap(model.startSession(.sequential))
+        let question = try XCTUnwrap(session.currentQuestion)
+        let order = session.answerOrder(for: question)
+        // The UI shows order[position] at each position; tap the position showing the correct answer.
+        let position = try XCTUnwrap(order.firstIndex(of: question.correctAnswer))
+        let answer = try XCTUnwrap(session.selectAnswer(order[position]))
+        XCTAssertTrue(answer.wasCorrect)
+        XCTAssertEqual(answer.selectedIndex, question.correctAnswer)
+    }
+
+    func testAnswerOrderSurvivesResume() throws {
+        let (model, store) = TestData.makeModel()
+        let session = try XCTUnwrap(model.startSession(.sequential))
+        let orders = session.answerOrders
+        model.closeSession()
+
+        let reopened = AppModel(questions: TestData.questions, progress: ProgressManager(store: store))
+        let resumed = try XCTUnwrap(reopened.resumeSavedSession())
+        XCTAssertEqual(resumed.answerOrders, orders)
+    }
+
+    func testInvalidSavedAnswerOrderIsReplaced() {
+        let question = TestData.questions[0]
+        let orders = LearningSession.makeAnswerOrders(for: [question], keeping: [question.id: [0, 0, 1, 2]])
+        XCTAssertEqual(orders[question.id]?.sorted(), [0, 1, 2, 3])
+    }
+
     func testInvalidAnswerIndexIsIgnored() throws {
         let (model, _) = TestData.makeModel()
         let session = try XCTUnwrap(model.startSession(.sequential))

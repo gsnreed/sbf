@@ -3,13 +3,37 @@ import UIKit
 
 /// Finds question images in the app bundle.
 ///
-/// The JSON `image` field may be a plain file name (`"lateral_marks.png"`), a relative path
-/// (`"QuestionImages/lateral_marks.png"`) or the name of an asset catalog image.
+/// The JSON `image` field may be the name of an asset catalog image (`"frage_017"`, recommended for
+/// vector images), a plain file name (`"frage_017.png"`) or a relative path.
+/// If no such image exists, the low-resolution placeholder `<name>_vorlage` taken from the
+/// official PDF is used until the real image has been added.
 enum QuestionImageLoader {
+    static let placeholderSuffix = "_vorlage"
+
+    struct Result {
+        let image: UIImage
+        /// True when only the placeholder from the PDF was found.
+        let isPlaceholder: Bool
+    }
+
     static func image(named name: String, bundle: Bundle = .main) -> UIImage? {
+        resolve(named: name, bundle: bundle)?.image
+    }
+
+    static func resolve(named name: String, bundle: Bundle = .main) -> Result? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
+        if let image = load(trimmed, bundle: bundle) {
+            return Result(image: image, isPlaceholder: false)
+        }
+        let baseName = ((trimmed as NSString).lastPathComponent as NSString).deletingPathExtension
+        if let image = load(baseName + placeholderSuffix, bundle: bundle) {
+            return Result(image: image, isPlaceholder: true)
+        }
+        return nil
+    }
 
+    private static func load(_ trimmed: String, bundle: Bundle) -> UIImage? {
         if let image = UIImage(named: trimmed, in: bundle, with: nil) {
             return image
         }
@@ -41,7 +65,8 @@ struct QuestionImageView: View {
     @State private var showFullScreen = false
 
     var body: some View {
-        if let uiImage = QuestionImageLoader.image(named: name) {
+        if let resolved = QuestionImageLoader.resolve(named: name) {
+            let uiImage = resolved.image
             Image(uiImage: uiImage)
                 .resizable()
                 .scaledToFit()
@@ -59,6 +84,18 @@ struct QuestionImageView: View {
                         .padding(7)
                         .background(.black.opacity(0.35), in: Circle())
                         .padding(8)
+                }
+                .overlay(alignment: .topLeading) {
+                    if resolved.isPlaceholder {
+                        // Low-resolution image from the PDF, shown until the redrawn image exists.
+                        Text("Vorlage")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(.black.opacity(0.45), in: Capsule())
+                            .padding(8)
+                    }
                 }
                 .onTapGesture { showFullScreen = true }
                 .accessibilityLabel("Abbildung zur Frage")

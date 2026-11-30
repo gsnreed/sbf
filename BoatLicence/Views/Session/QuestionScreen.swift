@@ -16,6 +16,7 @@ struct QuestionScreen: View {
                         question: question,
                         answer: session.currentAnswer,
                         currentBin: model.progress.bin(for: question.id),
+                        answerOrder: session.answerOrder(for: question),
                         onSelect: { index in
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
                                 _ = session.selectAnswer(index)
@@ -195,6 +196,9 @@ struct QuestionContent: View {
     let question: Question
     let answer: SessionAnswer?
     let currentBin: LearningBin
+    /// Indices into `question.answers` in display order (shuffled per session).
+    let answerOrder: [Int]
+    /// Called with the index into `question.answers`, not the display position.
     let onSelect: (Int) -> Void
 
     private static let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
@@ -218,10 +222,10 @@ struct QuestionContent: View {
             }
 
             VStack(spacing: 10) {
-                ForEach(Array(question.answers.enumerated()), id: \.offset) { index, text in
+                ForEach(Array(answerOrder.enumerated()), id: \.element) { position, index in
                     AnswerButton(
-                        letter: index < Self.letters.count ? Self.letters[index] : "\(index + 1)",
-                        text: text,
+                        letter: position < Self.letters.count ? Self.letters[position] : "\(position + 1)",
+                        text: question.answers[index],
                         state: state(for: index)
                     ) {
                         onSelect(index)

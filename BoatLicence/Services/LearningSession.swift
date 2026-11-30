@@ -17,6 +17,10 @@ final class LearningSession: Identifiable {
     private(set) var celebrationQuestionID: String? = nil
     /// The most recent answer, used for haptic feedback.
     private(set) var lastAnswer: SessionAnswer? = nil
+    /// Display order of the answers per question ID: `answerOrders[id][position]` is the index into
+    /// `question.answers` shown at that position. Shuffled once per session, so the correct answer
+    /// is not always in the same place (in the catalogue it is always the first one).
+    let answerOrders: [String: [Int]]
 
     private let progress: ProgressManager
 
@@ -26,6 +30,7 @@ final class LearningSession: Identifiable {
         questions: [Question],
         startIndex: Int = 0,
         answers: [String: SessionAnswer] = [:],
+        answerOrders: [String: [Int]] = [:],
         progress: ProgressManager
     ) {
         self.id = id
@@ -33,13 +38,33 @@ final class LearningSession: Identifiable {
         self.questions = questions
         self.currentIndex = questions.isEmpty ? 0 : min(max(startIndex, 0), questions.count - 1)
         self.answers = answers
+        self.answerOrders = LearningSession.makeAnswerOrders(for: questions, keeping: answerOrders)
         self.progress = progress
+    }
+
+    /// Keeps valid saved orders (e.g. when resuming) and shuffles the answers of every other question.
+    static func makeAnswerOrders(for questions: [Question], keeping existing: [String: [Int]]) -> [String: [Int]] {
+        var orders: [String: [Int]] = [:]
+        for question in questions {
+            let indices = Array(question.answers.indices)
+            if let saved = existing[question.id], saved.sorted() == indices {
+                orders[question.id] = saved
+            } else {
+                orders[question.id] = indices.shuffled()
+            }
+        }
+        return orders
     }
 
     // MARK: State
 
     var currentQuestion: Question? {
         questions.indices.contains(currentIndex) ? questions[currentIndex] : nil
+    }
+
+    /// The order in which the answers of a question are shown (indices into `question.answers`).
+    func answerOrder(for question: Question) -> [Int] {
+        answerOrders[question.id] ?? Array(question.answers.indices)
     }
 
     var currentAnswer: SessionAnswer? {
@@ -120,6 +145,7 @@ final class LearningSession: Identifiable {
             currentQuestionID: currentQuestion?.id,
             currentIndex: currentIndex,
             answers: answers,
+            answerOrders: answerOrders,
             updatedAt: Date()
         )
     }

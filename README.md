@@ -28,54 +28,75 @@ xcodebuild test -project BoatLicence.xcodeproj -scheme BoatLicence -destination 
 Alle Dateien in `BoatLicence/` und `BoatLicenceTests/` gehören automatisch zu ihrem Target –
 neue Dateien einfach in die Ordner legen, in Xcode muss nichts hinzugefügt werden.
 
-## Fragenkatalog austauschen
+## Fragenkatalog
 
-Die Fragen liegen in **`BoatLicence/Resources/questions.json`**. Diese Datei durch den eigenen
-Katalog ersetzen; sonst muss nichts geändert werden.
+Die App enthält den amtlichen **Fragen- und Antwortenkatalog für den Sportbootführerschein Binnen**
+(ELWIS, gültig ab 01. August 2023) mit allen 300 Fragen in drei Themen:
+
+| Thema | Fragen |
+|---|---|
+| Basisfragen | 1–72 |
+| Spezifische Fragen Binnen | 73–253 |
+| Spezifische Fragen Segeln | 254–300 |
+
+Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 
 ```json
 {
-  "questions": [
-    {
-      "id": "q001",
-      "number": 1,
-      "topic": "Navigation",
-      "question": "Was bedeutet eine rote Lateraltonne?",
-      "answers": ["Antwort A", "Antwort B", "Antwort C", "Antwort D"],
-      "correctAnswer": 0,
-      "explanation": "Optionale Erklärung, die nach dem Antworten angezeigt wird.",
-      "image": "lateral_marks.png"
-    }
-  ]
+  "id": "sbf-162",
+  "number": 162,
+  "topic": "Spezifische Fragen Binnen",
+  "question": "Was bedeutet dieses Schallsignal?\n(- •)",
+  "answers": ["Wenden über Steuerbord.", "Kursänderung über Steuerbord.", "Kursänderung nach Backbord.", "Wenden über Backbord."],
+  "correctAnswer": 0,
+  "explanation": null,
+  "image": null
 }
 ```
 
+- **Richtige Antwort**: Wie im amtlichen Katalog ist immer die erste Antwort (a) richtig, daher ist
+  `correctAnswer` überall `0`. Die App **mischt die Antworten** bei jeder Lernrunde neu; die
+  Reihenfolge wird mit der Runde gespeichert, sodass eine fortgesetzte Runde gleich aussieht.
+- **Schallsignale** stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `-`
+  (z. B. Frage 167: `(- - - • •)`).
+- **IDs** (`sbf-001` … `sbf-300`) bitte nicht ändern: Der Lernfortschritt wird pro `id` gespeichert.
+
 | Feld | Pflicht | Hinweise |
 |---|---|---|
-| `id` | ja | Eindeutig und **dauerhaft**: Der Lernfortschritt wird pro `id` gespeichert, daher IDs beim Überarbeiten von Fragen nicht ändern. |
-| `question` | ja | Fragetext. |
-| `answers` | ja | Normalerweise 4 Antworten. |
+| `id` | ja | Eindeutig und dauerhaft. |
+| `question` | ja | Fragetext; `\n` erzeugt einen Zeilenumbruch. |
+| `answers` | ja | Vier Antworten. |
 | `correctAnswer` | ja | Index ab 0 (0–3). |
-| `number` | nein | Wird in der App angezeigt und ist durchsuchbar. Standard: Position in der Datei. |
+| `number` | nein | Wird angezeigt und ist durchsuchbar. Standard: Position in der Datei. |
 | `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
-| `explanation` | nein | `null`, `""` oder ein fehlender Schlüssel bedeuten „keine Erklärung“. |
-| `image` | nein | Dateiname eines Bildes, siehe unten. `null`, `""` oder fehlend bedeutet kein Bild. |
+| `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). |
+| `image` | nein | Bildname, siehe unten (`null` = kein Bild). |
 
 Fehlerhafte Einträge (fehlende Pflichtfelder, `correctAnswer` außerhalb des Bereichs, doppelte
 IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wie viele es waren.
 
-Für Themen mit typischen Namen wie „Betonnung“, „Lichter“, „Schallsignale“, „Ausweichregeln“,
-„Navigation“, „Sicherheit“, „Wetter“, „Seemannschaft“, „Motor“ oder „Recht“ wählt die App
-automatisch ein passendes Symbol (siehe `Theme.icon(forTopic:)`).
-
 ### Bilder
 
-PNG- oder JPEG-Dateien in **`BoatLicence/Resources/QuestionImages/`** ablegen und im Feld `image`
-mit ihrem Dateinamen angeben (z. B. `"image": "north_cardinal.png"`). Fehlt ein angegebenes
-Bild, funktioniert die Frage trotzdem und zeigt den Hinweis „Bild nicht verfügbar“.
-Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
+65 Fragen haben eine Abbildung. Welche das sind, steht mit Fragetext und richtiger Antwort in der
+**[Bilder-Checkliste](Bilder-Checkliste.md)**. Das Feld `image` enthält jeweils einen Namen wie
+`frage_017`.
 
-Die drei Beispielbilder und das App-Symbol sind einfache, generierte Platzhalter.
+**Eigenes Bild hinzufügen (empfohlen: Vektorgrafik):**
+
+1. In Xcode `BoatLicence/Resources/Assets.xcassets` öffnen und ein neues *Image Set* mit genau
+   dem Bildnamen anlegen, z. B. `frage_017`.
+2. Die SVG- oder PDF-Datei in das Feld „Universal“ ziehen und im Attributes Inspector
+   *Preserve Vector Data* sowie *Scales: Single Scale* wählen.
+3. Fertig – die App verwendet ab sofort dieses Bild. Alternativ funktioniert auch eine
+   hochaufgelöste PNG-/JPEG-Datei `frage_017.png` in `BoatLicence/Resources/QuestionImages/`.
+
+**Vorlagen:** Bis ein eigenes Bild existiert, zeigt die App die niedrig aufgelöste Abbildung aus dem
+PDF (`QuestionImages/Vorlagen/frage_017_vorlage.png`) mit dem Hinweis „Vorlage“. Ist ein Bild
+fertig, kann die zugehörige Vorlage gelöscht werden. Die Abbildungen der Binnen-Fragen sind im
+PDF nur in Graustufen enthalten – die Lichterfarben stehen in der richtigen Antwort.
+
+Fehlt ein Bild ganz, funktioniert die Frage trotzdem und zeigt „Bild nicht verfügbar“.
+Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
 
 ## Lernsystem
 
@@ -99,14 +120,13 @@ Der Fortschritt wird nach jeder Antwort als JSON im Ordner „Application Suppor
 - **Lernmodi**: nach Thema (mit Suche nach Nummer oder Text), 1 bis Ende, Zufällig (ohne
   Wiederholung innerhalb einer Runde) und nach Lernfach (gemischt). Leere Fächer zeigen einen
   freundlichen Hinweis.
-- **Fragebildschirm**: Nummer, Thema, aktuelles Fach, optionales Bild, vier Antworten, sofortiges
+- **Fragebildschirm**: Nummer, Thema, aktuelles Fach, optionales Bild, vier gemischte Antworten, sofortiges
   Feedback in Grün/Rot, Erklärung, Fachwechsel, Fortschrittsbalken, Zurück, Überspringen und Verlassen.
 - **Extras**: Merkliste, Auswertung nach jeder Runde mit „Fehler wiederholen“, Animation beim
   Meistern einer Frage, Statistik pro Thema, Zurücksetzen mit Bestätigung, unterbrochene Runde fortsetzen.
 
 Die gesamte Oberfläche ist auf Deutsch; die Entwicklungsregion des Projekts ist Deutsch, sodass
-auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen. Die Beispielfragen sind
-noch auf Englisch und werden durch den eigenen Katalog ersetzt.
+auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen.
 
 ## Projektstruktur
 
@@ -118,7 +138,7 @@ BoatLicence/
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
   Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik
-  Resources/      questions.json, QuestionImages/, Assets.xcassets
+  Resources/      questions.json (300 Fragen), QuestionImages/Vorlagen/, Assets.xcassets
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 
