@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Liegestelle für Fahrzeuge mit explosiven Stoffen (drei blaue Kegel). Frage 107, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect x="0" y="0" width="600" height="600" fill="#0F4DBC"/>
+  <polygon points="300,110 528,482 72,482" fill="#FFFFFF"/>
+  <polygon points="262,215 338,215 300,277" fill="#0F4DBC"/>
+  <polygon points="262,295 338,295 300,357" fill="#0F4DBC"/>
+  <polygon points="262,375 338,375 300,437" fill="#0F4DBC"/>
+</svg>

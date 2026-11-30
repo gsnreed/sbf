@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gesperrte Wasserfläche, für Kleinfahrzeuge ohne Antriebsmaschine befahrbar. Frage 156, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <circle cx="300" cy="300" r="292" fill="#D9141E"/>
+  <path d="M9.5,270 L590.5,270 A292,292 0 0 1 590.5,330 L9.5,330 A292,292 0 0 1 9.5,270 Z" fill="#FFFFFF"/>
+</svg>

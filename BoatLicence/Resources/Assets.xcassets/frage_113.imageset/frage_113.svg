@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen an Brücken: empfohlene Durchfahrt nur zwischen den beiden Tafeln (grün/weiß). Frage 113, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="700" viewBox="0 0 1250 700">
+  <polygon points="200,15 200,355 30,185" fill="#FFFFFF"/>
+  <polygon points="200,15 370,185 200,355" fill="#00924A"/>
+  <polygon points="200,15 370,185 200,355 30,185" fill="none" stroke="#1A1A1A" stroke-width="6"/>
+  <line x1="200" y1="15" x2="200" y2="355" stroke="#1A1A1A" stroke-width="4"/>
+  <polygon points="1050,15 1050,355 880,185" fill="#00924A"/>
+  <polygon points="1050,15 1220,185 1050,355" fill="#FFFFFF"/>
+  <polygon points="1050,15 1220,185 1050,355 880,185" fill="none" stroke="#1A1A1A" stroke-width="6"/>
+  <line x1="1050" y1="15" x2="1050" y2="355" stroke="#1A1A1A" stroke-width="4"/>
+  <line x1="200" y1="355" x2="200" y2="692" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="22 14"/>
+  <line x1="1050" y1="355" x2="1050" y2="692" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="22 14"/>
+  <line x1="260" y1="590" x2="990" y2="590" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="22 14"/>
+  <polygon points="207,590 262,566 262,614" fill="#1A1A1A"/>
+  <polygon points="1043,590 988,614 988,566" fill="#1A1A1A"/>
+</svg>

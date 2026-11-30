@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zwei gelbe Rauten: empfohlene Durchfahrt ohne Gegenverkehr. Frage 115, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="600" viewBox="0 0 1190 600">
+  <polygon points="300,5 595,300 300,595 5,300" fill="#F7C600"/>
+  <polygon points="890,5 1185,300 890,595 595,300" fill="#F7C600"/>
+</svg>

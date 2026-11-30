@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen: Wehr. Frage 204, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect x="0" y="0" width="900" height="600" fill="#0F4DBC"/>
+  <polygon points="20,140 95,140 95,220 810,220 810,140 885,140 885,480 20,480" fill="#FFFFFF"/>
+  <rect x="100" y="280" width="80" height="165" fill="#0F4DBC"/>
+  <rect x="260" y="280" width="80" height="165" fill="#0F4DBC"/>
+  <rect x="410" y="280" width="80" height="165" fill="#0F4DBC"/>
+  <rect x="570" y="280" width="80" height="165" fill="#0F4DBC"/>
+  <rect x="730" y="280" width="80" height="165" fill="#0F4DBC"/>
+</svg>

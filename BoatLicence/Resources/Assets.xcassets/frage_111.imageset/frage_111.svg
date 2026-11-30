@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zwei gelbe Rauten nebeneinander oder übereinander: empfohlene Durchfahrt, Gegenrichtung verboten. Frage 111, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="500" viewBox="0 0 1660 500">
+  <polygon points="150,95 255,200 150,305 45,200" fill="#F7C600"/>
+  <polygon points="390,95 495,200 390,305 285,200" fill="#F7C600"/>
+  <circle cx="760" cy="200" r="24" fill="none" stroke="#333333" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="825" cy="200" r="24" fill="none" stroke="#333333" stroke-width="9" stroke-linecap="round"/>
+  <path d="M849,150 L849,225" fill="none" stroke="#333333" stroke-width="9" stroke-linecap="round"/>
+  <path d="M871,200 L919,200 A24,24 0 1 0 913.4,215.4" fill="none" stroke="#333333" stroke-width="9" stroke-linecap="round"/>
+  <path d="M943,176 L943,225 M943,197 Q948,173 976,175" fill="none" stroke="#333333" stroke-width="9" stroke-linecap="round"/>
+  <polygon points="1500,10 1605,115 1500,220 1395,115" fill="#F7C600"/>
+  <polygon points="1500,270 1605,375 1500,480 1395,375" fill="#F7C600"/>
+</svg>

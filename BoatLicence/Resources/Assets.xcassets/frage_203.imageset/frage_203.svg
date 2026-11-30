@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen E.8: Empfohlener Wendeplatz. Frage 203, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect x="0" y="0" width="600" height="600" fill="#0F4DBC"/>
+  <path d="M377.1,455.8 A178,178 0 1 1 400.9,184.1" fill="none" stroke="#FFFFFF" stroke-width="50"/>
+  <polygon points="463.1,246.4 357,228 444.7,140.3" fill="#FFFFFF"/>
+  <path d="M311,420.6 A92,92 0 1 0 249,250.3" fill="none" stroke="#FFFFFF" stroke-width="44"/>
+  <polygon points="179.7,290.3 221,201.8 277,298.8" fill="#FFFFFF"/>
+</svg>
