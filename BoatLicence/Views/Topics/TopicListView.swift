@@ -70,14 +70,18 @@ private struct TopicRow: View {
                 .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
             VStack(alignment: .leading, spacing: 6) {
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
+                    // Full topic name, wrapping onto a second line instead of being cut off.
                     Text(topic)
                         .font(.headline)
                         .foregroundStyle(Theme.primaryText)
-                    Spacer()
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
                     Text("\(statistics.totalQuestions) \(statistics.totalQuestions == 1 ? "Frage" : "Fragen")")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)
+                        .fixedSize()
                 }
                 BinDistributionBar(statistics: statistics, height: 6)
                 Text("\(statistics.masteredQuestions) gemeistert · \(statistics.masteryProgress.percentText) Fortschritt")

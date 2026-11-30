@@ -79,14 +79,17 @@ struct StatisticsView: View {
                 ForEach(Array(model.topics.enumerated()), id: \.element) { index, topic in
                     let topicStats = model.statistics(forTopic: topic)
                     VStack(alignment: .leading, spacing: 8) {
-                        HStack {
+                        HStack(alignment: .firstTextBaseline) {
                             Label(topic, systemImage: Theme.icon(forTopic: topic))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Theme.primaryText)
-                            Spacer()
+                                .lineLimit(2)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 8)
                             Text(topicStats.masteryProgress.percentText)
                                 .font(.subheadline.weight(.semibold).monospacedDigit())
                                 .foregroundStyle(Theme.accent)
+                                .fixedSize()
                         }
                         BinDistributionBar(statistics: topicStats, height: 8)
                         Text("\(topicStats.answeredQuestions)/\(topicStats.totalQuestions) beantwortet · \(topicStats.masteredQuestions) gemeistert · Trefferquote \(topicStats.accuracy?.percentText ?? "–")")

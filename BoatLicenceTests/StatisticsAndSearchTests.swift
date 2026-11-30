@@ -52,6 +52,14 @@ final class StatisticsAndSearchTests: XCTestCase {
         XCTAssertEqual(model.statistics.totalAttempts, 0)
     }
 
+    func testShortTopicNames() {
+        XCTAssertEqual(Question.shortTopicName("Spezifische Fragen Binnen"), "Binnen")
+        XCTAssertEqual(Question.shortTopicName("Spezifische Fragen Segeln"), "Segeln")
+        XCTAssertEqual(Question.shortTopicName("Basisfragen"), "Basisfragen")
+        XCTAssertEqual(Question.shortTopicName("Spezifische Fragen "), "Spezifische Fragen ")
+        XCTAssertEqual(SessionMode.topic("Spezifische Fragen Segeln").title, "Segeln")
+    }
+
     func testTopicsKeepDatabaseOrder() {
         let (model, _) = TestData.makeModel()
         XCTAssertEqual(model.topics, ["Navigation", "Buoyage", "Safety"])
