@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Liegestellen für Fahrzeuge ohne gefährliche Güter. Frage 108, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="600" viewBox="0 0 1260 600">
+  <rect x="0" y="0" width="600" height="600" fill="#0F4DBC"/>
+  <polygon points="300,95 510,305 300,515 90,305" fill="#FFFFFF"/>
+  <g transform="translate(660,0)">
+    <rect x="0" y="0" width="600" height="600" fill="#0F4DBC"/>
+    <polygon points="100,160 500,160 300,515" fill="#FFFFFF"/>
+  </g>
+</svg>

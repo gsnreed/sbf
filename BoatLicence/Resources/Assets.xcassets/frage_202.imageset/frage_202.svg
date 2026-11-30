@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen A.8: Wendeverbot. Frage 202, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect x="0" y="0" width="600" height="600" fill="#D9141E"/>
+  <rect x="90" y="90" width="420" height="420" fill="#FFFFFF"/>
+  <polygon points="19.3,90 160.7,90 580.7,510 439.3,510" fill="#D9141E"/>
+  <path d="M366.7,419.6 A146,146 0 1 1 386.2,196.8" fill="none" stroke="#000000" stroke-width="41"/>
+  <polygon points="437.2,247.8 350.3,232.7 422.2,160.8" fill="#000000"/>
+  <path d="M312.5,390.7 A75.4,75.4 0 1 0 261.7,251.1" fill="none" stroke="#000000" stroke-width="36.1"/>
+  <polygon points="204.9,283.9 238.7,211.3 284.6,290.8" fill="#000000"/>
+</svg>

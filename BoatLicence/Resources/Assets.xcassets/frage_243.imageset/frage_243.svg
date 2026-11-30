@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Brücke: gelbe Raute (empfohlene Durchfahrt mit Gegenverkehr) und rot-weiße Tafeln (seitliche Begrenzung). Frage 243. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+  <rect x="0" y="0" width="900" height="430" fill="#EEF2F5"/>
+  <rect x="0" y="380" width="900" height="50" fill="#CFE0EC"/>
+  <rect x="0" y="50" width="900" height="12" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <rect x="0" y="150" width="900" height="12" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polyline points="-40,150 30,62 100,150 170,62 240,150 310,62 380,150 450,62 520,150 590,62 660,150 730,62 800,150 870,62" fill="none" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="85" y="162" width="100" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polygon points="103,178 167,178 179,392 91,392" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <rect x="695" y="162" width="100" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <polygon points="713,178 777,178 789,392 701,392" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+  <path d="M0,388 Q25,382 50,388 Q75,394 100,388 Q125,382 150,388 Q175,394 200,388 Q225,382 250,388 Q275,394 300,388 Q325,382 350,388 Q375,394 400,388 Q425,382 450,388 Q475,394 500,388 Q525,382 550,388 Q575,394 600,388 Q625,382 650,388 Q675,394 700,388 Q725,382 750,388 Q775,394 800,388 Q825,382 850,388 Q875,394 900,388" fill="none" stroke="#000000" stroke-width="2.5"/>
+  <path d="M0,404 Q25,398 50,404 Q75,410 100,404 Q125,398 150,404 Q175,410 200,404 Q225,398 250,404 Q275,410 300,404 Q325,398 350,404 Q375,410 400,404 Q425,398 450,404 Q475,410 500,404 Q525,398 550,404 Q575,410 600,404 Q625,398 650,404 Q675,410 700,404 Q725,398 750,404 Q775,410 800,404 Q825,398 850,404 Q875,410 900,404" fill="none" stroke="#000000" stroke-width="2.5"/>
+  <polygon points="450,62 494,106 450,150 406,106" fill="#F7C600" stroke="#000000" stroke-width="3"/>
+  <polygon points="235,62 235,150 191,106" fill="#D9141E"/>
+  <polygon points="235,62 279,106 235,150" fill="#FFFFFF"/>
+  <polygon points="235,62 279,106 235,150 191,106" fill="none" stroke="#000000" stroke-width="3"/>
+  <line x1="235" y1="62" x2="235" y2="150" stroke="#000000" stroke-width="2"/>
+  <polygon points="665,62 665,150 621,106" fill="#FFFFFF"/>
+  <polygon points="665,62 709,106 665,150" fill="#D9141E"/>
+  <polygon points="665,62 709,106 665,150 621,106" fill="none" stroke="#000000" stroke-width="3"/>
+  <line x1="665" y1="62" x2="665" y2="150" stroke="#000000" stroke-width="2"/>
+</svg>

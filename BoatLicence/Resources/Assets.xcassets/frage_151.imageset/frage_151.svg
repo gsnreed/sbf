@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schwimmendes Gerät: rot-weiß-rote Tafel (gesperrt), grün-weiß-grüne Tafel (frei). Frage 151. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="580" viewBox="0 0 800 580">
+  <rect x="3" y="3" width="794" height="574" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+  <line x1="15" y1="400" x2="91" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="115" y1="400" x2="158" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="179" y1="400" x2="307" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="353" y1="400" x2="444" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="483" y1="400" x2="583" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="601" y1="400" x2="702" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="721" y1="400" x2="773" y2="400" stroke="#000000" stroke-width="4"/>
+  <line x1="30" y1="424" x2="97" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="142" y1="424" x2="218" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="242" y1="424" x2="309" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="354" y1="424" x2="454" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="472" y1="424" x2="589" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="624" y1="424" x2="734" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="762" y1="424" x2="792" y2="424" stroke="#000000" stroke-width="4"/>
+  <line x1="33" y1="448" x2="129" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="173" y1="448" x2="250" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="275" y1="448" x2="315" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="333" y1="448" x2="388" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="421" y1="448" x2="477" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="511" y1="448" x2="628" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="663" y1="448" x2="705" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="725" y1="448" x2="766" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="785" y1="448" x2="792" y2="448" stroke="#000000" stroke-width="4"/>
+  <line x1="22" y1="472" x2="139" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="174" y1="472" x2="234" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="272" y1="472" x2="365" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="406" y1="472" x2="532" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="576" y1="472" x2="653" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="678" y1="472" x2="728" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="756" y1="472" x2="792" y2="472" stroke="#000000" stroke-width="4"/>
+  <line x1="17" y1="496" x2="113" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="157" y1="496" x2="256" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="303" y1="496" x2="419" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="453" y1="496" x2="496" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="517" y1="496" x2="605" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="641" y1="496" x2="770" y2="496" stroke="#000000" stroke-width="4"/>
+  <line x1="27" y1="520" x2="75" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="101" y1="520" x2="170" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="217" y1="520" x2="303" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="337" y1="520" x2="448" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="477" y1="520" x2="541" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="583" y1="520" x2="656" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="677" y1="520" x2="741" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="783" y1="520" x2="792" y2="520" stroke="#000000" stroke-width="4"/>
+  <line x1="43" y1="544" x2="145" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="165" y1="544" x2="294" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="341" y1="544" x2="399" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="435" y1="544" x2="536" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="555" y1="544" x2="611" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="645" y1="544" x2="736" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="775" y1="544" x2="792" y2="544" stroke="#000000" stroke-width="4"/>
+  <line x1="42" y1="568" x2="157" y2="568" stroke="#000000" stroke-width="4"/>
+  <line x1="190" y1="568" x2="244" y2="568" stroke="#000000" stroke-width="4"/>
+  <line x1="276" y1="568" x2="395" y2="568" stroke="#000000" stroke-width="4"/>
+  <line x1="432" y1="568" x2="518" y2="568" stroke="#000000" stroke-width="4"/>
+  <line x1="552" y1="568" x2="677" y2="568" stroke="#000000" stroke-width="4"/>
+  <line x1="720" y1="568" x2="792" y2="568" stroke="#000000" stroke-width="4"/>
+  <polygon points="8,330 8,572 330,572" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+  <line x1="14" y1="387" x2="44" y2="357" stroke="#000000" stroke-width="3"/>
+  <line x1="44" y1="357" x2="44" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="50" y1="414" x2="80" y2="384" stroke="#000000" stroke-width="3"/>
+  <line x1="80" y1="384" x2="80" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="86" y1="441" x2="116" y2="411" stroke="#000000" stroke-width="3"/>
+  <line x1="116" y1="411" x2="116" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="122" y1="468" x2="152" y2="438" stroke="#000000" stroke-width="3"/>
+  <line x1="152" y1="438" x2="152" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="158" y1="495" x2="188" y2="465" stroke="#000000" stroke-width="3"/>
+  <line x1="188" y1="465" x2="188" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="194" y1="522" x2="224" y2="492" stroke="#000000" stroke-width="3"/>
+  <line x1="224" y1="492" x2="224" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="230" y1="549" x2="260" y2="519" stroke="#000000" stroke-width="3"/>
+  <line x1="260" y1="519" x2="260" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="266" y1="576" x2="296" y2="546" stroke="#000000" stroke-width="3"/>
+  <line x1="296" y1="546" x2="296" y2="572" stroke="#000000" stroke-width="2"/>
+  <line x1="250" y1="205" x2="550" y2="205" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="400" y1="205" x2="400" y2="262" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="250" y1="205" x2="250" y2="393" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="550" y1="205" x2="550" y2="393" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="322" y="262" width="156" height="128" fill="#FFFFFF" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="342" y="280" width="116" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="245,394 400,378 400,456 282,442" fill="#FFFFFF" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="555,394 400,378 400,456 518,442" fill="#FFFFFF" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="392" cy="440" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="377" cy="460" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="362" cy="480" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="347" cy="500" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="332" cy="520" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="317" cy="540" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="208" y="225" width="84" height="22" fill="#D9141E"/>
+  <rect x="208" y="247" width="84" height="22" fill="#FFFFFF"/>
+  <rect x="208" y="269" width="84" height="22" fill="#D9141E"/>
+  <rect x="208" y="225" width="84" height="66" fill="none" stroke="#000000" stroke-width="4"/>
+  <rect x="508" y="225" width="28" height="66" fill="#00924A"/>
+  <rect x="536" y="225" width="28" height="66" fill="#FFFFFF"/>
+  <rect x="564" y="225" width="28" height="66" fill="#00924A"/>
+  <rect x="508" y="225" width="84" height="66" fill="none" stroke="#000000" stroke-width="4"/>
+</svg>
