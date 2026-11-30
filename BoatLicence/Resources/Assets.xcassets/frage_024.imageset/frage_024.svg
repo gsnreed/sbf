@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen: Abgabe eines langen Tons (mit Zusatzzeichen). Frage 24, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="0 0 600 820">
+  <rect x="0" y="0" width="600" height="600" fill="#D9141E"/>
+  <rect x="90" y="90" width="420" height="420" fill="#FFFFFF"/>
+  <circle cx="300" cy="300" r="118" fill="#000000"/>
+  <rect x="4" y="604" width="592" height="212" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
+  <rect x="90" y="690" width="420" height="42" fill="#000000"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zwei rote Lichter übereinander: Anlage dauerhaft gesperrt. Frage 29, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="860" viewBox="0 0 350 860">
+  <circle cx="175" cy="175" r="155" fill="#E3142A" stroke="#2B2B2B" stroke-width="14"/>
+  <circle cx="175" cy="685" r="155" fill="#E3142A" stroke="#2B2B2B" stroke-width="14"/>
+</svg>

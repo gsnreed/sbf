@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tafelzeichen E.17: Wasserski und Wassermotorräder erlaubt. Frage 25, SBF Binnen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="600" viewBox="0 0 1260 600">
+  <rect x="0" y="0" width="600" height="600" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="576" height="576" fill="#0F4DBC"/>
+  <circle cx="485" cy="118" r="40" fill="#FFFFFF"/>
+  <path d="M80,238 L318,238" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M450,205 L318,238" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="34"/>
+  <path d="M462,190 L388,352" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="72"/>
+  <path d="M388,352 L318,432 L282,515" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="60"/>
+  <path d="M88,470 Q96,510 140,514 L432,548" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+  <g transform="translate(660,0)">
+    <rect x="0" y="0" width="600" height="600" fill="#FFFFFF"/>
+    <rect x="12" y="12" width="576" height="576" fill="#0F4DBC"/>
+    <circle cx="292" cy="98" r="34" fill="#FFFFFF"/>
+    <path d="M296,152 L312,282" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="62"/>
+    <path d="M310,180 L420,228" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+    <path d="M312,282 L392,292 L384,322" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/>
+    <path d="M412,212 L440,300" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/>
+    <path d="M86,372 C88,336 128,326 196,326 L426,306 C470,300 520,272 566,236 C556,318 486,384 380,396 L150,402 C110,402 86,394 86,372 Z" fill="#FFFFFF"/>
+    <path d="M120,366 L400,350 C450,346 500,320 540,290" fill="none" stroke="#0F4DBC" stroke-width="12" stroke-linecap="round"/>
+    <path d="M86,455 C89.3,453.4 99.3,447.8 106,445.3 C112.7,442.7 119.3,440.4 126,439.5 C132.7,438.7 139.3,439 146,440.2 C152.7,441.5 159.3,444.2 166,447 C172.7,449.8 179.3,453.9 186,457.1 C192.7,460.3 199.3,464 206,466.3 C212.7,468.6 219.3,470.4 226,470.9 C232.7,471.3 239.3,470.5 246,468.9 C252.7,467.2 259.3,464.1 266,461.1 C272.7,458.1 279.3,454 286,450.9 C292.7,447.7 299.3,444.3 306,442.3 C312.7,440.3 319.3,439 326,439 C332.7,439 339.3,440.3 346,442.3 C352.7,444.3 359.3,447.7 366,450.9 C372.7,454 379.3,458.1 386,461.1 C392.7,464.1 399.3,467.2 406,468.9 C412.7,470.5 419.3,471.3 426,470.9 C432.7,470.4 439.3,468.6 446,466.3 C452.7,464 459.3,460.3 466,457.1 C472.7,453.9 479.3,449.8 486,447 C492.7,444.2 499.3,441.5 506,440.2 C512.7,439 519.3,438.7 526,439.5 C532.7,440.4 539.3,442.7 546,445.3 C552.7,447.8 562.7,453.4 566,455" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/>
+    <path d="M110,499 C113,498.8 121.9,497.8 127.9,498.3 C133.9,498.8 139.9,500.3 145.8,502.1 C151.8,503.8 157.8,506.5 163.8,509 C169.7,511.5 175.7,514.6 181.7,517 C187.6,519.3 193.6,521.8 199.6,523.3 C205.6,524.8 211.5,525.8 217.5,526 C223.5,526.1 229.4,525.4 235.4,524.2 C241.4,522.9 247.4,520.7 253.3,518.4 C259.3,516.1 265.3,513.1 271.2,510.6 C277.2,508.1 283.2,505.2 289.2,503.2 C295.1,501.3 301.1,499.5 307.1,498.7 C313.1,497.9 319,497.8 325,498.5 C331,499.1 336.9,500.7 342.9,502.6 C348.9,504.5 354.9,507.2 360.8,509.8 C366.8,512.3 372.8,515.3 378.8,517.6 C384.7,520 390.7,522.3 396.7,523.7 C402.6,525.1 408.6,526 414.6,526 C420.6,526 426.5,525.1 432.5,523.8 C438.5,522.4 444.4,520.1 450.4,517.7 C456.4,515.4 462.4,512.4 468.3,509.9 C474.3,507.4 480.3,504.6 486.2,502.7 C492.2,500.8 498.2,499.2 504.2,498.5 C510.1,497.8 516.1,497.9 522.1,498.7 C528.1,499.4 537,502.4 540,503.1" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+  </g>
+</svg>
