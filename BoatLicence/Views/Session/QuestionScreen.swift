@@ -207,7 +207,7 @@ struct QuestionContent: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
                 Chip(text: "Nr. \(question.number)", systemImage: "number")
-                Chip(text: question.topic, systemImage: Theme.icon(forTopic: question.topic), tint: Theme.ocean)
+                Chip(text: Question.shortTopicName(question.topic), systemImage: Theme.icon(forTopic: question.topic), tint: Theme.ocean)
                 Spacer(minLength: 0)
                 BinBadge(bin: currentBin)
             }

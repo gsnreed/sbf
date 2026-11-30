@@ -20,7 +20,7 @@ enum SessionMode: Codable, Hashable {
         case .sequential: return "1 bis Ende"
         case .random: return "Zufällig"
         case .bin(let bin): return bin.title
-        case .topic(let topic): return topic
+        case .topic(let topic): return Question.shortTopicName(topic)
         case .bookmarks: return "Merkliste"
         case .review: return "Fehler wiederholen"
         }

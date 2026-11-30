@@ -48,7 +48,7 @@ struct TopicQuestionsView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle(topic)
+        .navigationTitle(Question.shortTopicName(topic))
         .searchable(text: $searchText, prompt: "Nummer oder Text in \(topic)")
     }
 }

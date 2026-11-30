@@ -8,6 +8,14 @@ import Foundation
 struct Question: Identifiable, Hashable, Codable {
     static let defaultTopic = "Allgemein"
 
+    /// Short form of a topic for compact places such as chips and titles:
+    /// "Spezifische Fragen Binnen" → "Binnen". Other names are returned unchanged.
+    static func shortTopicName(_ topic: String) -> String {
+        let prefix = "Spezifische Fragen "
+        guard topic.hasPrefix(prefix), topic.count > prefix.count else { return topic }
+        return String(topic.dropFirst(prefix.count))
+    }
+
     let id: String
     let number: Int
     let topic: String
