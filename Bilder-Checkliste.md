@@ -9,7 +9,7 @@ Lichterfarben ergeben sich aus der richtigen Antwort (Antwort a), die hier mit a
 
 | Erledigt | Nr. | Bildname | Frage | Richtige Antwort | Vorlage |
 |---|---|---|---|---|---|
-| ☐ | 17 | `frage_017` | Welche Bedeutung hat folgendes Tafelzeichen? | Überholverbot. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_017_vorlage.png) |
+| ☑ | 17 | `frage_017` | Welche Bedeutung hat folgendes Tafelzeichen? | Überholverbot. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_017.imageset/frage_017.svg) |
 | ☐ | 18 | `frage_018` | Welche Bedeutung hat folgendes Tafelzeichen? | Begegnungsverbot an einer Engstelle. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_018_vorlage.png) |
 | ☐ | 19 | `frage_019` | Welche Bedeutung hat folgendes Tafelzeichen? | Sog und Wellenschlag vermeiden. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_019_vorlage.png) |
 | ☐ | 20 | `frage_020` | Welche Bedeutung hat folgendes Tafelzeichen? | Mindestabstand in Metern, der in der nachfolgenden Strecke vom Aufstellungsort der Tafel an eingehalten werden muss. | [Vorlage](BoatLicence/Resources/QuestionImages/Vorlagen/frage_020_vorlage.png) |
