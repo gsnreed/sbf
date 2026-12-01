@@ -66,7 +66,7 @@ struct SettingsView: View {
                         ExamRow(
                             title: section.title,
                             value: "\(count)",
-                            note: section.catalogPart == nil ? "noch nicht in der App" : nil
+                            note: section.catalogPart == nil ? "Kartenaufgabe, nicht in der App" : nil
                         )
                     } else if section == .segeln && requirement.sailingByConversion {
                         ExamRow(title: section.title, value: "–", note: "keine Prüfung erforderlich, Umschreibung")
@@ -137,7 +137,7 @@ struct SettingsView: View {
         let missing = model.missingSections
         if !missing.isEmpty {
             let names = missing.map(\.title).joined(separator: " und ")
-            notes.append("\(names) sind noch nicht in der App enthalten – die App enthält die Fragenkataloge Binnen und See (Multiple Choice).")
+            notes.append("\(names) (Kartenarbeit auf der Übungskarte D49) sind nicht Teil der App; die App enthält die Multiple-Choice-Fragen der Kataloge Binnen und See.")
         }
         if case .exam(let requirement) = model.examOutcome, requirement.withoutMotor != nil,
            !model.allQuestions.contains(where: \.isMotorQuestion) {

@@ -22,9 +22,6 @@ struct HomeView: View {
                     if let saved = model.progress.savedSession {
                         ResumeCard(saved: saved)
                     }
-                    if !model.missingSections.isEmpty {
-                        MissingSectionsCard(sections: model.missingSections)
-                    }
                     binsSection(stats)
                     modesSection
                 }
@@ -217,33 +214,6 @@ private struct HeaderButton: View {
                 .background(.white.opacity(0.14), in: Circle())
         }
         .accessibilityLabel(label)
-    }
-}
-
-/// Shown when the chosen exam needs questions that are not in the bundled catalogue.
-private struct MissingSectionsCard: View {
-    let sections: [ExamSection]
-
-    var body: some View {
-        NavigationLink(value: HomeRoute.settings) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "info.circle.fill")
-                    .font(.title3)
-                    .foregroundStyle(Theme.accent)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Nicht in der App enthalten")
-                        .font(.headline)
-                        .foregroundStyle(Theme.primaryText)
-                    Text("Für dein Ziel brauchst du außerdem: \(sections.map(\.title).joined(separator: ", ")).")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.secondaryText)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer(minLength: 0)
-            }
-            .nauticalCard(padding: 14)
-        }
-        .buttonStyle(PressableCardStyle())
     }
 }
 

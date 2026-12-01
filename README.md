@@ -42,8 +42,8 @@ und See** (ELWIS, gültig ab 01. August 2023) – insgesamt 513 Multiple-Choice-
 
 Die Nummern sind die amtlichen Nummern des jeweiligen Katalogs; deshalb gibt es z. B. eine Frage 107
 bei Binnen und eine bei See (die App zeigt dazu das Thema an). Die **Navigationsaufgaben** des
-See-Katalogs (286–300, Kartenarbeit auf der Übungskarte D49) sind kein Multiple Choice und noch nicht
-in der App.
+See-Katalogs (286–300, Kartenarbeit auf der Übungskarte D49) sind kein Multiple Choice und nicht
+Teil der App.
 
 Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 
@@ -118,8 +118,8 @@ Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grund
   (Umschreibung bei der DSV-Zentrale).
 - Lernfächer, Lernmodi, Themen, Suche und Statistik verwenden nur die Fragen, die du brauchst
   (z. B. ohne Segelfragen bei Binnen AM). Der Lernfortschritt aller Fragen bleibt gespeichert.
-- Die Navigationsaufgaben (Kartenarbeit) sind (noch) nicht in der App; werden sie für dein Ziel
-  gebraucht, weist die Startseite darauf hin.
+- Die Navigationsaufgaben (Kartenarbeit) sind nicht Teil der App; die Prüfungsübersicht in den
+  Einstellungen führt sie der Vollständigkeit halber mit auf.
 - Standard ist „See + Binnen AMS“ ohne vorhandenen SBF, also alle Fragen beider Kataloge.
 
 ## Lernsystem
