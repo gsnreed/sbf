@@ -167,6 +167,43 @@ Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in d
   [Motorfragen](Motorfragen.md).
 - Die Navigationsaufgabe wird nicht simuliert.
 
+## App unterstützen (Trinkgeld-Kasse und Stand)
+
+Auf der Startseite (unten) und in den Einstellungen führt „App unterstützen“ zu einer Seite mit
+
+- dem Hinweis, dass die App nur weitergeführt werden kann, wenn genug Menschen sie unterstützen
+  (Apple-Entwicklerprogramm 99 € im Jahr, Aktualisierungen der Fragenkataloge),
+- dem **Stand**: eingegangener Betrag, Ziel, Fortschrittsbalken, Datum,
+- drei einmaligen Unterstützungen über Apples In-App-Kauf (Verbrauchsartikel ohne Gegenleistung;
+  sie schalten nichts frei, alle Inhalte bleiben kostenlos).
+
+**Einrichten im App Store:** In App Store Connect drei In-App-Käufe vom Typ „Verbrauchsartikel“ mit
+den IDs `sbf.support.small`, `sbf.support.medium` und `sbf.support.large` anlegen (Preise frei
+wählbar, z. B. 1,99 €, 4,99 €, 9,99 €). Dafür braucht es das kostenpflichtige Entwicklerprogramm und
+die Vereinbarung für kostenpflichtige Apps.
+
+**Testen in Xcode:** Das Schema verwendet `StoreKit/Support.storekit`; damit lassen sich Käufe im
+Simulator ohne App Store ausprobieren. Falls Xcode die Datei nicht findet: *Product → Scheme → Edit
+Scheme → Run → Options → StoreKit Configuration*.
+
+**Stand aktualisieren:** Die App lädt `funding.json` aus diesem Repository (Branch `main`) über
+`raw.githubusercontent.com`, höchstens alle sechs Stunden, und zeigt offline den letzten Stand. Zum
+Aktualisieren die Datei auf `main` ändern:
+
+```json
+{ "raised": 412, "goal": 1500, "currency": "EUR", "period": "Jahresziel 2027", "updated": "2027-01-31", "supporters": 57 }
+```
+
+`raised` ist der Betrag nach Abzug der App-Store-Gebühren (App Store Connect → Zahlungen und
+Finanzberichte), so wie es die App auch erklärt. Die Adresse steht in `SupportConfig.fundingURL`
+(`BoatLicence/Models/Support.swift`).
+
+**Rechtliches (keine Rechtsberatung):** Die App nennt es bewusst „Unterstützung“, nicht „Spende“ –
+steuerlich absetzbare Spenden gibt es nur an gemeinnützige Organisationen. Die Einnahmen sind
+steuerpflichtige Einnahmen. Der Hinweistext muss stimmen (UWG); die Unterstützung darf laut Apple
+nichts freischalten. In die Datenschutzerklärung gehört, dass die App den Stand von GitHub lädt und
+dabei die IP-Adresse an GitHub übertragen wird; das ist die einzige Internetverbindung der App.
+
 ## Lernsystem
 
 | Aktuelles Fach | Antwort | Neues Fach |
@@ -206,7 +243,7 @@ BoatLicence/
   Services/       QuestionRepository (JSON laden), ProgressStore (Speicherung),
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
-  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Prüfungssimulation, Statistik, Einstellungen
+  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Prüfungssimulation, Statistik, Einstellungen, Unterstützen
   Resources/      questions.json (513 Fragen), Assets.xcassets (123 Bilder als SVG: 65 Binnen, 58 See)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```

@@ -10,6 +10,7 @@ struct SettingsView: View {
             licenceSection
             examSection
             scopeSection
+            supportSection
             sourceSection
         }
         .scrollContentBackground(.hidden)
@@ -133,6 +134,19 @@ struct SettingsView: View {
         .listRowBackground(Theme.card)
     }
 
+    // MARK: Support
+
+    private var supportSection: some View {
+        Section {
+            NavigationLink(value: HomeRoute.support) {
+                Label("App unterstützen", systemImage: "heart.fill")
+            }
+        } footer: {
+            Text(SupportNote.short)
+        }
+        .listRowBackground(Theme.card)
+    }
+
     // MARK: Source of the questions
 
     private var sourceSection: some View {
@@ -240,4 +254,6 @@ private struct ExamRow: View {
         SettingsView()
     }
     .environment(AppModel.preview())
+    .environment(SupportStore())
+    .environment(FundingTracker())
 }

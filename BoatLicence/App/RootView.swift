@@ -67,4 +67,6 @@ struct DatabaseErrorView: View {
 #Preview {
     RootView()
         .environment(AppModel.preview())
+        .environment(SupportStore())
+        .environment(FundingTracker())
 }

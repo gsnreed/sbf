@@ -7,6 +7,7 @@ enum HomeRoute: Hashable {
     case bookmarks
     case settings
     case exam
+    case support
 }
 
 struct HomeView: View {
@@ -28,6 +29,7 @@ struct HomeView: View {
                     }
                     binsSection(stats)
                     modesSection
+                    SupportCard()
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
@@ -43,6 +45,7 @@ struct HomeView: View {
             case .bookmarks: BookmarksView()
             case .settings: SettingsView()
             case .exam: ExamIntroView()
+            case .support: SupportView()
             }
         }
     }
@@ -287,4 +290,6 @@ private struct HeaderStat: View {
         HomeView()
     }
     .environment(AppModel.preview())
+    .environment(SupportStore())
+    .environment(FundingTracker())
 }

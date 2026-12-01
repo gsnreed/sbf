@@ -1,0 +1,64 @@
+{
+  "identifier" : "5B2F8E31",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "6739281001",
+      "localizations" : [
+        {
+          "description" : "Ein kleines Dankeschön für die App",
+          "displayName" : "Kleine Unterstützung",
+          "locale" : "de"
+        }
+      ],
+      "productID" : "sbf.support.small",
+      "referenceName" : "Kleine Unterstützung",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6739281002",
+      "localizations" : [
+        {
+          "description" : "Hilft, die App im App Store zu halten",
+          "displayName" : "Mittlere Unterstützung",
+          "locale" : "de"
+        }
+      ],
+      "productID" : "sbf.support.medium",
+      "referenceName" : "Mittlere Unterstützung",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6739281003",
+      "localizations" : [
+        {
+          "description" : "Trägt Updates für neue Fragenkataloge",
+          "displayName" : "Große Unterstützung",
+          "locale" : "de"
+        }
+      ],
+      "productID" : "sbf.support.large",
+      "referenceName" : "Große Unterstützung",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_locale" : "de_DE",
+    "_storefront" : "DEU"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 2,
+    "minor" : 0
+  }
+}
