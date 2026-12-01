@@ -11,8 +11,9 @@ struct ExamResultView: View {
                 VStack(spacing: 22) {
                     verdict(result)
                     partsCard(result)
-                    reviewSection
+                    // Buttons above the review, so they are reachable without scrolling past every question.
                     buttons
+                    reviewSection
                 }
                 .padding(16)
                 .padding(.bottom, 24)
@@ -43,7 +44,7 @@ struct ExamResultView: View {
                 .foregroundStyle(Theme.secondaryText)
                 .multilineTextAlignment(.center)
             if !result.notSimulated.isEmpty {
-                Text("Ohne \(result.notSimulated.joined(separator: ", ")) – sie ist nicht Teil der Simulation.")
+                Text("Nicht simuliert: \(result.notSimulated.joined(separator: ", ")). Das Ergebnis gilt nur für die simulierten Teile.")
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
                     .multilineTextAlignment(.center)
