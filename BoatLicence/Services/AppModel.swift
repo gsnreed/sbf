@@ -274,11 +274,58 @@ final class AppModel {
             return nil
         }
         let exam = ExamSession(paper: paper, licenceTitle: licence.target.title, items: items, progress: progress)
+        // A new exam replaces an interrupted one.
+        exam.saveState()
         activeExam = exam
         return exam
     }
 
+    /// Opens the interrupted exam again, paused, with its questions, answers and remaining time.
+    /// If one of its questions no longer exists in the catalogue, the saved exam is dropped.
+    @discardableResult
+    func resumeSavedExam() -> ExamSession? {
+        guard let saved = progress.savedExam else { return nil }
+        let items = saved.items.compactMap { item in
+            questionsByID[item.questionID].map { ExamSession.Item(question: $0, partID: item.partID) }
+        }
+        guard !items.isEmpty, items.count == saved.items.count else {
+            progress.clearSavedExam()
+            emptyNotice = EmptyNotice(
+                title: "Simulation nicht mehr verfügbar",
+                message: "Die unterbrochene Prüfungssimulation passt nicht mehr zum Fragenkatalog und wurde verworfen.",
+                systemImage: "doc.text.magnifyingglass"
+            )
+            return nil
+        }
+        let exam = ExamSession(
+            id: saved.id,
+            paper: saved.paper,
+            licenceTitle: saved.licenceTitle,
+            items: items,
+            answerOrders: saved.answerOrders,
+            selections: saved.selections,
+            currentIndex: saved.currentIndex,
+            elapsed: saved.elapsedSeconds,
+            paused: true,
+            progress: progress
+        )
+        activeExam = exam
+        return exam
+    }
+
+    func discardSavedExam() {
+        progress.clearSavedExam()
+    }
+
+    /// Leaves the exam screen. An exam that has not been handed in is paused and stays resumable.
     func closeExam() {
+        activeExam?.pause()
+        activeExam = nil
+    }
+
+    /// Cancels the running exam without scoring it and without keeping it.
+    func cancelExam() {
+        activeExam?.discard()
         activeExam = nil
     }
 

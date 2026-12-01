@@ -23,6 +23,9 @@ struct HomeView: View {
                     if let saved = model.progress.savedSession {
                         ResumeCard(saved: saved)
                     }
+                    if let exam = model.progress.savedExam {
+                        ExamResumeCard(saved: exam)
+                    }
                     binsSection(stats)
                     modesSection
                 }

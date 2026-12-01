@@ -175,6 +175,121 @@ final class ExamTests: XCTestCase {
         XCTAssertTrue(model.progress.examResults.isEmpty)
     }
 
+    // MARK: Pause and saving
+
+    func testPauseStopsTheClock() throws {
+        let (model, _) = makeModel(.binnenAM)
+        let paper = try XCTUnwrap(model.examPapers.first)
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let exam = ExamSession(paper: paper, licenceTitle: "Binnen AM", items: [], progress: model.progress, startedAt: start)
+        XCTAssertFalse(exam.isPaused)
+
+        exam.pause(at: start.addingTimeInterval(600))
+        XCTAssertTrue(exam.isPaused)
+        XCTAssertEqual(exam.remaining(at: start.addingTimeInterval(5000)), 35 * 60, "no time passes while paused")
+
+        exam.resume(at: start.addingTimeInterval(5000))
+        XCTAssertFalse(exam.isPaused)
+        XCTAssertEqual(exam.remaining(at: start.addingTimeInterval(5600)), 25 * 60)
+        XCTAssertEqual(exam.submit(at: start.addingTimeInterval(5600)).secondsUsed, 20 * 60, "pauses are not counted")
+        XCTAssertFalse(exam.isPaused, "a handed-in exam is not paused")
+    }
+
+    func testNoAnswersWhilePaused() throws {
+        let (model, _) = makeModel(.binnenAM)
+        let exam = try XCTUnwrap(model.startExam(try XCTUnwrap(model.examPapers.first)))
+        exam.pause()
+        exam.select(0)
+        exam.next()
+        XCTAssertEqual(exam.answeredCount, 0)
+        XCTAssertEqual(exam.currentIndex, 0)
+        exam.resume()
+        exam.select(0)
+        XCTAssertEqual(exam.answeredCount, 1)
+    }
+
+    func testRunningExamIsSavedAndCanBeResumedAfterRestart() throws {
+        let (model, store) = makeModel(.binnenAM)
+        let exam = try XCTUnwrap(model.startExam(try XCTUnwrap(model.examPapers.first)))
+        XCTAssertEqual(store.snapshot.savedExam?.id, exam.id, "saved as soon as it starts")
+
+        exam.select(2)
+        exam.go(to: 3)
+        exam.select(1)
+        model.closeExam()   // leaving the screen pauses and keeps the exam
+        XCTAssertNil(model.activeExam)
+        let saved = try XCTUnwrap(store.snapshot.savedExam)
+        XCTAssertEqual(saved.currentIndex, 3)
+        XCTAssertEqual(saved.answeredCount, 2)
+        XCTAssertEqual(saved.items.map(\.questionID), exam.items.map(\.id))
+        // The saved exam survives the JSON file.
+        let decoded = try JSONDecoder().decode(ProgressSnapshot.self, from: JSONEncoder().encode(store.snapshot))
+        XCTAssertEqual(decoded.savedExam, saved)
+
+        // The app is closed and opened again.
+        let reopened = AppModel(questions: catalogue, progress: ProgressManager(store: store))
+        let resumed = try XCTUnwrap(reopened.resumeSavedExam())
+        XCTAssertIdentical(reopened.activeExam, resumed)
+        XCTAssertEqual(resumed.id, exam.id)
+        XCTAssertEqual(resumed.paper, exam.paper)
+        XCTAssertEqual(resumed.items, exam.items)
+        XCTAssertEqual(resumed.selections, exam.selections)
+        XCTAssertEqual(resumed.answerOrders, exam.answerOrders, "answers keep their shuffled order")
+        XCTAssertEqual(resumed.currentIndex, 3)
+        XCTAssertTrue(resumed.isPaused, "a resumed exam waits for Fortsetzen")
+        XCTAssertEqual(resumed.remaining(at: Date()), exam.remaining(at: Date()), accuracy: 0.5, "both paused at the same time used")
+
+        // Handing in removes the saved exam.
+        resumed.resume()
+        resumed.submit()
+        XCTAssertNil(store.snapshot.savedExam)
+        XCTAssertEqual(reopened.progress.examResults.count, 1)
+    }
+
+    func testCancelAndDiscardRemoveTheSavedExam() throws {
+        let (model, store) = makeModel(.binnenAM)
+        let paper = try XCTUnwrap(model.examPapers.first)
+        model.startExam(paper)
+        model.cancelExam()
+        XCTAssertNil(model.activeExam)
+        XCTAssertNil(store.snapshot.savedExam)
+        XCTAssertTrue(model.progress.examResults.isEmpty, "a cancelled exam is not scored")
+
+        model.startExam(paper)
+        model.closeExam()
+        XCTAssertNotNil(model.progress.savedExam)
+        model.discardSavedExam()
+        XCTAssertNil(store.snapshot.savedExam)
+
+        model.startExam(paper)
+        model.closeExam()
+        model.resetProgress()
+        XCTAssertNil(model.progress.savedExam)
+    }
+
+    func testNewExamReplacesTheInterruptedOne() throws {
+        let (model, _) = makeModel(.binnenAM)
+        let paper = try XCTUnwrap(model.examPapers.first)
+        let first = try XCTUnwrap(model.startExam(paper))
+        model.closeExam()
+        let second = try XCTUnwrap(model.startExam(paper))
+        XCTAssertNotEqual(first.id, second.id)
+        XCTAssertEqual(model.progress.savedExam?.id, second.id)
+    }
+
+    func testSavedExamWithMissingQuestionsIsDropped() throws {
+        let (model, store) = makeModel(.binnenAM)
+        model.startExam(try XCTUnwrap(model.examPapers.first))
+        model.closeExam()
+
+        // The catalogue no longer contains the questions (e.g. after an update).
+        let reopened = AppModel(questions: Array(catalogue.prefix(3)), progress: ProgressManager(store: store))
+        XCTAssertNil(reopened.resumeSavedExam())
+        XCTAssertNil(reopened.progress.savedExam)
+        XCTAssertNotNil(reopened.emptyNotice)
+    }
+
+    // MARK: Trend
     // MARK: Trend
 
     /// History as stored: newest first.
@@ -232,5 +347,6 @@ final class ExamTests: XCTestCase {
     func testOlderSnapshotWithoutExamHistoryDecodes() throws {
         let snapshot = try JSONDecoder().decode(ProgressSnapshot.self, from: Data(#"{ "progress": {} }"#.utf8))
         XCTAssertTrue(snapshot.examResults.isEmpty)
+        XCTAssertNil(snapshot.savedExam)
     }
 }

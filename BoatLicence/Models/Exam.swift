@@ -4,7 +4,7 @@ import Foundation
 // ("Prüfungsbogen") and parts with a minimum number of correct answers.
 
 /// One part of an exam paper, e.g. 7 Basisfragen of which at least 5 must be correct.
-struct ExamPart: Equatable, Identifiable {
+struct ExamPart: Codable, Equatable, Identifiable {
     let id: String
     let title: String
     let count: Int
@@ -18,7 +18,7 @@ struct ExamPart: Equatable, Identifiable {
 }
 
 /// One exam paper with its own time limit. Licences with two times ("60 + 35") have two papers.
-struct ExamPaper: Equatable, Identifiable {
+struct ExamPaper: Codable, Equatable, Identifiable {
     let id: String
     let title: String
     let minutes: Int
@@ -97,6 +97,28 @@ enum ExamRules {
             parts: all
         )]
     }
+}
+
+/// A running exam simulation, saved so it can be resumed after leaving the app.
+struct SavedExam: Codable, Equatable {
+    struct Item: Codable, Equatable {
+        let questionID: String
+        let partID: String
+    }
+
+    let id: UUID
+    let paper: ExamPaper
+    let licenceTitle: String
+    let items: [Item]
+    let answerOrders: [String: [Int]]
+    let selections: [String: Int]
+    let currentIndex: Int
+    /// Time used so far in seconds; pauses are not counted.
+    let elapsedSeconds: TimeInterval
+    let updatedAt: Date
+
+    var answeredCount: Int { selections.count }
+    var remainingSeconds: TimeInterval { max(0, TimeInterval(paper.minutes * 60) - elapsedSeconds) }
 }
 
 /// The result of one part of a simulated exam.

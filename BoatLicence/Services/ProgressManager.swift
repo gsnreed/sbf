@@ -11,6 +11,8 @@ final class ProgressManager {
     private(set) var licence: LicenceSelection
     /// Finished exam simulations, newest first.
     private(set) var examResults: [ExamResult]
+    /// The interrupted exam simulation, if any.
+    private(set) var savedExam: SavedExam?
 
     static let maxExamResults = 50
 
@@ -24,6 +26,7 @@ final class ProgressManager {
         self.savedSession = snapshot.savedSession
         self.licence = snapshot.licence
         self.examResults = snapshot.examResults
+        self.savedExam = snapshot.savedExam
     }
 
     // MARK: Progress
@@ -66,14 +69,28 @@ final class ProgressManager {
         persist()
     }
 
+    func saveExam(_ exam: SavedExam) {
+        savedExam = exam
+        persist()
+    }
+
+    /// Clears the saved exam. If `id` is given, only clears it when it matches.
+    func clearSavedExam(id: UUID? = nil) {
+        guard let current = savedExam else { return }
+        if let id, current.id != id { return }
+        savedExam = nil
+        persist()
+    }
+
     // MARK: Reset
 
-    /// Clears all learning progress, the resumable session and the exam history.
-    /// Bookmarks and settings are kept.
+    /// Clears all learning progress, the resumable session, the interrupted exam and the exam
+    /// history. Bookmarks and settings are kept.
     func resetProgress() {
         progress = [:]
         savedSession = nil
         examResults = []
+        savedExam = nil
         persist()
     }
 
@@ -115,7 +132,8 @@ final class ProgressManager {
             bookmarks: bookmarks,
             savedSession: savedSession,
             licence: licence,
-            examResults: examResults
+            examResults: examResults,
+            savedExam: savedExam
         ))
     }
 }

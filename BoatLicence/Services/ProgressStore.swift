@@ -11,23 +11,27 @@ struct ProgressSnapshot: Codable, Equatable {
     var licence: LicenceSelection = .default
     /// Finished exam simulations, newest first.
     var examResults: [ExamResult] = []
+    /// An exam simulation that was interrupted and can be resumed.
+    var savedExam: SavedExam?
 
     init(
         progress: [String: QuestionProgress] = [:],
         bookmarks: Set<String> = [],
         savedSession: SavedSession? = nil,
         licence: LicenceSelection = .default,
-        examResults: [ExamResult] = []
+        examResults: [ExamResult] = [],
+        savedExam: SavedExam? = nil
     ) {
         self.progress = progress
         self.bookmarks = bookmarks
         self.savedSession = savedSession
         self.licence = licence
         self.examResults = examResults
+        self.savedExam = savedExam
     }
 
     private enum CodingKeys: String, CodingKey {
-        case version, progress, bookmarks, savedSession, licence, examResults
+        case version, progress, bookmarks, savedSession, licence, examResults, savedExam
     }
 
     init(from decoder: Decoder) throws {
@@ -40,6 +44,8 @@ struct ProgressSnapshot: Codable, Equatable {
         // Older files have no licence; an unknown value falls back to the default as well.
         licence = (try? container.decodeIfPresent(LicenceSelection.self, forKey: .licence)) ?? .default
         examResults = (try? container.decodeIfPresent([ExamResult].self, forKey: .examResults)) ?? []
+        // Like the saved session: an exam that can no longer be decoded is dropped.
+        savedExam = try? container.decodeIfPresent(SavedExam.self, forKey: .savedExam)
     }
 }
 

@@ -131,6 +131,11 @@ Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in d
 - Die Fragen werden pro Teil zufällig aus dem passenden Katalogteil gezogen; wie in der Prüfung gibt
   es keine Rückmeldung, Antworten können bis zur Abgabe geändert werden. Bei Zeitablauf wird
   automatisch abgegeben.
+- Pause: Ein Tipp auf die Uhr hält die Zeit an; die Fragen sind dann ausgeblendet. Beim Verlassen der
+  App wird automatisch pausiert. Die laufende Simulation wird bei jeder Antwort gespeichert und
+  lässt sich nach dem Schließen der App auf der Startseite oder der Seite „Prüfungssimulation“
+  fortsetzen („Prüfung fortsetzen“), mit denselben Fragen, Antworten und der verbleibenden Zeit.
+  Über ✕ kann man pausieren und später weitermachen oder ohne Wertung abbrechen.
 - Auswertung pro Teil (ein Punkt pro richtiger Antwort; jeder Teil muss bestanden werden, SpFV § 8
   Abs. 6), Durchsicht aller Fragen, „Fehler wiederholen“ und Liste der letzten Simulationen.
   Beantwortete Fragen fließen in die Lernfächer ein.

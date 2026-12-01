@@ -109,7 +109,7 @@ enum ExamSection: String, CaseIterable, Identifiable {
 
 /// The parts of the bundled catalogues (SBF Binnen and SBF See), recognised by their topic names.
 /// The Basisfragen are identical in both catalogues and exist only once.
-enum CatalogPart: String, CaseIterable {
+enum CatalogPart: String, CaseIterable, Codable {
     case basis, binnen, segeln, see
 
     static func part(forTopic topic: String) -> CatalogPart? {

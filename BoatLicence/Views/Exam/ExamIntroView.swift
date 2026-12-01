@@ -3,10 +3,16 @@ import SwiftUI
 /// Start page of the exam simulation: the exam papers for the chosen licence and the history.
 struct ExamIntroView: View {
     @Environment(AppModel.self) private var model
+    /// Paper the user wants to start while an interrupted exam exists (asks first).
+    @State private var replacing: ExamPaper? = nil
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
+                if let saved = model.progress.savedExam {
+                    ExamResumeCard(saved: saved)
+                }
+
                 licenceCard
 
                 switch model.examOutcome {
@@ -20,10 +26,14 @@ struct ExamIntroView: View {
                 case .exam:
                     ForEach(model.examPapers) { paper in
                         ExamPaperCard(paper: paper) {
-                            model.startExam(paper)
+                            if model.progress.savedExam != nil {
+                                replacing = paper
+                            } else {
+                                model.startExam(paper)
+                            }
                         }
                     }
-                    Text("Wie in der echten Prüfung gibt es während der Simulation keine Rückmeldung. Du kannst Antworten bis zur Abgabe ändern. Jede richtige Antwort zählt einen Punkt; ein Teil ist bestanden, wenn die Mindestpunktzahl erreicht ist. Deine Antworten fließen danach in die Lernfächer ein.")
+                    Text("Wie in der echten Prüfung gibt es während der Simulation keine Rückmeldung. Du kannst Antworten bis zur Abgabe ändern. Jede richtige Antwort zählt einen Punkt; ein Teil ist bestanden, wenn die Mindestpunktzahl erreicht ist. Mit der Uhr oben rechts kannst du pausieren; eine unterbrochene Simulation bleibt gespeichert. Deine Antworten fließen nach der Abgabe in die Lernfächer ein.")
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,6 +61,20 @@ struct ExamIntroView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Prüfungssimulation")
+        .confirmationDialog(
+            "Neue Simulation starten?",
+            isPresented: Binding(get: { replacing != nil }, set: { if !$0 { replacing = nil } }),
+            titleVisibility: .visible,
+            presenting: replacing
+        ) { paper in
+            Button("Neu starten", role: .destructive) {
+                model.startExam(paper)
+                replacing = nil
+            }
+            Button("Abbrechen", role: .cancel) { replacing = nil }
+        } message: { _ in
+            Text("Die unterbrochene Simulation wird dabei verworfen und nicht gewertet.")
+        }
     }
 
     private var licenceCard: some View {

@@ -22,6 +22,7 @@ struct ExamContainerView: View {
 struct ExamScreen: View {
     let exam: ExamSession
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showOverview = false
     @State private var confirmSubmit = false
     @State private var confirmCancel = false
@@ -30,7 +31,10 @@ struct ExamScreen: View {
         VStack(spacing: 0) {
             topBar
 
-            if let item = exam.currentItem {
+            if exam.isPaused {
+                ExamPausedView(exam: exam)
+                    .transition(.opacity)
+            } else if let item = exam.currentItem {
                 ScrollView {
                     ExamQuestionView(
                         item: item,
@@ -49,11 +53,18 @@ struct ExamScreen: View {
                 .transition(.opacity)
             }
 
-            bottomBar
+            if !exam.isPaused {
+                bottomBar
+            }
         }
         .background(Theme.background.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.2), value: exam.currentIndex)
+        .animation(.easeInOut(duration: 0.25), value: exam.isPaused)
         .task { await watchTimeLimit() }
+        // Leaving the app pauses the clock; the exam is saved and waits for "Fortsetzen".
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { exam.pause() }
+        }
         .sheet(isPresented: $showOverview) {
             ExamOverviewSheet(exam: exam) {
                 showOverview = false
@@ -73,13 +84,16 @@ struct ExamScreen: View {
                 Text("Alle Fragen sind beantwortet.")
             }
         }
-        .confirmationDialog("Simulation abbrechen?", isPresented: $confirmCancel, titleVisibility: .visible) {
-            Button("Abbrechen ohne Wertung", role: .destructive) {
+        .confirmationDialog("Simulation verlassen?", isPresented: $confirmCancel, titleVisibility: .visible) {
+            Button("Pausieren und später fortsetzen") {
                 model.closeExam()
+            }
+            Button("Abbrechen ohne Wertung", role: .destructive) {
+                model.cancelExam()
             }
             Button("Weiter bearbeiten", role: .cancel) {}
         } message: {
-            Text("Die Simulation wird nicht gewertet und nicht gespeichert.")
+            Text("Pausiert bleibt die Simulation gespeichert, und die Uhr steht still. Beim Abbrechen wird sie nicht gewertet und gelöscht.")
         }
     }
 
@@ -98,7 +112,7 @@ struct ExamScreen: View {
                         .background(Theme.card, in: Circle())
                         .overlay(Circle().strokeBorder(Theme.cardBorder))
                 }
-                .accessibilityLabel("Simulation abbrechen")
+                .accessibilityLabel("Simulation verlassen")
 
                 Spacer()
 
@@ -115,17 +129,25 @@ struct ExamScreen: View {
 
                 Spacer()
 
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    let remaining = exam.remaining(at: context.date)
-                    Label(ExamScreen.clock(remaining), systemImage: "clock")
-                        .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(remaining < 300 ? Theme.wrong : Theme.primaryText)
-                        .padding(.horizontal, 10)
-                        .frame(height: 40)
-                        .background(Theme.card, in: Capsule())
-                        .overlay(Capsule().strokeBorder(Theme.cardBorder))
-                        .accessibilityLabel("Restzeit \(ExamScreen.clock(remaining))")
+                Button {
+                    withAnimation {
+                        if exam.isPaused { exam.resume() } else { exam.pause() }
+                    }
+                } label: {
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        let remaining = exam.remaining(at: context.date)
+                        Label(ExamScreen.clock(remaining), systemImage: exam.isPaused ? "play.fill" : "pause.fill")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(remaining < 300 ? Theme.wrong : Theme.primaryText)
+                            .padding(.horizontal, 10)
+                            .frame(height: 40)
+                            .background(exam.isPaused ? Theme.accent.opacity(0.12) : Theme.card, in: Capsule())
+                            .overlay(Capsule().strokeBorder(exam.isPaused ? Theme.accent : Theme.cardBorder))
+                    }
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel(exam.isPaused ? "Fortsetzen" : "Pause")
+                .accessibilityValue("Restzeit \(ExamScreen.clock(exam.remaining(at: Date())))")
             }
 
             CapsuleProgressBar(
@@ -196,6 +218,59 @@ struct ExamScreen: View {
     static func clock(_ seconds: TimeInterval) -> String {
         let total = Int(seconds.rounded(.up))
         return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}
+
+// MARK: - Paused
+
+/// Shown instead of the question while the clock is paused; the question is hidden.
+private struct ExamPausedView: View {
+    let exam: ExamSession
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Image(systemName: "pause.circle.fill")
+                    .font(.system(size: 64))
+                    .foregroundStyle(Theme.accentGradient)
+                    .padding(.top, 36)
+                Text("Pausiert")
+                    .font(.largeTitle.weight(.bold))
+                    .foregroundStyle(Theme.primaryText)
+                VStack(spacing: 6) {
+                    Text("Restzeit \(ExamScreen.clock(exam.remaining(at: Date())))")
+                        .font(.title3.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.primaryText)
+                    Text("Frage \(exam.currentIndex + 1) von \(exam.items.count) · \(exam.answeredCount) beantwortet")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.secondaryText)
+                }
+                Text("Die Uhr ist angehalten und die Fragen sind ausgeblendet. Die Simulation ist gespeichert – du kannst die App auch schließen und später weitermachen.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondaryText)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 12)
+                VStack(spacing: 12) {
+                    Button {
+                        withAnimation { exam.resume() }
+                    } label: {
+                        Label("Fortsetzen", systemImage: "play.fill")
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    Button {
+                        model.closeExam()
+                    } label: {
+                        Text("Später fortsetzen").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
+                }
+                .padding(.top, 8)
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 }
 
