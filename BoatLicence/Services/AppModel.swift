@@ -12,8 +12,12 @@ struct EmptyNotice: Identifiable, Equatable {
 /// Root state of the app: the question catalogue, the progress manager and the active session.
 @Observable
 final class AppModel {
-    let questions: [Question]
-    let topics: [String]
+    /// The complete catalogue as loaded from `questions.json`.
+    let allQuestions: [Question]
+    /// The questions needed for the licence chosen in the settings; everything else in the app
+    /// (bins, sessions, statistics, topics, search) works with this pool.
+    private(set) var questions: [Question]
+    private(set) var topics: [String]
     /// Number of entries in the JSON that were invalid and skipped.
     let skippedQuestionCount: Int
     let loadError: String?
@@ -31,8 +35,10 @@ final class AppModel {
         loadError: String? = nil,
         progress: ProgressManager
     ) {
-        self.questions = questions
-        self.topics = QuestionRepository.topics(in: questions)
+        let pool = AppModel.pool(from: questions, for: progress.licence)
+        self.allQuestions = questions
+        self.questions = pool
+        self.topics = QuestionRepository.topics(in: pool)
         self.skippedQuestionCount = skippedQuestionCount
         self.loadError = loadError
         self.progress = progress
@@ -67,6 +73,53 @@ final class AppModel {
             }
         }
         return AppModel(questions: questions, progress: progress)
+    }
+
+    // MARK: Licence (settings)
+
+    var licence: LicenceSelection { progress.licence }
+
+    var examOutcome: ExamOutcome { ExamTable.outcome(for: licence) }
+
+    /// Exam sections the chosen licence needs but the bundled catalogue does not contain.
+    var missingSections: [ExamSection] {
+        if case .exam(let requirement) = examOutcome { return requirement.missingSections }
+        return []
+    }
+
+    /// Changes the target licence; an "already owned" choice that does not exist for the new
+    /// target falls back to "Keinen SBF".
+    func setTarget(_ target: TargetLicence) {
+        var selection = licence
+        selection.target = target
+        if !ExamTable.ownedOptions(for: target).contains(selection.owned) {
+            selection.owned = .none
+        }
+        setLicence(selection)
+    }
+
+    func setOwned(_ owned: OwnedLicence) {
+        var selection = licence
+        selection.owned = owned
+        setLicence(selection)
+    }
+
+    func setLicence(_ selection: LicenceSelection) {
+        progress.setLicence(selection)
+        questions = AppModel.pool(from: allQuestions, for: selection)
+        topics = QuestionRepository.topics(in: questions)
+    }
+
+    /// The questions relevant for a licence choice. Questions of topics outside the official
+    /// catalogue are always kept; when no exam is needed (conversion) the whole catalogue stays.
+    static func pool(from all: [Question], for selection: LicenceSelection) -> [Question] {
+        guard case .exam(let requirement) = ExamTable.outcome(for: selection) else { return all }
+        let parts = requirement.catalogParts
+        return all.filter { question in
+            guard let part = CatalogPart.part(forTopic: question.topic) else { return true }
+            guard parts.contains(part) else { return false }
+            return !(question.isMotorQuestion && requirement.excludesMotorQuestions(in: part))
+        }
     }
 
     // MARK: Queries

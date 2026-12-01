@@ -8,6 +8,7 @@ final class ProgressManager {
     private(set) var progress: [String: QuestionProgress]
     private(set) var bookmarks: Set<String>
     private(set) var savedSession: SavedSession?
+    private(set) var licence: LicenceSelection
 
     private let store: any ProgressPersisting
 
@@ -17,6 +18,7 @@ final class ProgressManager {
         self.progress = snapshot.progress.mapValues { $0.normalized() }
         self.bookmarks = snapshot.bookmarks
         self.savedSession = snapshot.savedSession
+        self.licence = snapshot.licence
     }
 
     // MARK: Progress
@@ -40,7 +42,17 @@ final class ProgressManager {
         return (previous, entry.bin)
     }
 
-    /// Clears all learning progress and the resumable session. Bookmarks are kept.
+    // MARK: Settings
+
+    func setLicence(_ selection: LicenceSelection) {
+        guard selection != licence else { return }
+        licence = selection
+        persist()
+    }
+
+    // MARK: Reset
+
+    /// Clears all learning progress and the resumable session. Bookmarks and settings are kept.
     func resetProgress() {
         progress = [:]
         savedSession = nil
@@ -80,6 +92,6 @@ final class ProgressManager {
     // MARK: Persistence
 
     private func persist() {
-        store.save(ProgressSnapshot(progress: progress, bookmarks: bookmarks, savedSession: savedSession))
+        store.save(ProgressSnapshot(progress: progress, bookmarks: bookmarks, savedSession: savedSession, licence: licence))
     }
 }

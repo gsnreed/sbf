@@ -7,19 +7,23 @@ struct ProgressSnapshot: Codable, Equatable {
     var progress: [String: QuestionProgress] = [:]
     var bookmarks: Set<String> = []
     var savedSession: SavedSession?
+    /// The licence the user wants and the one they already hold (settings).
+    var licence: LicenceSelection = .default
 
     init(
         progress: [String: QuestionProgress] = [:],
         bookmarks: Set<String> = [],
-        savedSession: SavedSession? = nil
+        savedSession: SavedSession? = nil,
+        licence: LicenceSelection = .default
     ) {
         self.progress = progress
         self.bookmarks = bookmarks
         self.savedSession = savedSession
+        self.licence = licence
     }
 
     private enum CodingKeys: String, CodingKey {
-        case version, progress, bookmarks, savedSession
+        case version, progress, bookmarks, savedSession, licence
     }
 
     init(from decoder: Decoder) throws {
@@ -29,6 +33,8 @@ struct ProgressSnapshot: Codable, Equatable {
         bookmarks = try container.decodeIfPresent(Set<String>.self, forKey: .bookmarks) ?? []
         // A saved session that can no longer be decoded is simply dropped.
         savedSession = try? container.decodeIfPresent(SavedSession.self, forKey: .savedSession)
+        // Older files have no licence; an unknown value falls back to the default as well.
+        licence = (try? container.decodeIfPresent(LicenceSelection.self, forKey: .licence)) ?? .default
     }
 }
 

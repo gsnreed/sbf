@@ -71,6 +71,7 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 | `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
 | `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). |
 | `image` | nein | Bildname, siehe unten (`null` = kein Bild). |
+| `motor` | nein | `true` kennzeichnet eine Motorfrage. Für Binnen S („ohne Motorfragen“) werden solche Fragen ausgeblendet. Der amtliche Katalog kennzeichnet sie nicht; Standard ist `false`. |
 
 Fehlerhafte Einträge (fehlende Pflichtfelder, `correctAnswer` außerhalb des Bereichs, doppelte
 IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wie viele es waren.
@@ -97,6 +98,22 @@ Masken, eingebetteten Bitmaps oder CSS-`<style>`-Blöcke verwenden.
 Fehlt ein Bild, sucht die App eine Vorlage `<Bildname>_vorlage` (z. B. eine niedrig aufgelöste
 Abbildung) und zeigt sie mit dem Hinweis „Vorlage“; fehlt auch die, zeigt die Frage
 „Bild nicht verfügbar“. Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
+
+## Einstellungen: Führerschein-Ziel
+
+Unter **Einstellungen** (Zahnrad auf der Startseite oder Tippen auf „Ziel: …“) wählst du, welchen
+Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grundlage ist die Übersicht
+„Sportbootführerschein – Theoretischer Teil“; alle 25 Kombinationen stehen in
+`BoatLicence/Models/Licence.swift` (`ExamTable`).
+
+- Die App zeigt die Zusammensetzung deiner theoretischen Prüfung (Basis, See, Navigation, Binnen,
+  Segeln), die Gesamtzahl der Fragen und die Prüfungszeit – oder dass keine Prüfung nötig ist
+  (Umschreibung bei der DSV-Zentrale).
+- Lernfächer, Lernmodi, Themen, Suche und Statistik verwenden nur die Fragen, die du brauchst
+  (z. B. ohne Segelfragen bei Binnen AM). Der Lernfortschritt aller Fragen bleibt gespeichert.
+- Spezifische Fragen See und Navigationsaufgaben sind (noch) nicht in der App; wird für dein Ziel
+  etwas davon gebraucht, weist die Startseite darauf hin.
+- Standard ist Binnen AMS ohne vorhandenen SBF, also der vollständige Binnen-Fragenkatalog.
 
 ## Lernsystem
 
@@ -133,11 +150,11 @@ auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen.
 ```
 BoatLicence/
   App/            Einstiegspunkt und Root-View (Anzeige der Lernrunden, Hinweis bei leerem Fach)
-  Models/         Question, LearningBin, QuestionProgress, Modelle für Lernrunden
+  Models/         Question, LearningBin, QuestionProgress, Lernrunden, Führerschein-Tabelle (Licence)
   Services/       QuestionRepository (JSON laden), ProgressStore (Speicherung),
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
-  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik
+  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik, Einstellungen
   Resources/      questions.json (300 Fragen), Assets.xcassets (inkl. 65 Fragen-Bilder als SVG)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
