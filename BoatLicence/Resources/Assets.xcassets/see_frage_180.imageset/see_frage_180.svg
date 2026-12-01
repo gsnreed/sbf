@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gelbes Kreuz auf weißem Fass: gesperrt für Maschinenfahrzeuge und Wassermotorräder wegen Badebetrieb. Frage 180. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect x="0" y="0" width="640" height="420" fill="#FFFFFF"/>
+  <path d="M134.4,360 C134.4,256 202,157.2 332,110.4 L456.8,68.8 C566,37.6 592,178 514,240.4 L436,360 Z" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M134.4,360 C139.6,230 306,198.8 389.2,360" fill="none" stroke="#141414" stroke-width="2.5"/>
+  <path d="M264.4,360 L264.4,217 L306,204 L306,360 Z" fill="#F6D90F" stroke="#141414" stroke-width="2"/>
+  <path d="M254,198.8 C332,152 436,100 488,58.4 L503.6,84.4 C451.6,120.8 347.6,178 269.6,224.8 Z" fill="#F6D90F" stroke="#141414" stroke-width="2"/>
+  <path d="M321.6,110.4 C410,141.6 488,188.4 514,240.4 L488,250.8 C462,204 394.4,162.4 311.2,136.4 Z" fill="#F6D90F" stroke="#141414" stroke-width="2"/>
+  <line x1="40" y1="360" x2="600" y2="360" stroke="#141414" stroke-width="3"/>
+</svg>

@@ -175,6 +175,60 @@ final class ExamTests: XCTestCase {
         XCTAssertTrue(model.progress.examResults.isEmpty)
     }
 
+    // MARK: Trend
+
+    /// History as stored: newest first.
+    private func history(_ scores: [(paper: String, correct: Int, total: Int)]) -> [ExamResult] {
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        return scores.enumerated().map { index, score in
+            ExamResult(
+                id: UUID(), date: start.addingTimeInterval(Double(index) * 3600), licenceTitle: "See + Binnen AM",
+                paperTitle: score.paper,
+                parts: [ExamPartResult(title: "Teil", correct: score.correct, total: score.total, passMark: 18)],
+                notSimulated: [], secondsUsed: 600, timeLimitSeconds: 3600
+            )
+        }.reversed()
+    }
+
+    func testTrendIsChronologicalWithPercentAndVerdict() {
+        let results = history([("Prüfungsbogen Binnen", 15, 20), ("Prüfungsbogen Binnen", 19, 20)])
+        let trend = ExamTrend(results: results)
+        XCTAssertEqual(trend.points.map(\.attempt), [1, 2])
+        XCTAssertEqual(trend.points.map(\.percent), [75, 95])
+        XCTAssertEqual(trend.points.map(\.passed), [false, true])
+        XCTAssertEqual(trend.passedCount, 1)
+        XCTAssertEqual(trend.recentAverage, 85)
+        XCTAssertEqual(trend.change, 20)
+    }
+
+    func testTrendFiltersByPaperAndLimits() {
+        let results = history([
+            ("Prüfungsbogen See", 20, 30), ("Prüfungsbogen Binnen", 18, 23), ("Prüfungsbogen See", 27, 30),
+        ])
+        XCTAssertEqual(ExamTrend.paperTitles(in: results), ["Prüfungsbogen See", "Prüfungsbogen Binnen"])
+        let see = ExamTrend(results: results, paperTitle: "Prüfungsbogen See")
+        XCTAssertEqual(see.points.map(\.attempt), [1, 2])
+        XCTAssertEqual(see.points.map(\.percent).map { $0.rounded() }, [67, 90])
+        XCTAssertEqual(ExamTrend(results: results, limit: 2).points.map(\.paperTitle), ["Prüfungsbogen Binnen", "Prüfungsbogen See"])
+        XCTAssertEqual(ExamTrend.shortTitle("Prüfungsbogen See"), "See")
+    }
+
+    func testTrendChangeComparesLatestAttemptsWithTheOnesBefore() throws {
+        // Seven attempts: the last three (80, 90, 100) against the three before (50, 60, 70).
+        let scores = [40, 50, 60, 70, 80, 90, 100].map { (paper: "Prüfungsbogen Binnen", correct: $0, total: 100) }
+        let trend = ExamTrend(results: history(scores))
+        XCTAssertEqual(try XCTUnwrap(trend.change), 30, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(trend.recentAverage), 80, accuracy: 0.001)
+        XCTAssertNil(ExamTrend(results: history([("Prüfungsbogen See", 20, 30)])).change, "one attempt has no trend")
+    }
+
+    func testTrendAxisTicksAreWholeAttempts() {
+        let scores = Array(repeating: (paper: "Prüfungsbogen See", correct: 20, total: 30), count: 14)
+        XCTAssertEqual(ExamTrend(results: history(scores)).axisTicks(), [1, 4, 7, 10, 13])
+        XCTAssertEqual(ExamTrend(results: history(Array(scores.prefix(3)))).axisTicks(), [1, 2, 3])
+        XCTAssertEqual(ExamTrend(results: []).axisTicks(), [])
+    }
+
     func testOlderSnapshotWithoutExamHistoryDecodes() throws {
         let snapshot = try JSONDecoder().decode(ProgressSnapshot.self, from: Data(#"{ "progress": {} }"#.utf8))
         XCTAssertTrue(snapshot.examResults.isEmpty)

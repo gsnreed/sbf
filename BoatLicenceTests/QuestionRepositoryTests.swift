@@ -39,6 +39,21 @@ final class QuestionRepositoryTests: XCTestCase {
         XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen See" }.map(\.number), Array(73...285))
     }
 
+    func testEngineQuestionsAreMarked() throws {
+        let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
+        let motor = questions.filter(\.isMotorQuestion)
+        // The app's own classification (the official catalogue has no marking), see Motorfragen.md.
+        XCTAssertEqual(motor.map(\.number), [14, 15, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59,
+                                             73, 78, 79, 80, 86, 135, 142, 214, 221, 222, 223, 224, 225])
+        XCTAssertTrue(motor.allSatisfy { $0.id.hasPrefix("sbf-") })
+        XCTAssertTrue(motor.allSatisfy { $0.topic == "Basisfragen" || $0.topic == "Spezifische Fragen Binnen" })
+
+        // Sail-only learners still learn the rules towards motor vessels.
+        let byID = Dictionary(uniqueKeysWithValues: questions.map { ($0.id, $0) })
+        XCTAssertEqual(byID["sbf-140"]?.isMotorQuestion, false)
+        XCTAssertEqual(byID["sbf-157"]?.isMotorQuestion, false)
+    }
+
     func testSoundSignalsAreWrittenAsText() throws {
         let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
         XCTAssertTrue(questions[3].question.contains("(•)"), "Q4: short tone")
@@ -54,13 +69,16 @@ final class QuestionRepositoryTests: XCTestCase {
         XCTAssertTrue(distress[3].contains("(— — — • • • — — —)"), "See 279 d: wrong signal")
     }
 
-    func testEveryReferencedImageOrPlaceholderExists() throws {
+    func testEveryReferencedImageExistsAsVectorImage() throws {
         let bundle = Bundle(for: AppModelAnchor.self)
         let questions = try repository.loadBundled(bundle: bundle).questions
         let withImages = questions.filter { $0.image != nil }
-        XCTAssertFalse(withImages.isEmpty)
+        // 65 Binnen images and 58 See images, all drawn as SVG in the asset catalogue.
+        XCTAssertEqual(withImages.count, 65 + 58)
         for question in withImages {
-            XCTAssertNotNil(QuestionImageLoader.resolve(named: question.image!, bundle: bundle), question.image!)
+            let resolved = QuestionImageLoader.resolve(named: question.image!, bundle: bundle)
+            XCTAssertNotNil(resolved, question.image!)
+            XCTAssertEqual(resolved?.isPlaceholder, false, "\(question.image!) should not fall back to a PDF template")
         }
     }
 

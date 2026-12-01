@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wetterkartensymbol: Wind aus Nordwest, Stärke 3 Bft (ein ganzer und ein halber Strich), wolkenlos. Frage 260. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440">
+  <rect x="0" y="0" width="440" height="440" fill="#FFFFFF"/>
+  <circle cx="300" cy="320" r="50" fill="#FFFFFF" stroke="#141414" stroke-width="10"/>
+  <line x1="264.6" y1="284.6" x2="116.2" y2="136.2" stroke="#141414" stroke-width="14" stroke-linecap="round"/>
+  <line x1="116.2" y1="136.2" x2="157.5" y2="50.2" stroke="#141414" stroke-width="14" stroke-linecap="round"/>
+  <line x1="148.7" y1="168.7" x2="170.7" y2="122.9" stroke="#141414" stroke-width="14" stroke-linecap="round"/>
+</svg>

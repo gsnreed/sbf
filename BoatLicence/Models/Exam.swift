@@ -133,3 +133,79 @@ struct ExamResult: Codable, Equatable, Identifiable {
         return true
     }
 }
+
+/// Score history of the exam simulations for the trend chart (oldest attempt first).
+struct ExamTrend: Equatable {
+    struct Point: Equatable, Identifiable {
+        let id: UUID
+        /// 1-based, counted in the selection shown.
+        let attempt: Int
+        let date: Date
+        let paperTitle: String
+        /// Share of correct answers, 0…100.
+        let percent: Double
+        let passed: Bool?
+    }
+
+    let points: [Point]
+
+    /// - Parameters:
+    ///   - results: The stored history, newest first (as in `ProgressManager.examResults`).
+    ///   - paperTitle: Only this exam paper; `nil` for all papers.
+    ///   - limit: Number of most recent attempts shown.
+    init(results: [ExamResult], paperTitle: String? = nil, limit: Int = 20) {
+        let selected = results
+            .filter { paperTitle == nil || $0.paperTitle == paperTitle }
+            .prefix(limit)
+            .reversed()
+        points = selected.enumerated().map { index, result in
+            Point(
+                id: result.id,
+                attempt: index + 1,
+                date: result.date,
+                paperTitle: result.paperTitle,
+                percent: result.total > 0 ? Double(result.correct) * 100 / Double(result.total) : 0,
+                passed: result.passed
+            )
+        }
+    }
+
+    var passedCount: Int { points.filter { $0.passed == true }.count }
+
+    /// Average of the last five attempts in percent.
+    var recentAverage: Double? { Self.average(points.suffix(5)) }
+
+    /// Change between the latest attempts and the ones before (up to three each), in percentage points.
+    var change: Double? {
+        let k = min(3, points.count / 2)
+        guard k > 0, let latest = Self.average(points.suffix(k)),
+              let before = Self.average(points.dropLast(k).suffix(k)) else { return nil }
+        return latest - before
+    }
+
+    /// Integer ticks for the x axis, at most `count`.
+    func axisTicks(count: Int = 6) -> [Int] {
+        guard let last = points.last?.attempt else { return [] }
+        let step = max(1, Int((Double(last) / Double(count)).rounded(.up)))
+        return Array(stride(from: 1, through: last, by: step))
+    }
+
+    /// Paper titles in the history, See before Binnen.
+    static func paperTitles(in results: [ExamResult]) -> [String] {
+        Array(Set(results.map(\.paperTitle))).sorted { lhs, rhs in
+            let order = ["Prüfungsbogen See", "Prüfungsbogen Binnen"]
+            return (order.firstIndex(of: lhs) ?? order.count, lhs) < (order.firstIndex(of: rhs) ?? order.count, rhs)
+        }
+    }
+
+    /// "Prüfungsbogen See" → "See".
+    static func shortTitle(_ paperTitle: String) -> String {
+        let prefix = "Prüfungsbogen "
+        return paperTitle.hasPrefix(prefix) ? String(paperTitle.dropFirst(prefix.count)) : paperTitle
+    }
+
+    private static func average<C: Collection>(_ points: C) -> Double? where C.Element == Point {
+        guard !points.isEmpty else { return nil }
+        return points.reduce(0) { $0 + $1.percent } / Double(points.count)
+    }
+}

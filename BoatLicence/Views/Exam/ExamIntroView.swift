@@ -30,6 +30,8 @@ struct ExamIntroView: View {
                 }
 
                 if !model.progress.examResults.isEmpty {
+                    ExamTrendSection(results: model.progress.examResults)
+
                     VStack(spacing: 12) {
                         SectionHeader(title: "Letzte Simulationen", systemImage: "clock.arrow.circlepath")
                         VStack(spacing: 0) {

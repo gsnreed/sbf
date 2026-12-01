@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mitte-Fahrwasser-Tonne: rot-weiß senkrecht gestreift, roter Ball. Frage 190. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="470" viewBox="0 0 420 470">
+  <rect x="0" y="0" width="420" height="470" fill="#FFFFFF"/>
+  <polygon points="177,347.3 187.5,129.8 175.5,129.2 165,346.7" fill="#E3102D"/>
+  <polygon points="255,346.7 244.5,129.2 232.5,129.8 243,347.3" fill="#E3102D"/>
+  <polygon points="172.8,349.4 248.3,295.1 244.8,290.2 169.2,344.6" fill="#E3102D"/>
+  <polygon points="250.8,344.6 175.2,290.2 171.7,295.1 247.2,349.4" fill="#E3102D"/>
+  <polygon points="175.3,295 245.9,240.6 242.2,235.9 171.7,290.2" fill="#E3102D"/>
+  <polygon points="248.3,290.2 177.8,235.9 174.1,240.6 244.7,295" fill="#E3102D"/>
+  <polygon points="177.9,240.6 243.5,186.2 239.6,181.6 174.1,235.9" fill="#E3102D"/>
+  <polygon points="245.9,235.9 180.4,181.6 176.5,186.2 242.1,240.6" fill="#E3102D"/>
+  <polygon points="180.5,186.1 241.1,131.7 237,127.3 176.5,181.6" fill="#E3102D"/>
+  <polygon points="243.5,181.6 183,127.3 178.9,131.7 239.5,186.1" fill="#E3102D"/>
+  <polygon points="168,117.5 252,117.5 252,131 168,131" fill="#E3102D"/>
+  <polygon points="177,347.3 187.5,129.8 175.5,129.2 165,346.7" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="255,346.7 244.5,129.2 232.5,129.8 243,347.3" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="172.8,349.4 248.3,295.1 244.8,290.2 169.2,344.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="250.8,344.6 175.2,290.2 171.7,295.1 247.2,349.4" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="175.3,295 245.9,240.6 242.2,235.9 171.7,290.2" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="248.3,290.2 177.8,235.9 174.1,240.6 244.7,295" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="177.9,240.6 243.5,186.2 239.6,181.6 174.1,235.9" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="245.9,235.9 180.4,181.6 176.5,186.2 242.1,240.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="180.5,186.1 241.1,131.7 237,127.3 176.5,181.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="243.5,181.6 183,127.3 178.9,131.7 239.5,186.1" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="168,117.5 252,117.5 252,131 168,131" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="102,440 102,389 126,365 126,365 126,440" fill="#E3102D"/>
+  <polygon points="126,365 126,365 150,365 150,440 126,440" fill="#FFFFFF"/>
+  <polygon points="150,365 174,365 174,440 150,440" fill="#E3102D"/>
+  <polygon points="174,365 198,365 198,440 174,440" fill="#FFFFFF"/>
+  <polygon points="198,365 222,365 222,440 198,440" fill="#E3102D"/>
+  <polygon points="222,365 246,365 246,440 222,440" fill="#FFFFFF"/>
+  <polygon points="246,365 270,365 270,440 246,440" fill="#E3102D"/>
+  <polygon points="270,365 294,365 294,365 294,440 270,440" fill="#FFFFFF"/>
+  <polygon points="294,365 294,365 318,389 318,440 294,440" fill="#E3102D"/>
+  <polygon points="102,440 102,389 126,365 294,365 318,389 318,440" fill="none" stroke="#141414" stroke-width="2.5"/>
+  <polygon points="165,365 255,365 255,347 165,347" fill="#FFFFFF"/>
+  <polygon points="165,365 255,365 255,347 165,347" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="210" y1="117.5" x2="210" y2="94.1" stroke="#141414" stroke-width="3.9"/>
+  <circle cx="210" cy="70.7" r="23.4" fill="#E3102D" stroke="#141414" stroke-width="2"/>
+  <path d="M146.1 37.5Q140.7 46.9 138.1 56Q135.4 65.1 135.4 74.5Q135.4 83.9 138.1 93.1Q140.7 102.3 146.1 111.6H139.6Q133.5 102.1 130.5 92.9Q127.5 83.6 127.5 74.5Q127.5 65.5 130.5 56.3Q133.5 47.1 139.6 37.5Z" fill="#141414"/>
+  <path d="M273.9 37.5H280.4Q286.5 47.1 289.5 56.3Q292.5 65.5 292.5 74.5Q292.5 83.6 289.5 92.9Q286.5 102.1 280.4 111.6H273.9Q279.3 102.3 281.9 93.1Q284.6 83.9 284.6 74.5Q284.6 65.1 281.9 56Q279.3 46.9 273.9 37.5Z" fill="#141414"/>
+  <line x1="60" y1="440" x2="360" y2="440" stroke="#141414" stroke-width="3"/>
+</svg>

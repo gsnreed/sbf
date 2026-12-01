@@ -139,9 +139,9 @@ struct SettingsView: View {
             let names = missing.map(\.title).joined(separator: " und ")
             notes.append("\(names) (Kartenarbeit auf der Übungskarte D49) sind nicht Teil der App; die App enthält die Multiple-Choice-Fragen der Kataloge Binnen und See.")
         }
-        if case .exam(let requirement) = model.examOutcome, requirement.withoutMotor != nil,
-           !model.allQuestions.contains(where: \.isMotorQuestion) {
-            notes.append("Für Binnen S werden Motorfragen nicht geprüft. Der Fragenkatalog kennzeichnet sie nicht, deshalb enthält die App vorerst alle Fragen dieser Teile.")
+        if case .exam(let requirement) = model.examOutcome, requirement.withoutMotor != nil {
+            let count = model.allQuestions.filter(\.isMotorQuestion).count
+            notes.append("Für Binnen S werden keine Motorfragen geprüft. Der amtliche Katalog kennzeichnet sie nicht; die App lässt deshalb nach eigener Einordnung \(count) Fragen zu Motor und Propeller, Tanken, Wasserski und Wassermotorrad sowie zur Fahrerlaubnis für Motorboote weg.")
         }
         if model.examOutcome == .conversionOnly {
             notes.append("Du kannst trotzdem mit allen Fragen üben.")

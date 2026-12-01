@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Abzweigung: grün-rot-grün mit grünem Kegel, Steuerbordseite des durchgehenden Fahrwassers. Frage 195. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="480" viewBox="0 0 440 480">
+  <rect x="0" y="0" width="440" height="480" fill="#FFFFFF"/>
+  <polygon points="112,450 112,399 136,375 304,375 328,399 328,450" fill="#3FA650"/>
+  <polygon points="175,375 265,375 265,357 175,357" fill="#3FA650"/>
+  <polygon points="191.5,262.9 197.5,139.8 185.5,139.2 179.5,262.9" fill="#3FA650"/>
+  <polygon points="187.2,353.2 191.5,262.9 179.5,262.9 175.2,353.2" fill="#E3102D"/>
+  <polygon points="187,357.3 187.2,353.2 175.2,353.2 175,356.7" fill="#3FA650"/>
+  <polygon points="260.5,262.9 254.5,139.2 242.5,139.8 248.5,262.9" fill="#3FA650"/>
+  <polygon points="264.8,353.2 260.5,262.9 248.5,262.9 252.8,353.2" fill="#E3102D"/>
+  <polygon points="265,356.7 264.8,353.2 252.8,353.2 253,357.3" fill="#3FA650"/>
+  <polygon points="191.3,353.2 258.3,305.1 254.8,300.2 181.1,353.2" fill="#E3102D"/>
+  <polygon points="182.8,359.4 191.3,353.2 181.1,353.2 179.2,354.6" fill="#3FA650"/>
+  <polygon points="258.9,353.2 185.2,300.2 181.7,305.1 248.7,353.2" fill="#E3102D"/>
+  <polygon points="260.8,354.6 258.9,353.2 248.7,353.2 257.2,359.4" fill="#3FA650"/>
+  <polygon points="239.9,262.9 255.9,250.6 252.2,245.9 230,262.9" fill="#3FA650"/>
+  <polygon points="185.3,305 239.9,262.9 230,262.9 181.7,300.2" fill="#E3102D"/>
+  <polygon points="210,262.9 187.8,245.9 184.1,250.6 200.1,262.9" fill="#3FA650"/>
+  <polygon points="258.3,300.2 210,262.9 200.1,262.9 254.7,305" fill="#E3102D"/>
+  <polygon points="187.9,250.6 253.5,196.2 249.6,191.6 184.1,245.9" fill="#3FA650"/>
+  <polygon points="255.9,245.9 190.4,191.6 186.5,196.2 252.1,250.6" fill="#3FA650"/>
+  <polygon points="190.5,196.1 251.1,141.7 247,137.3 186.5,191.6" fill="#3FA650"/>
+  <polygon points="253.5,191.6 193,137.3 188.9,141.7 249.5,196.1" fill="#3FA650"/>
+  <polygon points="178,127.5 262,127.5 262,141 178,141" fill="#3FA650"/>
+  <polygon points="112,450 112,399 136,375 304,375 328,399 328,450" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="175,375 265,375 265,357 175,357" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="187,357.3 197.5,139.8 185.5,139.2 175,356.7" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="265,356.7 254.5,139.2 242.5,139.8 253,357.3" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="182.8,359.4 258.3,305.1 254.8,300.2 179.2,354.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="260.8,354.6 185.2,300.2 181.7,305.1 257.2,359.4" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="185.3,305 255.9,250.6 252.2,245.9 181.7,300.2" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="258.3,300.2 187.8,245.9 184.1,250.6 254.7,305" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="187.9,250.6 253.5,196.2 249.6,191.6 184.1,245.9" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="255.9,245.9 190.4,191.6 186.5,196.2 252.1,250.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="190.5,196.1 251.1,141.7 247,137.3 186.5,191.6" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="253.5,191.6 193,137.3 188.9,141.7 249.5,196.1" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="178,127.5 262,127.5 262,141 178,141" fill="none" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="220" y1="127.5" x2="220" y2="103.2" stroke="#141414" stroke-width="4.1"/>
+  <polygon points="220,57.3 254.2,103.9 185.8,103.9" fill="#3FA650" stroke="#141414" stroke-width="2"/>
+  <path d="M195.9 402.6H200.2V390.4L195.8 391.3V388L200.2 387H204.8V402.6H209.2V406H195.9ZM214 402.6H218.3V390.4L213.9 391.3V388L218.3 387H222.9V402.6H227.3V406H214ZM231.6 405.6V402.1Q232.8 402.6 233.9 402.9Q234.9 403.2 236 403.2Q238.2 403.2 239.4 402Q240.6 400.7 240.8 398.4Q240 399 239 399.3Q238 399.6 236.9 399.6Q234 399.6 232.2 397.9Q230.4 396.2 230.4 393.5Q230.4 390.4 232.4 388.6Q234.4 386.7 237.7 386.7Q241.4 386.7 243.4 389.2Q245.5 391.7 245.5 396.3Q245.5 401 243.1 403.7Q240.7 406.4 236.6 406.4Q235.3 406.4 234 406.2Q232.8 406 231.6 405.6ZM237.7 396.5Q239 396.5 239.6 395.6Q240.3 394.8 240.3 393.1Q240.3 391.5 239.6 390.6Q239 389.8 237.7 389.8Q236.4 389.8 235.7 390.6Q235.1 391.5 235.1 393.1Q235.1 394.8 235.7 395.6Q236.4 396.5 237.7 396.5Z" fill="#141414"/>
+  <line x1="190" y1="412" x2="250" y2="412" stroke="#141414" stroke-width="2.5"/>
+  <path d="M187.1 419H191.9V426.3H199.2V419H204V438H199.2V430H191.9V438H187.1ZM208.8 419H214.3L221.2 432V419H225.8V438H220.3L213.4 425V438H208.8ZM244.7 434.4H253.1V438H239.3V434.4L246.2 428.3Q247.1 427.5 247.6 426.7Q248 425.9 248 425Q248 423.7 247.1 422.9Q246.2 422 244.8 422Q243.6 422 242.3 422.5Q240.9 423 239.3 424V419.8Q241 419.3 242.6 419Q244.2 418.7 245.8 418.7Q249.2 418.7 251.1 420.2Q252.9 421.7 252.9 424.4Q252.9 425.9 252.1 427.3Q251.3 428.6 248.8 430.9Z" fill="#141414"/>
+  <line x1="60" y1="450" x2="380" y2="450" stroke="#141414" stroke-width="3"/>
+</svg>

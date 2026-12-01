@@ -208,7 +208,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-015",
@@ -223,7 +224,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-016",
@@ -613,7 +615,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-042",
@@ -628,7 +631,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-043",
@@ -643,7 +647,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-044",
@@ -658,7 +663,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-045",
@@ -673,7 +679,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-046",
@@ -688,7 +695,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-047",
@@ -703,7 +711,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-048",
@@ -718,7 +727,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-049",
@@ -733,7 +743,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-050",
@@ -748,7 +759,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-051",
@@ -763,7 +775,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-052",
@@ -778,7 +791,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-053",
@@ -793,7 +807,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-054",
@@ -808,7 +823,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-055",
@@ -823,7 +839,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-056",
@@ -838,7 +855,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-057",
@@ -853,7 +871,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-058",
@@ -883,7 +902,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-060",
@@ -1093,7 +1113,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-074",
@@ -1168,7 +1189,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-079",
@@ -1183,7 +1205,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-080",
@@ -1198,7 +1221,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-081",
@@ -1288,7 +1312,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-087",
@@ -2023,7 +2048,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-136",
@@ -2128,7 +2154,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-143",
@@ -3208,7 +3235,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-215",
@@ -3313,7 +3341,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-222",
@@ -3328,7 +3357,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-223",
@@ -3343,7 +3373,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-224",
@@ -3358,7 +3389,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-225",
@@ -3373,7 +3405,8 @@
       ],
       "correctAnswer": 0,
       "explanation": null,
-      "image": null
+      "image": null,
+      "motor": true
     },
     {
       "id": "sbf-226",

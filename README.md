@@ -77,18 +77,18 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 | `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
 | `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). |
 | `image` | nein | Bildname, siehe unten (`null` = kein Bild). |
-| `motor` | nein | `true` kennzeichnet eine Motorfrage. Für Binnen S („ohne Motorfragen“) werden solche Fragen ausgeblendet. Der amtliche Katalog kennzeichnet sie nicht; Standard ist `false`. |
+| `motor` | nein | `true` kennzeichnet eine Motorfrage. Für Binnen S („ohne Motorfragen“) werden solche Fragen ausgeblendet. Der amtliche Katalog kennzeichnet sie nicht; die 33 gekennzeichneten Fragen sind eine eigene Einordnung, siehe [Motorfragen](Motorfragen.md). Standard ist `false`. |
 
 Fehlerhafte Einträge (fehlende Pflichtfelder, `correctAnswer` außerhalb des Bereichs, doppelte
 IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wie viele es waren.
 
 ### Bilder
 
-Die 65 Abbildungen des Binnen-Katalogs sind als Vektorgrafiken (SVG) im Asset-Katalog
-`BoatLicence/Resources/Assets.xcassets` angelegt; das Feld `image` enthält den Namen des
-Image Sets, z. B. `frage_017`. Die 58 Abbildungen der See-Fragen heißen `see_frage_NNN` und werden
-vorerst als Vorlage aus dem PDF angezeigt (farbig, `QuestionImages/Vorlagen/`). Eine Übersicht mit Fragetext und richtiger Antwort steht in der
-**[Bilder-Checkliste](Bilder-Checkliste.md)**.
+Alle 123 Abbildungen sind als Vektorgrafiken (SVG) im Asset-Katalog
+`BoatLicence/Resources/Assets.xcassets` angelegt: 65 aus dem Binnen-Katalog (`frage_NNN`) und 58 aus
+dem See-Katalog (`see_frage_NNN`). Das Feld `image` enthält den Namen des Image Sets. Eine Übersicht
+mit Fragetext und richtiger Antwort steht in der **[Bilder-Checkliste](Bilder-Checkliste.md)**.
+Die See-Bilder werden mit den Skripten in [`tools/see_images`](tools/see_images/README.md) erzeugt.
 
 **Bild ersetzen oder neu hinzufügen (empfohlen: Vektorgrafik):**
 
@@ -132,13 +132,17 @@ Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in d
   es keine Rückmeldung, Antworten können bis zur Abgabe geändert werden. Bei Zeitablauf wird
   automatisch abgegeben.
 - Auswertung pro Teil (ein Punkt pro richtiger Antwort; jeder Teil muss bestanden werden, SpFV § 8
-  Abs. 6), Durchsicht aller Fragen, „Fehler wiederholen“ und Verlauf der letzten Simulationen.
+  Abs. 6), Durchsicht aller Fragen, „Fehler wiederholen“ und Liste der letzten Simulationen.
   Beantwortete Fragen fließen in die Lernfächer ein.
+- Verlauf: Ab zwei Simulationen zeigt ein Diagramm den Anteil richtiger Antworten pro Versuch
+  (letzte 20, filterbar nach Prüfungsbogen) mit Anzahl bestandener Versuche, Durchschnitt der letzten
+  fünf und Tendenz. Es steht auf der Seite „Prüfungssimulation“ und in der Statistik.
 - Bestehensgrenzen (`ExamRules` in `BoatLicence/Models/Exam.swift`): Basisfragen 5 von 7,
   spezifische Fragen 18 von 23, Navigationsaufgabe 7 von 9 – die SpFV selbst nennt keine Werte, sie
   stammen aus den Richtlinien der beliehenen Verbände (übereinstimmend in Ausbildungsunterlagen).
   Segeln 5 von 7 ist nach demselben Schema angenommen; für die Blöcke „ohne Motorfragen“ ist keine
-  Grenze hinterlegt, dort wird nur die Punktzahl angezeigt.
+  Grenze hinterlegt, dort wird nur die Punktzahl angezeigt. Welche Fragen dort fehlen, steht in
+  [Motorfragen](Motorfragen.md).
 - Die Navigationsaufgabe wird nicht simuliert.
 
 ## Lernsystem
@@ -181,7 +185,7 @@ BoatLicence/
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
   Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Prüfungssimulation, Statistik, Einstellungen
-  Resources/      questions.json (513 Fragen), Assets.xcassets (65 Binnen-Bilder als SVG), QuestionImages/Vorlagen/ (58 See-Bilder aus dem PDF)
+  Resources/      questions.json (513 Fragen), Assets.xcassets (123 Bilder als SVG: 65 Binnen, 58 See)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 

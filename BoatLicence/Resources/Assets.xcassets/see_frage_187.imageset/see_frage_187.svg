@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dauernde Sperrung: Ball über zwei Kegeln Spitze an Spitze; nachts Rot-Grün-Weiß. Frage 187. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <rect x="0" y="0" width="800" height="520" fill="#FFFFFF"/>
+  <rect x="40" y="30" width="330" height="460" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+  <rect x="160.4" y="66.8" width="10" height="386.4" fill="#141414"/>
+  <rect x="79.6" y="117" width="240.9" height="10" fill="#141414"/>
+  <line x1="304.5" y1="127" x2="304.5" y2="341" stroke="#141414" stroke-width="3"/>
+  <circle cx="304.5" cy="167" r="26" fill="#141414"/>
+  <polygon points="276.5,205 332.5,205 304.5,261" fill="#141414"/>
+  <polygon points="304.5,273 332.5,329 276.5,329" fill="#141414"/>
+  <rect x="430" y="30" width="330" height="460" fill="#0A0A0A" stroke="#141414" stroke-width="4"/>
+  <rect x="550.4" y="66.8" width="10" height="386.4" fill="#FFFFFF"/>
+  <rect x="469.6" y="117" width="240.9" height="10" fill="#FFFFFF"/>
+  <line x1="694.5" y1="127" x2="694.5" y2="333" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="694.5" cy="167" r="36" fill="#FF2A2A" fill-opacity="0.25"/>
+  <circle cx="694.5" cy="167" r="26" fill="#FF2A2A"/>
+  <circle cx="694.5" cy="231" r="36" fill="#3DDC5C" fill-opacity="0.25"/>
+  <circle cx="694.5" cy="231" r="26" fill="#3DDC5C"/>
+  <circle cx="694.5" cy="295" r="36" fill="#FFFFFF" fill-opacity="0.25"/>
+  <circle cx="694.5" cy="295" r="26" fill="#FFFFFF"/>
+</svg>
