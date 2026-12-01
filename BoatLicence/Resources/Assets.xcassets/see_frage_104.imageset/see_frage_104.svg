@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manövrierbehindertes Fahrzeug: Ball, Rhombus, Ball. Frage 104. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470">
+  <rect x="3" y="3" width="794" height="464" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+  <g transform="translate(-102.8,-97) scale(1.308)">
+    <polygon points="99,303 113.6,307.3 128.3,311.1 143.9,313.8 159.4,316.4 175,318.9 190.5,321.4 206.1,323.8 221.6,326.2 237.2,328.6 252.8,330.9 268.3,333.2 283.9,335.4 299.4,337.7 315,339.9 330.5,342 346.1,344.1 361.6,346.2 377.2,348.2 392.8,350.2 408.3,352.2 423.9,354.1 439.4,355.9 455,357.7 470.5,359.4 486.2,361 501.9,362.4 517.7,363.5 533.6,364.4 549.7,365 565.8,365.4 582.2,365.4 598.7,365 615.4,364.2 632.5,362.8 650.1,360.5 670,354.8 670,354.8 658.8,348.1 645.3,344.5 631.2,341.5 616.9,338.9 602.3,336.5 587.5,334.2 572.6,332.1 557.5,330 542.3,328.1 527,326.2 511.6,324.4 496.1,322.7 480.6,320.9 465,319.1 449.5,317.3 433.9,315.4 418.4,313.4 402.8,311.4 387.2,309.4 371.7,307.3 356.1,305.2 340.6,303.1 325,300.9 309.5,298.6 293.9,296.4 278.4,294.1 262.8,291.8 247.2,289.4 231.7,287 216.1,284.6 200.6,282.1 185,279.6 169.5,277 153.9,274.3 137.6,272.8 121,271.4" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="99,303 113.6,307.3 128.3,311.1 143.9,313.8 159.4,316.4 175,318.9 190.5,321.4 206.1,323.8 221.6,326.2 237.2,328.6 252.8,330.9 268.3,333.2 283.9,335.4 299.4,337.7 315,339.9 330.5,342 346.1,344.1 361.6,346.2 377.2,348.2 392.8,350.2 408.3,352.2 423.9,354.1 439.4,355.9 455,357.7 470.5,359.4 486.2,361 501.9,362.4 517.7,363.5 533.6,364.4 549.7,365 565.8,365.4 582.2,365.4 598.7,365 615.4,364.2 632.5,362.8 650.1,360.5 670,354.8 647.6,406.8 627,413.8 611.6,413.4 596.3,412.7 581.2,411.8 566.3,410.6 551.4,409.3 536.7,407.9 522.1,406.3 507.5,404.6 493.1,402.8 478.7,400.8 464.3,398.8 450,396.8 435.7,394.7 421.4,392.7 407.1,390.6 392.8,388.6 378.5,386.6 364.2,384.5 349.9,382.5 335.5,380.4 321.2,378.4 306.9,376.3 292.6,374.3 278.3,372.2 264,370.2 249.7,368.2 235.4,366.1 221.1,364.1 206.7,362 192.4,360 178.1,357.9 163.8,355.9 149.5,353.8 135.2,351.8 121.2,349.3" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polyline points="113.6,316.5 128.3,320.3 143.9,323 159.4,325.6 175,328.1 190.5,330.6 206.1,333 221.6,335.4 237.2,337.8 252.8,340.1 268.3,342.4 283.9,344.6 299.4,346.9 315,349.1 330.5,351.2 346.1,353.3 361.6,355.4 377.2,357.4 392.8,359.4 408.3,361.4 423.9,363.3 439.4,365.1 455,366.9 470.5,368.6 486.2,370.2 501.9,371.6 517.7,372.7 533.6,373.6 549.7,374.2 565.8,374.6 582.2,374.6 598.7,374.2 615.4,373.4 632.5,372" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="398,308.2 487.6,321 471.6,344 382,331.2" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="487.6,331.1 471.6,354.1 471.6,344 487.6,321" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="382,341.3 471.6,354.1 471.6,344 382,331.2" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="509.2,322.6 565.2,330.6 550.8,351.3 494.8,343.3" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="565.2,340.7 550.8,361.4 550.8,351.3 565.2,330.6" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="494.8,353.4 550.8,361.4 550.8,351.3 494.8,343.3" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="165.3,220.3 166,218.4 167.8,216.7 170.7,215.3 174.3,214.2 178.6,213.6 183.1,213.5 187.6,213.9 191.8,214.8 195.4,216 198.1,217.6 199.8,219.4 200.3,221.3 200.3,301.8 199.6,303.7 197.8,305.4 194.9,306.8 191.3,307.9 187,308.5 182.5,308.6 178,308.2 173.8,307.3 170.2,306.1 167.5,304.5 165.8,302.7 165.3,300.8" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="199.6,223.2 197.8,224.9 194.9,226.3 191.3,227.4 187,228 182.5,228.1 178,227.7 173.8,226.8 170.2,225.6 167.5,224 165.9,222.2 165.3,220.3 166,218.4 167.8,216.7 170.7,215.3 174.3,214.2 178.6,213.6 183.1,213.5 187.6,213.9 191.8,214.8 195.4,216 198.1,217.6 199.7,219.4 200.3,221.3" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="232.6,252.6 322.2,265.4 301,295.8 211.4,283" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="322.2,304.5 301,334.9 301,295.8 322.2,265.4" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="211.4,322.1 301,334.9 301,295.8 211.4,283" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="252.4,231.9 314,240.7 298,263.7 236.4,254.9" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="314,268.3 298,291.3 298,263.7 314,240.7" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="236.4,282.5 298,291.3 298,263.7 236.4,254.9" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="624.4,332 652.4,336 642.8,349.8 614.8,345.8" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="652.4,349.8 642.8,363.6 642.8,349.8 652.4,336" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="614.8,359.6 642.8,363.6 642.8,349.8 614.8,345.8" fill="#FFFFFF" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="653.2" y1="354.2" x2="653.2" y2="264.5" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="124" y1="292.9" x2="124" y2="253.8" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="278" y1="248.2" x2="278" y2="94.1" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="286" y1="105.6" x2="270" y2="128.6" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="574.8" y1="349.7" x2="574.8" y2="205.5" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="582" y1="218.2" x2="567.6" y2="238.8" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="574.8" y1="205.5" x2="667.2" y2="354.7" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="278" y1="94.1" x2="574.8" y2="205.5" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="278" y1="117.1" x2="278" y2="243.1" stroke="#000000" stroke-width="2.5"/>
+    <circle cx="278" cy="139.1" r="15" fill="#000000"/>
+    <polygon points="278,161.1 292,180.1 278,199.1 264,180.1" fill="#000000"/>
+    <circle cx="278" cy="221.1" r="15" fill="#000000"/>
+  </g>
+</svg>

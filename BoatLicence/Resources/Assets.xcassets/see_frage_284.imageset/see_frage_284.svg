@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flaggensignal N über C: Fahrzeug in Seenot. Frage 284. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="520" viewBox="0 0 420 520">
+  <rect x="0" y="0" width="420" height="520" fill="#FFFFFF"/>
+  <path d="M60,30 L120,30" stroke="#141414" stroke-width="5"/>
+  <path d="M90,30 Q74,260 54,500" fill="none" stroke="#141414" stroke-width="5"/>
+  <rect x="120" y="60" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="164" y="60" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="208" y="60" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="252" y="60" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="120" y="104" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="164" y="104" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="208" y="104" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="252" y="104" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="120" y="148" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="164" y="148" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="208" y="148" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="252" y="148" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="120" y="192" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="164" y="192" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="208" y="192" width="44" height="44" fill="#FFFFFF"/>
+  <rect x="252" y="192" width="44" height="44" fill="#1F6FD1"/>
+  <rect x="120" y="60" width="176" height="176" fill="none" stroke="#141414" stroke-width="3"/>
+  <rect x="120" y="276" width="176" height="34" fill="#1F6FD1"/>
+  <rect x="120" y="310" width="176" height="34" fill="#FFFFFF"/>
+  <rect x="120" y="344" width="176" height="40" fill="#E3102D"/>
+  <rect x="120" y="384" width="176" height="34" fill="#FFFFFF"/>
+  <rect x="120" y="418" width="176" height="34" fill="#1F6FD1"/>
+  <rect x="120" y="276" width="176" height="176" fill="none" stroke="#141414" stroke-width="3"/>
+  <line x1="90" y1="34" x2="120" y2="60" stroke="#141414" stroke-width="2.5"/>
+  <line x1="78" y1="236" x2="120" y2="236" stroke="#141414" stroke-width="2.5"/>
+  <line x1="74" y1="276" x2="120" y2="276" stroke="#141414" stroke-width="2.5"/>
+</svg>

@@ -4,16 +4,20 @@ import XCTest
 final class QuestionRepositoryTests: XCTestCase {
     private let repository = QuestionRepository()
 
-    // MARK: Bundled catalogue (SBF Binnen, August 2023)
+    // MARK: Bundled catalogues (SBF Binnen and SBF See, August 2023)
 
     func testBundledCatalogueLoads() throws {
         let result = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self))
-        XCTAssertEqual(result.questions.count, 300)
+        // Binnen 1–300 plus See 73–285 (the Basisfragen 1–72 are shared).
+        XCTAssertEqual(result.questions.count, 300 + 213)
         XCTAssertEqual(result.skippedCount, 0)
 
         let ids = result.questions.map(\.id)
         XCTAssertEqual(Set(ids).count, ids.count, "IDs must be unique")
-        XCTAssertEqual(result.questions.map(\.number), Array(1...300), "Numbers 1–300 in order")
+        let binnen = result.questions.filter { $0.id.hasPrefix("sbf-") }
+        XCTAssertEqual(binnen.map(\.number), Array(1...300), "Binnen numbers 1–300 in order")
+        let see = result.questions.filter { $0.id.hasPrefix("see-") }
+        XCTAssertEqual(see.map(\.number), Array(73...285), "See numbers 73–285 in order")
 
         for question in result.questions {
             XCTAssertEqual(question.answers.count, 4, question.id)
@@ -27,11 +31,27 @@ final class QuestionRepositoryTests: XCTestCase {
         let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
         XCTAssertEqual(
             QuestionRepository.topics(in: questions),
-            ["Basisfragen", "Spezifische Fragen Binnen", "Spezifische Fragen Segeln"]
+            ["Basisfragen", "Spezifische Fragen Binnen", "Spezifische Fragen Segeln", "Spezifische Fragen See"]
         )
         XCTAssertEqual(questions.filter { $0.topic == "Basisfragen" }.map(\.number), Array(1...72))
         XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen Binnen" }.map(\.number), Array(73...253))
         XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen Segeln" }.map(\.number), Array(254...300))
+        XCTAssertEqual(questions.filter { $0.topic == "Spezifische Fragen See" }.map(\.number), Array(73...285))
+    }
+
+    func testEngineQuestionsAreMarked() throws {
+        let questions = try repository.loadBundled(bundle: Bundle(for: AppModelAnchor.self)).questions
+        let motor = questions.filter(\.isMotorQuestion)
+        // The app's own classification (the official catalogue has no marking), see Motorfragen.md.
+        XCTAssertEqual(motor.map(\.number), [14, 15, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59,
+                                             73, 78, 79, 80, 86, 135, 142, 214, 221, 222, 223, 224, 225])
+        XCTAssertTrue(motor.allSatisfy { $0.id.hasPrefix("sbf-") })
+        XCTAssertTrue(motor.allSatisfy { $0.topic == "Basisfragen" || $0.topic == "Spezifische Fragen Binnen" })
+
+        // Sail-only learners still learn the rules towards motor vessels.
+        let byID = Dictionary(uniqueKeysWithValues: questions.map { ($0.id, $0) })
+        XCTAssertEqual(byID["sbf-140"]?.isMotorQuestion, false)
+        XCTAssertEqual(byID["sbf-157"]?.isMotorQuestion, false)
     }
 
     func testSoundSignalsAreWrittenAsText() throws {
@@ -40,15 +60,25 @@ final class QuestionRepositoryTests: XCTestCase {
         XCTAssertTrue(questions[4].question.contains("(—)"), "Q5: long tone")
         XCTAssertTrue(questions[161].question.hasSuffix("(— •)"), "Q162")
         XCTAssertTrue(questions[166].question.hasSuffix("(— — — • •)"), "Q167")
+
+        let see = Dictionary(uniqueKeysWithValues: questions.map { ($0.id, $0) })
+        XCTAssertTrue(try XCTUnwrap(see["see-116"]).question.contains("(—)"), "See 116")
+        XCTAssertTrue(try XCTUnwrap(see["see-282"]).question.hasSuffix("(• • • — — — • • •)"), "See 282: SOS")
+        let distress = try XCTUnwrap(see["see-279"]).answers
+        XCTAssertTrue(distress[0].contains("(• • • — — — • • •)"), "See 279 a: SOS")
+        XCTAssertTrue(distress[3].contains("(— — — • • • — — —)"), "See 279 d: wrong signal")
     }
 
-    func testEveryReferencedImageOrPlaceholderExists() throws {
+    func testEveryReferencedImageExistsAsVectorImage() throws {
         let bundle = Bundle(for: AppModelAnchor.self)
         let questions = try repository.loadBundled(bundle: bundle).questions
         let withImages = questions.filter { $0.image != nil }
-        XCTAssertFalse(withImages.isEmpty)
+        // 65 Binnen images and 58 See images, all drawn as SVG in the asset catalogue.
+        XCTAssertEqual(withImages.count, 65 + 58)
         for question in withImages {
-            XCTAssertNotNil(QuestionImageLoader.resolve(named: question.image!, bundle: bundle), question.image!)
+            let resolved = QuestionImageLoader.resolve(named: question.image!, bundle: bundle)
+            XCTAssertNotNil(resolved, question.image!)
+            XCTAssertEqual(resolved?.isPlaceholder, false, "\(question.image!) should not fall back to a PDF template")
         }
     }
 

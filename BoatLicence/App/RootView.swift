@@ -20,6 +20,10 @@ struct RootView: View {
             SessionContainerView(session: session)
                 .environment(model)
         }
+        .fullScreenCover(item: $model.activeExam) { exam in
+            ExamContainerView(exam: exam)
+                .environment(model)
+        }
         .sheet(item: $model.emptyNotice) { notice in
             EmptyNoticeSheet(notice: notice)
                 .presentationDetents([.medium])

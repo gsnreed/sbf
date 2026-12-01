@@ -30,14 +30,20 @@ neue Dateien einfach in die Ordner legen, in Xcode muss nichts hinzugefügt werd
 
 ## Fragenkatalog
 
-Die App enthält den amtlichen **Fragen- und Antwortenkatalog für den Sportbootführerschein Binnen**
-(ELWIS, gültig ab 01. August 2023) mit allen 300 Fragen in drei Themen:
+Die App enthält die amtlichen **Fragen- und Antwortenkataloge für den Sportbootführerschein Binnen
+und See** (ELWIS, gültig ab 01. August 2023) – insgesamt 513 Multiple-Choice-Fragen in vier Themen:
 
-| Thema | Fragen |
-|---|---|
-| Basisfragen | 1–72 |
-| Spezifische Fragen Binnen | 73–253 |
-| Spezifische Fragen Segeln | 254–300 |
+| Thema | Fragen | IDs |
+|---|---|---|
+| Basisfragen (in beiden Katalogen identisch) | 1–72 | `sbf-001` … `sbf-072` |
+| Spezifische Fragen Binnen | 73–253 | `sbf-073` … `sbf-253` |
+| Spezifische Fragen Segeln | 254–300 | `sbf-254` … `sbf-300` |
+| Spezifische Fragen See | 73–285 | `see-073` … `see-285` |
+
+Die Nummern sind die amtlichen Nummern des jeweiligen Katalogs; deshalb gibt es z. B. eine Frage 107
+bei Binnen und eine bei See (die App zeigt dazu das Thema an). Die **Navigationsaufgaben** des
+See-Katalogs (286–300, Kartenarbeit auf der Übungskarte D49) sind kein Multiple Choice und nicht
+Teil der App.
 
 Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 
@@ -69,18 +75,20 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 | `correctAnswer` | ja | Index ab 0 (0–3). |
 | `number` | nein | Wird angezeigt und ist durchsuchbar. Standard: Position in der Datei. |
 | `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
-| `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). |
+| `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). Wird angezeigt, sobald die Rückmeldungskarte unter der Frage wieder eingeschaltet ist (in `QuestionScreen.swift` auskommentiert). |
 | `image` | nein | Bildname, siehe unten (`null` = kein Bild). |
+| `motor` | nein | `true` kennzeichnet eine Motorfrage. Für Binnen S („ohne Motorfragen“) werden solche Fragen ausgeblendet. Der amtliche Katalog kennzeichnet sie nicht; die 33 gekennzeichneten Fragen sind eine eigene Einordnung, siehe [Motorfragen](Motorfragen.md). Standard ist `false`. |
 
 Fehlerhafte Einträge (fehlende Pflichtfelder, `correctAnswer` außerhalb des Bereichs, doppelte
 IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wie viele es waren.
 
 ### Bilder
 
-65 Fragen haben eine Abbildung. Alle sind als Vektorgrafiken (SVG) im Asset-Katalog
-`BoatLicence/Resources/Assets.xcassets` angelegt; das Feld `image` enthält den Namen des
-Image Sets, z. B. `frage_017`. Eine Übersicht mit Fragetext und richtiger Antwort steht in der
-**[Bilder-Checkliste](Bilder-Checkliste.md)**.
+Alle 123 Abbildungen sind als Vektorgrafiken (SVG) im Asset-Katalog
+`BoatLicence/Resources/Assets.xcassets` angelegt: 65 aus dem Binnen-Katalog (`frage_NNN`) und 58 aus
+dem See-Katalog (`see_frage_NNN`). Das Feld `image` enthält den Namen des Image Sets. Eine Übersicht
+mit Fragetext und richtiger Antwort steht in der **[Bilder-Checkliste](Bilder-Checkliste.md)**.
+Die See-Bilder werden mit den Skripten in [`tools/see_images`](tools/see_images/README.md) erzeugt.
 
 **Bild ersetzen oder neu hinzufügen (empfohlen: Vektorgrafik):**
 
@@ -97,6 +105,67 @@ Masken, eingebetteten Bitmaps oder CSS-`<style>`-Blöcke verwenden.
 Fehlt ein Bild, sucht die App eine Vorlage `<Bildname>_vorlage` (z. B. eine niedrig aufgelöste
 Abbildung) und zeigt sie mit dem Hinweis „Vorlage“; fehlt auch die, zeigt die Frage
 „Bild nicht verfügbar“. Ein Tippen auf das Bild öffnet es im Vollbild mit Zoom per Fingergeste.
+
+## Einstellungen: Führerschein-Ziel
+
+Unter **Einstellungen** (Zahnrad auf der Startseite oder Tippen auf „Ziel: …“) wählst du, welchen
+Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grundlage ist die Übersicht
+„Sportbootführerschein – Theoretischer Teil“; alle 25 Kombinationen stehen in
+`BoatLicence/Models/Licence.swift` (`ExamTable`).
+
+- Die App zeigt die Zusammensetzung deiner theoretischen Prüfung (Basis, See, Navigation, Binnen,
+  Segeln), die Gesamtzahl der Fragen und die Prüfungszeit – oder dass keine Prüfung nötig ist
+  (Umschreibung bei der DSV-Zentrale).
+- Lernfächer, Lernmodi, Themen, Suche und Statistik verwenden nur die Fragen, die du brauchst
+  (z. B. ohne Segelfragen bei Binnen AM). Der Lernfortschritt aller Fragen bleibt gespeichert.
+- Die Navigationsaufgaben (Kartenarbeit) sind nicht Teil der App; die Prüfungsübersicht in den
+  Einstellungen führt sie der Vollständigkeit halber mit auf.
+- Standard ist „See + Binnen AMS“ ohne vorhandenen SBF, also alle Fragen beider Kataloge.
+
+## Quelle der Fragen
+
+Die Fragen und Antworten stammen aus den amtlichen Fragen- und Antwortenkatalogen für den
+Sportbootführerschein Binnen und See (Stand 1. August 2023) der Wasserstraßen- und
+Schifffahrtsverwaltung des Bundes, veröffentlicht auf [ELWIS](https://www.elwis.de). Laut den
+[Nutzungsbedingungen von ELWIS](https://www.elwis.de/DE/Service/Haftungsausschluss-und-Nutzungsbedingungen/Haftungsausschluss-und-Nutzungsbedingungen-node)
+dürfen die Inhalte auch kommerziell genutzt werden, solange der Inhalt unverändert bleibt und
+www.elwis.de als Quelle genannt wird. Die App nennt die Quelle deshalb
+
+- in den Einstellungen (Abschnitt „Quelle: www.elwis.de“ mit Links zu beiden Katalogen),
+- unter der Themenliste und
+- unter jeder Frage in der Lernrunde („Quelle: Fragenkatalog Binnen/See, www.elwis.de“).
+
+Der Wortlaut der Fragen und Antworten bleibt unverändert; eigene Erklärungen gehören in das Feld
+`explanation`. Für eine Veröffentlichung im App Store gehört die Quellenangabe auch in die
+App-Beschreibung.
+
+## Prüfungssimulation
+
+Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in den Einstellungen:
+
+- Die Prüfung besteht aus einem oder zwei Prüfungsbögen (bei zwei Zeitangaben wie „60 + 35“ ein
+  Bogen See und ein Bogen Binnen), jeweils mit Zeitlimit.
+- Die Fragen werden pro Teil zufällig aus dem passenden Katalogteil gezogen; wie in der Prüfung gibt
+  es keine Rückmeldung, Antworten können bis zur Abgabe geändert werden. Bei Zeitablauf wird
+  automatisch abgegeben.
+- Pause: Ein Tipp auf die Uhr hält die Zeit an; die Fragen sind dann ausgeblendet. Beim Verlassen der
+  App wird automatisch pausiert. Die laufende Simulation wird bei jeder Antwort gespeichert und
+  lässt sich nach dem Schließen der App auf der Startseite oder der Seite „Prüfungssimulation“
+  fortsetzen („Prüfung fortsetzen“), mit denselben Fragen, Antworten und der verbleibenden Zeit.
+  Über ✕ kann man pausieren und später weitermachen oder ohne Wertung abbrechen.
+- Auswertung pro Teil (ein Punkt pro richtiger Antwort; jeder Teil muss bestanden werden, SpFV § 8
+  Abs. 6), Durchsicht aller Fragen, „Fehler wiederholen“ und Liste der letzten Simulationen.
+  Beantwortete Fragen fließen in die Lernfächer ein.
+- Verlauf: Ab zwei Simulationen zeigt ein Diagramm den Anteil richtiger Antworten pro Versuch
+  (letzte 20, filterbar nach Prüfungsbogen) mit Anzahl bestandener Versuche, Durchschnitt der letzten
+  fünf und Tendenz. Es steht auf der Seite „Prüfungssimulation“ und in der Statistik.
+- Bestehensgrenzen (`ExamRules` in `BoatLicence/Models/Exam.swift`): Basisfragen 5 von 7,
+  spezifische Fragen 18 von 23, Navigationsaufgabe 7 von 9 – die SpFV selbst nennt keine Werte, sie
+  stammen aus den Richtlinien der beliehenen Verbände (übereinstimmend in Ausbildungsunterlagen).
+  Segeln 5 von 7 ist nach demselben Schema angenommen; für die Blöcke „ohne Motorfragen“ ist keine
+  Grenze hinterlegt, dort wird nur die Punktzahl angezeigt. Welche Fragen dort fehlen, steht in
+  [Motorfragen](Motorfragen.md).
+- Die Navigationsaufgabe wird nicht simuliert.
 
 ## Lernsystem
 
@@ -133,12 +202,12 @@ auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen.
 ```
 BoatLicence/
   App/            Einstiegspunkt und Root-View (Anzeige der Lernrunden, Hinweis bei leerem Fach)
-  Models/         Question, LearningBin, QuestionProgress, Modelle für Lernrunden
+  Models/         Question, LearningBin, QuestionProgress, Lernrunden, Führerschein-Tabelle (Licence), Prüfung (Exam)
   Services/       QuestionRepository (JSON laden), ProgressStore (Speicherung),
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
-  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik
-  Resources/      questions.json (300 Fragen), Assets.xcassets (inkl. 65 Fragen-Bilder als SVG)
+  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Prüfungssimulation, Statistik, Einstellungen
+  Resources/      questions.json (513 Fragen), Assets.xcassets (123 Bilder als SVG: 65 Binnen, 58 See)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 

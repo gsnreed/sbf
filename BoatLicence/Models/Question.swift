@@ -3,7 +3,7 @@ import Foundation
 /// A single multiple-choice question as stored in `questions.json`.
 ///
 /// Required JSON fields: `id`, `question`, `answers`, `correctAnswer`.
-/// Optional JSON fields: `number`, `topic`, `explanation`, `image`.
+/// Optional JSON fields: `number`, `topic`, `explanation`, `image`, `motor`.
 /// Missing or empty optional fields are handled gracefully when decoding.
 struct Question: Identifiable, Hashable, Codable {
     static let defaultTopic = "Allgemein"
@@ -26,6 +26,9 @@ struct Question: Identifiable, Hashable, Codable {
     let explanation: String?
     /// Name of an image bundled with the app, e.g. `"frage_017"` (asset catalog) or `"frage_017.png"`.
     let image: String?
+    /// JSON `"motor": true` marks engine questions ("Motorfragen"), which the sailing-only exam
+    /// (Binnen S) leaves out. The official catalogue does not mark them, so this defaults to false.
+    let isMotorQuestion: Bool
 
     init(
         id: String,
@@ -35,7 +38,8 @@ struct Question: Identifiable, Hashable, Codable {
         answers: [String],
         correctAnswer: Int,
         explanation: String? = nil,
-        image: String? = nil
+        image: String? = nil,
+        isMotorQuestion: Bool = false
     ) {
         self.id = id
         self.number = number
@@ -45,10 +49,12 @@ struct Question: Identifiable, Hashable, Codable {
         self.correctAnswer = correctAnswer
         self.explanation = explanation
         self.image = image
+        self.isMotorQuestion = isMotorQuestion
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, number, topic, question, answers, correctAnswer, explanation, image
+        case isMotorQuestion = "motor"
     }
 
     init(from decoder: Decoder) throws {
@@ -61,6 +67,7 @@ struct Question: Identifiable, Hashable, Codable {
         correctAnswer = try container.decode(Int.self, forKey: .correctAnswer)
         explanation = (try container.decodeIfPresent(String.self, forKey: .explanation)).nonEmptyTrimmed
         image = (try container.decodeIfPresent(String.self, forKey: .image)).nonEmptyTrimmed
+        isMotorQuestion = (try? container.decodeIfPresent(Bool.self, forKey: .isMotorQuestion)) ?? false
     }
 
     /// A question is usable if it has an ID, at least two answers and a correct answer index in range.
@@ -84,7 +91,8 @@ struct Question: Identifiable, Hashable, Codable {
             answers: answers,
             correctAnswer: correctAnswer,
             explanation: explanation,
-            image: image
+            image: image,
+            isMotorQuestion: isMotorQuestion
         )
     }
 }

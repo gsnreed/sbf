@@ -11,6 +11,7 @@ struct StatisticsView: View {
             VStack(spacing: 24) {
                 overview(stats)
                 bins(stats)
+                ExamTrendSection(results: model.progress.examResults)
                 topics
                 resetSection
             }

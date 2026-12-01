@@ -5,6 +5,8 @@ enum HomeRoute: Hashable {
     case topic(String)
     case statistics
     case bookmarks
+    case settings
+    case exam
 }
 
 struct HomeView: View {
@@ -21,6 +23,9 @@ struct HomeView: View {
                     if let saved = model.progress.savedSession {
                         ResumeCard(saved: saved)
                     }
+                    if let exam = model.progress.savedExam {
+                        ExamResumeCard(saved: exam)
+                    }
                     binsSection(stats)
                     modesSection
                 }
@@ -36,6 +41,8 @@ struct HomeView: View {
             case .topic(let topic): TopicQuestionsView(topic: topic)
             case .statistics: StatisticsView()
             case .bookmarks: BookmarksView()
+            case .settings: SettingsView()
+            case .exam: ExamIntroView()
             }
         }
     }
@@ -54,6 +61,7 @@ struct HomeView: View {
     private var modesSection: some View {
         VStack(spacing: 12) {
             SectionHeader(title: "Lernmodi", systemImage: "safari.fill")
+            ExamCard()
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 NavigationLink(value: HomeRoute.topics) {
                     ModeTile(
@@ -131,27 +139,27 @@ struct HomeView: View {
 
 private struct HomeHeader: View {
     let statistics: LearningStatistics
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Label("Bootsführerschein", systemImage: "sailboat.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.sand)
+                    NavigationLink(value: HomeRoute.settings) {
+                        Label("Ziel: \(model.licence.target.title)", systemImage: "sailboat.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.sand)
+                    }
+                    .accessibilityHint("Öffnet die Einstellungen")
                     Text("Klar zum Ablegen?")
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(.white)
                 }
                 Spacer()
-                NavigationLink(value: HomeRoute.statistics) {
-                    Image(systemName: "chart.pie.fill")
-                        .font(.title3)
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(.white.opacity(0.14), in: Circle())
+                HStack(spacing: 10) {
+                    HeaderButton(route: .statistics, systemImage: "chart.pie.fill", label: "Statistik")
+                    HeaderButton(route: .settings, systemImage: "gearshape.fill", label: "Einstellungen")
                 }
-                .accessibilityLabel("Statistik")
             }
 
             HStack(spacing: 20) {
@@ -195,6 +203,64 @@ private struct HomeHeader: View {
             }
             .ignoresSafeArea(edges: .top)
         }
+    }
+}
+
+private struct HeaderButton: View {
+    let route: HomeRoute
+    let systemImage: String
+    let label: String
+
+    var body: some View {
+        NavigationLink(value: route) {
+            Image(systemName: systemImage)
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(.white.opacity(0.14), in: Circle())
+        }
+        .accessibilityLabel(label)
+    }
+}
+
+/// Entry to the exam simulation, summarising the exam for the chosen licence.
+private struct ExamCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        NavigationLink(value: HomeRoute.exam) {
+            HStack(spacing: 14) {
+                Image(systemName: "doc.text.fill")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Theme.accentGradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Prüfungssimulation")
+                        .font(.headline)
+                        .foregroundStyle(Theme.primaryText)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.secondaryText)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.secondaryText)
+            }
+            .nauticalCard(padding: 14)
+        }
+        .buttonStyle(PressableCardStyle())
+    }
+
+    private var subtitle: String {
+        let papers = model.examPapers
+        guard !papers.isEmpty else { return "\(model.licence.target.title) · keine Prüfung erforderlich" }
+        let questions = papers.reduce(0) { $0 + $1.simulatedQuestionCount }
+        let minutes = papers.map { "\($0.minutes)" }.joined(separator: " + ")
+        return "\(model.licence.target.title) · \(questions) Fragen · \(minutes) Min."
     }
 }
 

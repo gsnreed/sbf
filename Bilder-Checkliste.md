@@ -1,6 +1,6 @@
 # Bilder-Checkliste
 
-Alle 65 Abbildungen des Fragenkatalogs sind als Vektorgrafiken (SVG) im Asset-Katalog
+Alle 65 Abbildungen des Binnen-Fragenkatalogs und alle 58 des See-Katalogs sind als Vektorgrafiken (SVG) im Asset-Katalog
 `BoatLicence/Resources/Assets.xcassets` angelegt – jeweils als Image Set mit dem Namen aus der
 Spalte „Bildname“ und mit *Preserve Vector Data*.
 
@@ -79,6 +79,75 @@ Ein Bild ersetzen: einfach die SVG-Datei im jeweiligen Image Set austauschen (gl
 | ☑ | 244 | `frage_244` | Was bedeutet dieses Tafelzeichen an einer Brückendurchfahrt? | Verbot der Durchfahrt und Sperrung der Schifffahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_244.imageset/frage_244.svg) |
 | ☑ | 295 | `frage_295` | Welche Manöver hat das Boot auf dem eingezeichneten Kurs an den Punkten 1, 2 und 3 gefahren? | 1 Wende, 2 Halse, 3 Q-Wende. | [SVG](BoatLicence/Resources/Assets.xcassets/frage_295.imageset/frage_295.svg) |
 
+## SBF See (Spezifische Fragen See)
+
+Alle 58 Abbildungen des See-Katalogs sind als Vektorgrafiken (SVG) gezeichnet, in den Farben der
+PDF-Vorlagen. Fahrzeuge sind wie im Katalog schräg von vorn gezeichnet (Bug rechts,
+Steuerbordseite vorn); Richtungslichter (Top-, Seiten-, Heck- und Schlepplicht) sind Quadrate,
+Rundumlichter Kreise. Bei Frage 149 sind wie im PDF auf beiden Seiten je zwei grüne Lichter
+gezeichnet. Die Basisfragen 1–72 sind mit dem Binnen-Katalog identisch und nutzen dessen Bilder.
+
+| Erledigt | Nr. | Bildname | Frage | Richtige Antwort | Datei |
+|---|---|---|---|---|---|
+| ☑ | 91 | `see_frage_091` | Welches Fahrzeug führt diese Lichter? | Maschinenfahrzeug in Fahrt von weniger als 50 m Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_091.imageset/see_frage_091.svg) |
+| ☑ | 92 | `see_frage_092` | Welches Fahrzeug muss diese Lichter führen? | Maschinenfahrzeug in Fahrt von 50 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_092.imageset/see_frage_092.svg) |
+| ☑ | 93 | `see_frage_093` | Welches Fahrzeug führt diese Lichter? | Manövrierbehinderter Schleppverband in Fahrt von 200 m Länge oder weniger. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_093.imageset/see_frage_093.svg) |
+| ☑ | 94 | `see_frage_094` | Welches Fahrzeug führt diese Lichter? | Manövrierbehinderter Schleppverband in Fahrt von mehr als 200 m Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_094.imageset/see_frage_094.svg) |
+| ☑ | 97 | `see_frage_097` | Welches Fahrzeug führt diese Lichter? | Ein manövrierunfähiges Fahrzeug in Fahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_097.imageset/see_frage_097.svg) |
+| ☑ | 98 | `see_frage_098` | Welches Fahrzeug führt diese Lichter? | Ein manövrierunfähiges Fahrzeug mit Fahrt durch das Wasser. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_098.imageset/see_frage_098.svg) |
+| ☑ | 99 | `see_frage_099` | Welches Fahrzeug führt diese Signalkörper? | Ein manövrierunfähiges Fahrzeug. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_099.imageset/see_frage_099.svg) |
+| ☑ | 102 | `see_frage_102` | Welches Fahrzeug führt diese Lichter? | Ein manövrierbehindertes Fahrzeug in Fahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_102.imageset/see_frage_102.svg) |
+| ☑ | 103 | `see_frage_103` | Welches Fahrzeug muss diese Lichter führen? | Ein manövrierbehindertes Fahrzeug mit Fahrt durch das Wasser von 50 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_103.imageset/see_frage_103.svg) |
+| ☑ | 104 | `see_frage_104` | Welches Fahrzeug führt diese Signalkörper? | Ein manövrierbehindertes Fahrzeug. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_104.imageset/see_frage_104.svg) |
+| ☑ | 105 | `see_frage_105` | Welches Fahrzeug führt diese Lichter? | Ein Grundsitzer von weniger als 50 m Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_105.imageset/see_frage_105.svg) |
+| ☑ | 106 | `see_frage_106` | Welches Fahrzeug führt diese Signalkörper? | Ein Grundsitzer. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_106.imageset/see_frage_106.svg) |
+| ☑ | 107 | `see_frage_107` | Welches Fahrzeug führt diese Lichter? | Ein Grundsitzer von 50 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_107.imageset/see_frage_107.svg) |
+| ☑ | 108 | `see_frage_108` | Welches Fahrzeug muss diese Lichter führen? | Ein tiefgangbehindertes Fahrzeug von 50 und mehr Meter Länge in Fahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_108.imageset/see_frage_108.svg) |
+| ☑ | 109 | `see_frage_109` | Welches Fahrzeug führt diese Signalkörper? | Ein tiefgangbehindertes Fahrzeug in Fahrt. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_109.imageset/see_frage_109.svg) |
+| ☑ | 110 | `see_frage_110` | Welches Fahrzeug muss diese Lichter führen? | Ein fischender Trawler (Fischereifahrzeug) mit Fahrt durch das Wasser von 50 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_110.imageset/see_frage_110.svg) |
+| ☑ | 111 | `see_frage_111` | Welches Fahrzeug führt diese Lichter? | Ein fischendes Fahrzeug in Fahrt oder vor Anker, das nicht trawlt, z. B. Treibnetzfischer. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_111.imageset/see_frage_111.svg) |
+| ☑ | 112 | `see_frage_112` | Welches Fahrzeug führt diese Signalkörper? | Ein fischendes Fahrzeug in Fahrt oder vor Anker. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_112.imageset/see_frage_112.svg) |
+| ☑ | 115 | `see_frage_115` | Welches Fahrzeug muss diese Lichter führen? | Ein vor Anker liegendes Fahrzeug von 100 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_115.imageset/see_frage_115.svg) |
+| ☑ | 122 | `see_frage_122` | Welches Fahrzeug gibt bei verminderter Sicht mindestens jede Minute etwa 5 Sekunden lang rasches Läuten der Glocke? | Ein Fahrzeug vor Anker von weniger als 100 m Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_122.imageset/see_frage_122.svg) |
+| ☑ | 123 | `see_frage_123` | Welches Fahrzeug gibt bei verminderter Sicht mindestens jede Minute etwa 5 Sekunden lang rasches Läuten der Glocke und unmittelbar danach ungefähr 5 Sekunden lang rasch den Gong schlagen? | Ein Fahrzeug vor Anker von 100 und mehr Meter Länge. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_123.imageset/see_frage_123.svg) |
+| ☑ | 133 | `see_frage_133` | Wie muss man sich gegenüber diesem Fahrzeug verhalten? | Die sichere Durchfahrt des Fahrzeugs darf nicht behindert werden. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_133.imageset/see_frage_133.svg) |
+| ☑ | 134 | `see_frage_134` | Wie muss man sich gegenüber diesem Fahrzeug verhalten? | Die sichere Durchfahrt des Fahrzeugs darf nicht behindert werden. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_134.imageset/see_frage_134.svg) |
+| ☑ | 148 | `see_frage_148` | Was ist das für ein Fahrzeug und was ist zu beachten? | Ein manövrierbehindertes Fahrzeug, das baggert oder Unterwasserarbeiten ausführt und dabei die Schifffahrt behindert. Es ist an der Seite zu passieren, an der zwei schwarze Rhomben senkrecht übereinander angeordnet sind. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_148.imageset/see_frage_148.svg) |
+| ☑ | 149 | `see_frage_149` | Was ist das für ein Fahrzeug und was ist zu beachten? | Ein manövrierbehindertes Fahrzeug mit Fahrt durchs Wasser, das baggert oder Unterwasserarbeiten ausführt und dabei die Schifffahrt nicht behindert. Es ist an der Seite zu passieren, die in Fahrtrichtung rechts liegt. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_149.imageset/see_frage_149.svg) |
+| ☑ | 150 | `see_frage_150` | Was ist das für ein Fahrzeug und was ist zu beachten? | Ein manövrierbehindertes Fahrzeug ohne Fahrt durchs Wasser, das baggert oder Unterwasserarbeiten ausführt und dabei die Schifffahrt behindert. Es ist an der Seite zu passieren, an der zwei grüne Rundumlichter senkrecht übereinander angeordnet sind. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_150.imageset/see_frage_150.svg) |
+| ☑ | 151 | `see_frage_151` | Was ist das für ein Fahrzeug und was ist zu beachten? | Fahrzeug mit gefährlichen Gütern, Abstand halten, Rauchen und offenes Feuer verboten. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_151.imageset/see_frage_151.svg) |
+| ☑ | 154 | `see_frage_154` | Was ist das für ein Fahrzeug und was ist zu beachten? | Fahrzeug des öffentlichen Dienstes im Einsatz. Es darf von den Verkehrsvorschriften abweichen. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_154.imageset/see_frage_154.svg) |
+| ☑ | 176 | `see_frage_176` | Welche Bedeutung hat folgendes Tafelzeichen? | Die Geschwindigkeit durch das Wasser in km/h, auf dem Nord-Ostsee-Kanal (NOK) über Grund in km/h, die nicht überschritten werden darf. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_176.imageset/see_frage_176.svg) |
+| ☑ | 177 | `see_frage_177` | Welche Bedeutung haben folgende Sichtzeichen? | Schutzbedürftige Anlage. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_177.imageset/see_frage_177.svg) |
+| ☑ | 179 | `see_frage_179` | Welche Bedeutung hat folgendes Sichtzeichen? | Geschwindigkeit von 8 km/h Fahrt durch das Wasser, die innerhalb eines Bereiches von 500 m von der jeweiligen Uferlinie wegen Badebetriebs nicht überschritten werden darf. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_179.imageset/see_frage_179.svg) |
+| ☑ | 180 | `see_frage_180` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Gesperrt für alle Maschinenfahrzeuge und Wassermotorräder wegen Badebetriebs. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_180.imageset/see_frage_180.svg) |
+| ☑ | 182 | `see_frage_182` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Kennzeichnung von besonderen Gebieten und Stellen. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_182.imageset/see_frage_182.svg) |
+| ☑ | 184 | `see_frage_184` | Welche Bedeutung haben folgende Schifffahrtszeichen? | Sperrgebiet. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_184.imageset/see_frage_184.svg) |
+| ☑ | 185 | `see_frage_185` | Welche Bedeutung hat folgendes Flaggensignal? | Anhalten. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_185.imageset/see_frage_185.svg) |
+| ☑ | 187 | `see_frage_187` | Welche Bedeutung haben folgende Sichtzeichen? | Dauernde Sperrung der Seeschifffahrtsstraße. Weiterfahrt verboten. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_187.imageset/see_frage_187.svg) |
+| ☑ | 189 | `see_frage_189` | Welche Bedeutung haben folgende Sichtzeichen? | Außergewöhnliche Schifffahrtsbehinderung. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_189.imageset/see_frage_189.svg) |
+| ☑ | 190 | `see_frage_190` | Welche Bedeutung hat folgende Tonne? | Kennzeichnung der Mitte von Schifffahrtswegen. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_190.imageset/see_frage_190.svg) |
+| ☑ | 191 | `see_frage_191` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Die Steuerbordseite des Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_191.imageset/see_frage_191.svg) |
+| ☑ | 192 | `see_frage_192` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Die Backbordseite des Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_192.imageset/see_frage_192.svg) |
+| ☑ | 193 | `see_frage_193` | Welche Bedeutung hat folgende(s) Tonne/Schifffahrtszeichen? | Die Steuerbordseite des Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_193.imageset/see_frage_193.svg) |
+| ☑ | 194 | `see_frage_194` | Welche Bedeutung hat folgende(s) Tonne/Schifffahrtszeichen? | Die Backbordseite des Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_194.imageset/see_frage_194.svg) |
+| ☑ | 195 | `see_frage_195` | Welche Bedeutung hat folgende Tonne? | Steuerbordseite des durchgehenden Fahrwassers/Backbordseite des abzweigenden oder einmündenden Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_195.imageset/see_frage_195.svg) |
+| ☑ | 196 | `see_frage_196` | Welche Bedeutung hat folgende Tonne? | Backbordseite des durchgehenden Fahrwassers, Steuerbordseite des abzweigenden oder einmündenden Fahrwassers. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_196.imageset/see_frage_196.svg) |
+| ☑ | 200 | `see_frage_200` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Kennzeichnung einer allgemeinen Gefahrenstelle, Nordquadrant. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_200.imageset/see_frage_200.svg) |
+| ☑ | 201 | `see_frage_201` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Kennzeichnung einer allgemeinen Gefahrenstelle, Ostquadrant. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_201.imageset/see_frage_201.svg) |
+| ☑ | 202 | `see_frage_202` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Kennzeichnung einer allgemeinen Gefahrenstelle, Südquadrant. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_202.imageset/see_frage_202.svg) |
+| ☑ | 203 | `see_frage_203` | Welche Bedeutung hat folgendes Schifffahrtszeichen? | Kennzeichnung einer allgemeinen Gefahrenstelle, Westquadrant. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_203.imageset/see_frage_203.svg) |
+| ☑ | 204 | `see_frage_204` | Welche Bedeutung hat das Feuer einer Leuchttonne mit folgender Kennung? | Kennzeichnung einer allgemeinen Gefahrenstelle, die nördlich zu passieren ist. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_204.imageset/see_frage_204.svg) |
+| ☑ | 205 | `see_frage_205` | Welche Bedeutung hat das Feuer einer Leuchttonne mit folgender Kennung? | Kennzeichnung einer allgemeinen Gefahrenstelle, die östlich zu passieren ist. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_205.imageset/see_frage_205.svg) |
+| ☑ | 206 | `see_frage_206` | Welche Bedeutung hat das Feuer einer Leuchttonne mit folgender Kennung? | Kennzeichnung einer allgemeinen Gefahrenstelle, Südquadrant. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_206.imageset/see_frage_206.svg) |
+| ☑ | 207 | `see_frage_207` | Welche Bedeutung hat das Feuer einer Leuchttonne mit folgender Kennung? | Kennzeichnung einer allgemeinen Gefahrenstelle, Westquadrant. Sie ist westlich zu passieren. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_207.imageset/see_frage_207.svg) |
+| ☑ | 208 | `see_frage_208` | Was kennzeichnet eines der folgenden Schifffahrtszeichen und welches Verhalten wird gefordert? | Eine Einzelgefahrenstelle, die an allen Seiten passiert werden kann. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_208.imageset/see_frage_208.svg) |
+| ☑ | 260 | `see_frage_260` | Was bedeutet folgendes Zeichen? | Wind aus Richtung Nordwest; Stärke: Bft. 3; wolkenlos. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_260.imageset/see_frage_260.svg) |
+| ☑ | 265 | `see_frage_265` | Was zeigt die folgende Abbildung? | Abbildung eines Hochdruckgebietes auf der Nordhalbkugel, Isobaren mit Angabe des Luftdrucks in hPa. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_265.imageset/see_frage_265.svg) |
+| ☑ | 266 | `see_frage_266` | Was zeigt die folgende Abbildung? | Abbildung eines Tiefdruckgebietes auf der Nordhalbkugel mit Warm- und Kaltfront, Isobaren mit Angabe des Luftdrucks in hPa, warme und kalte Luftströmung. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_266.imageset/see_frage_266.svg) |
+| ☑ | 284 | `see_frage_284` | Was bedeutet folgendes Flaggensignal? | Fahrzeug in Seenot. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_284.imageset/see_frage_284.svg) |
+| ☑ | 285 | `see_frage_285` | Was bedeutet auf einem Schiff eines der folgenden Signale? | Fahrzeug in Seenot. | [SVG](BoatLicence/Resources/Assets.xcassets/see_frage_285.imageset/see_frage_285.svg) |
+
 ## Schallsignale
 
 Schallsignale sind kein Bild, sondern stehen als Text in der Frage: kurzer Ton = `•`, langer Ton = `—`.
@@ -94,3 +163,23 @@ Schallsignale sind kein Bild, sondern stehen als Text in der Frage: kurzer Ton =
 | 165 | `(— — • •)` |
 | 166 | `(— — — •)` |
 | 167 | `(— — — • •)` |
+
+### Schallsignale SBF See
+
+| Nr. | Zeichen |
+|---|---|
+| 116 | `(—)` |
+| 117 | `(— —)` |
+| 118 | `(— • •)` |
+| 119 | `(— • •)`, `(— • • •)` |
+| 120 | `(— • •)`, `(— — •)`, `(• — •)` |
+| 121 | `(— • •)`, `(— — •)`, `(• — •)` |
+| 124 | `(• — •)`, `(— • •)`, `(— — •)` |
+| 140 | `(mindestens • • • • •)` |
+| 141 | `(• — •)` |
+| 162 | `(— • • • • — • • • •)` |
+| 178 | `(• • • •)` |
+| 186 | `(• — • •)` |
+| 188 | `(— — —   — — —)` |
+| 279 | `(• • • — — — • • •)`, `(— — — • • • — — —)` |
+| 282 | `(• • • — — — • • •)` |

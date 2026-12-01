@@ -8,6 +8,13 @@ final class ProgressManager {
     private(set) var progress: [String: QuestionProgress]
     private(set) var bookmarks: Set<String>
     private(set) var savedSession: SavedSession?
+    private(set) var licence: LicenceSelection
+    /// Finished exam simulations, newest first.
+    private(set) var examResults: [ExamResult]
+    /// The interrupted exam simulation, if any.
+    private(set) var savedExam: SavedExam?
+
+    static let maxExamResults = 50
 
     private let store: any ProgressPersisting
 
@@ -17,6 +24,9 @@ final class ProgressManager {
         self.progress = snapshot.progress.mapValues { $0.normalized() }
         self.bookmarks = snapshot.bookmarks
         self.savedSession = snapshot.savedSession
+        self.licence = snapshot.licence
+        self.examResults = snapshot.examResults
+        self.savedExam = snapshot.savedExam
     }
 
     // MARK: Progress
@@ -40,10 +50,47 @@ final class ProgressManager {
         return (previous, entry.bin)
     }
 
-    /// Clears all learning progress and the resumable session. Bookmarks are kept.
+    // MARK: Settings
+
+    func setLicence(_ selection: LicenceSelection) {
+        guard selection != licence else { return }
+        licence = selection
+        persist()
+    }
+
+    // MARK: Exam simulations
+
+    func addExamResult(_ result: ExamResult) {
+        examResults.removeAll { $0.id == result.id }
+        examResults.insert(result, at: 0)
+        if examResults.count > ProgressManager.maxExamResults {
+            examResults.removeLast(examResults.count - ProgressManager.maxExamResults)
+        }
+        persist()
+    }
+
+    func saveExam(_ exam: SavedExam) {
+        savedExam = exam
+        persist()
+    }
+
+    /// Clears the saved exam. If `id` is given, only clears it when it matches.
+    func clearSavedExam(id: UUID? = nil) {
+        guard let current = savedExam else { return }
+        if let id, current.id != id { return }
+        savedExam = nil
+        persist()
+    }
+
+    // MARK: Reset
+
+    /// Clears all learning progress, the resumable session, the interrupted exam and the exam
+    /// history. Bookmarks and settings are kept.
     func resetProgress() {
         progress = [:]
         savedSession = nil
+        examResults = []
+        savedExam = nil
         persist()
     }
 
@@ -80,6 +127,13 @@ final class ProgressManager {
     // MARK: Persistence
 
     private func persist() {
-        store.save(ProgressSnapshot(progress: progress, bookmarks: bookmarks, savedSession: savedSession))
+        store.save(ProgressSnapshot(
+            progress: progress,
+            bookmarks: bookmarks,
+            savedSession: savedSession,
+            licence: licence,
+            examResults: examResults,
+            savedExam: savedExam
+        ))
     }
 }

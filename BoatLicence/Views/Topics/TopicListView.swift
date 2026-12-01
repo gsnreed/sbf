@@ -22,7 +22,8 @@ struct TopicListView: View {
                         .listRowBackground(Theme.card)
                     }
                 } footer: {
-                    Text("\(model.questions.count) Fragen in \(model.topics.count) Themen")
+                    Text("\(model.questions.count) Fragen in \(model.topics.count) Themen · Quelle: [www.elwis.de](https://www.elwis.de)")
+                        .tint(Theme.accent)
                 }
             }
         }

@@ -12,8 +12,12 @@ struct EmptyNotice: Identifiable, Equatable {
 /// Root state of the app: the question catalogue, the progress manager and the active session.
 @Observable
 final class AppModel {
-    let questions: [Question]
-    let topics: [String]
+    /// The complete catalogue as loaded from `questions.json`.
+    let allQuestions: [Question]
+    /// The questions needed for the licence chosen in the settings; everything else in the app
+    /// (bins, sessions, statistics, topics, search) works with this pool.
+    private(set) var questions: [Question]
+    private(set) var topics: [String]
     /// Number of entries in the JSON that were invalid and skipped.
     let skippedQuestionCount: Int
     let loadError: String?
@@ -21,6 +25,8 @@ final class AppModel {
 
     /// The session shown full-screen; `nil` when on the home screen.
     var activeSession: LearningSession? = nil
+    /// The exam simulation shown full-screen.
+    var activeExam: ExamSession? = nil
     var emptyNotice: EmptyNotice? = nil
 
     private let questionsByID: [String: Question]
@@ -31,8 +37,10 @@ final class AppModel {
         loadError: String? = nil,
         progress: ProgressManager
     ) {
-        self.questions = questions
-        self.topics = QuestionRepository.topics(in: questions)
+        let pool = AppModel.pool(from: questions, for: progress.licence)
+        self.allQuestions = questions
+        self.questions = pool
+        self.topics = QuestionRepository.topics(in: pool)
         self.skippedQuestionCount = skippedQuestionCount
         self.loadError = loadError
         self.progress = progress
@@ -67,6 +75,53 @@ final class AppModel {
             }
         }
         return AppModel(questions: questions, progress: progress)
+    }
+
+    // MARK: Licence (settings)
+
+    var licence: LicenceSelection { progress.licence }
+
+    var examOutcome: ExamOutcome { ExamTable.outcome(for: licence) }
+
+    /// Exam sections the chosen licence needs but the bundled catalogue does not contain.
+    var missingSections: [ExamSection] {
+        if case .exam(let requirement) = examOutcome { return requirement.missingSections }
+        return []
+    }
+
+    /// Changes the target licence; an "already owned" choice that does not exist for the new
+    /// target falls back to "Keinen SBF".
+    func setTarget(_ target: TargetLicence) {
+        var selection = licence
+        selection.target = target
+        if !ExamTable.ownedOptions(for: target).contains(selection.owned) {
+            selection.owned = .none
+        }
+        setLicence(selection)
+    }
+
+    func setOwned(_ owned: OwnedLicence) {
+        var selection = licence
+        selection.owned = owned
+        setLicence(selection)
+    }
+
+    func setLicence(_ selection: LicenceSelection) {
+        progress.setLicence(selection)
+        questions = AppModel.pool(from: allQuestions, for: selection)
+        topics = QuestionRepository.topics(in: questions)
+    }
+
+    /// The questions relevant for a licence choice. Questions of topics outside the official
+    /// catalogue are always kept; when no exam is needed (conversion) the whole catalogue stays.
+    static func pool(from all: [Question], for selection: LicenceSelection) -> [Question] {
+        guard case .exam(let requirement) = ExamTable.outcome(for: selection) else { return all }
+        let parts = requirement.catalogParts
+        return all.filter { question in
+            guard let part = CatalogPart.part(forTopic: question.topic) else { return true }
+            guard parts.contains(part) else { return false }
+            return !(question.isMotorQuestion && requirement.excludesMotorQuestions(in: part))
+        }
     }
 
     // MARK: Queries
@@ -185,6 +240,93 @@ final class AppModel {
     /// Leaves the current session. Unfinished sessions stay resumable.
     func closeSession() {
         activeSession = nil
+    }
+
+    // MARK: Exam simulation
+
+    /// The exam papers for the chosen licence (empty when only a conversion is needed).
+    var examPapers: [ExamPaper] {
+        if case .exam(let requirement) = examOutcome { return ExamRules.papers(for: requirement) }
+        return []
+    }
+
+    /// Draws the questions for a paper at random from the matching catalogue parts, ordered like an
+    /// exam sheet (part by part, by question number), and starts the simulation.
+    @discardableResult
+    func startExam(_ paper: ExamPaper) -> ExamSession? {
+        var items: [ExamSession.Item] = []
+        for part in paper.simulatedParts {
+            let pool = allQuestions.filter { question in
+                guard let catalogPart = CatalogPart.part(forTopic: question.topic),
+                      part.catalogParts.contains(catalogPart)
+                else { return false }
+                return !(part.excludesMotorQuestions && question.isMotorQuestion)
+            }
+            let drawn = pool.shuffled().prefix(part.count).sorted { $0.number < $1.number }
+            items += drawn.map { ExamSession.Item(question: $0, partID: part.id) }
+        }
+        guard !items.isEmpty else {
+            emptyNotice = EmptyNotice(
+                title: "Keine Prüfungsfragen",
+                message: "Für diesen Prüfungsbogen sind keine Fragen in der App enthalten.",
+                systemImage: "doc.text.magnifyingglass"
+            )
+            return nil
+        }
+        let exam = ExamSession(paper: paper, licenceTitle: licence.target.title, items: items, progress: progress)
+        // A new exam replaces an interrupted one.
+        exam.saveState()
+        activeExam = exam
+        return exam
+    }
+
+    /// Opens the interrupted exam again, paused, with its questions, answers and remaining time.
+    /// If one of its questions no longer exists in the catalogue, the saved exam is dropped.
+    @discardableResult
+    func resumeSavedExam() -> ExamSession? {
+        guard let saved = progress.savedExam else { return nil }
+        let items = saved.items.compactMap { item in
+            questionsByID[item.questionID].map { ExamSession.Item(question: $0, partID: item.partID) }
+        }
+        guard !items.isEmpty, items.count == saved.items.count else {
+            progress.clearSavedExam()
+            emptyNotice = EmptyNotice(
+                title: "Simulation nicht mehr verfügbar",
+                message: "Die unterbrochene Prüfungssimulation passt nicht mehr zum Fragenkatalog und wurde verworfen.",
+                systemImage: "doc.text.magnifyingglass"
+            )
+            return nil
+        }
+        let exam = ExamSession(
+            id: saved.id,
+            paper: saved.paper,
+            licenceTitle: saved.licenceTitle,
+            items: items,
+            answerOrders: saved.answerOrders,
+            selections: saved.selections,
+            currentIndex: saved.currentIndex,
+            elapsed: saved.elapsedSeconds,
+            paused: true,
+            progress: progress
+        )
+        activeExam = exam
+        return exam
+    }
+
+    func discardSavedExam() {
+        progress.clearSavedExam()
+    }
+
+    /// Leaves the exam screen. An exam that has not been handed in is paused and stays resumable.
+    func closeExam() {
+        activeExam?.pause()
+        activeExam = nil
+    }
+
+    /// Cancels the running exam without scoring it and without keeping it.
+    func cancelExam() {
+        activeExam?.discard()
+        activeExam = nil
     }
 
     func resetProgress() {
