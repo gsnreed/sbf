@@ -9,6 +9,10 @@ final class ProgressManager {
     private(set) var bookmarks: Set<String>
     private(set) var savedSession: SavedSession?
     private(set) var licence: LicenceSelection
+    /// Finished exam simulations, newest first.
+    private(set) var examResults: [ExamResult]
+
+    static let maxExamResults = 50
 
     private let store: any ProgressPersisting
 
@@ -19,6 +23,7 @@ final class ProgressManager {
         self.bookmarks = snapshot.bookmarks
         self.savedSession = snapshot.savedSession
         self.licence = snapshot.licence
+        self.examResults = snapshot.examResults
     }
 
     // MARK: Progress
@@ -50,12 +55,25 @@ final class ProgressManager {
         persist()
     }
 
+    // MARK: Exam simulations
+
+    func addExamResult(_ result: ExamResult) {
+        examResults.removeAll { $0.id == result.id }
+        examResults.insert(result, at: 0)
+        if examResults.count > ProgressManager.maxExamResults {
+            examResults.removeLast(examResults.count - ProgressManager.maxExamResults)
+        }
+        persist()
+    }
+
     // MARK: Reset
 
-    /// Clears all learning progress and the resumable session. Bookmarks and settings are kept.
+    /// Clears all learning progress, the resumable session and the exam history.
+    /// Bookmarks and settings are kept.
     func resetProgress() {
         progress = [:]
         savedSession = nil
+        examResults = []
         persist()
     }
 
@@ -92,6 +110,12 @@ final class ProgressManager {
     // MARK: Persistence
 
     private func persist() {
-        store.save(ProgressSnapshot(progress: progress, bookmarks: bookmarks, savedSession: savedSession, licence: licence))
+        store.save(ProgressSnapshot(
+            progress: progress,
+            bookmarks: bookmarks,
+            savedSession: savedSession,
+            licence: licence,
+            examResults: examResults
+        ))
     }
 }

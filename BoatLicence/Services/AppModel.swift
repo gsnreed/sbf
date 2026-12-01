@@ -25,6 +25,8 @@ final class AppModel {
 
     /// The session shown full-screen; `nil` when on the home screen.
     var activeSession: LearningSession? = nil
+    /// The exam simulation shown full-screen.
+    var activeExam: ExamSession? = nil
     var emptyNotice: EmptyNotice? = nil
 
     private let questionsByID: [String: Question]
@@ -238,6 +240,46 @@ final class AppModel {
     /// Leaves the current session. Unfinished sessions stay resumable.
     func closeSession() {
         activeSession = nil
+    }
+
+    // MARK: Exam simulation
+
+    /// The exam papers for the chosen licence (empty when only a conversion is needed).
+    var examPapers: [ExamPaper] {
+        if case .exam(let requirement) = examOutcome { return ExamRules.papers(for: requirement) }
+        return []
+    }
+
+    /// Draws the questions for a paper at random from the matching catalogue parts, ordered like an
+    /// exam sheet (part by part, by question number), and starts the simulation.
+    @discardableResult
+    func startExam(_ paper: ExamPaper) -> ExamSession? {
+        var items: [ExamSession.Item] = []
+        for part in paper.simulatedParts {
+            let pool = allQuestions.filter { question in
+                guard let catalogPart = CatalogPart.part(forTopic: question.topic),
+                      part.catalogParts.contains(catalogPart)
+                else { return false }
+                return !(part.excludesMotorQuestions && question.isMotorQuestion)
+            }
+            let drawn = pool.shuffled().prefix(part.count).sorted { $0.number < $1.number }
+            items += drawn.map { ExamSession.Item(question: $0, partID: part.id) }
+        }
+        guard !items.isEmpty else {
+            emptyNotice = EmptyNotice(
+                title: "Keine Prüfungsfragen",
+                message: "Für diesen Prüfungsbogen sind keine Fragen in der App enthalten.",
+                systemImage: "doc.text.magnifyingglass"
+            )
+            return nil
+        }
+        let exam = ExamSession(paper: paper, licenceTitle: licence.target.title, items: items, progress: progress)
+        activeExam = exam
+        return exam
+    }
+
+    func closeExam() {
+        activeExam = nil
     }
 
     func resetProgress() {

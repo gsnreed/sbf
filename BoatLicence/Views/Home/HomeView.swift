@@ -6,6 +6,7 @@ enum HomeRoute: Hashable {
     case statistics
     case bookmarks
     case settings
+    case exam
 }
 
 struct HomeView: View {
@@ -38,6 +39,7 @@ struct HomeView: View {
             case .statistics: StatisticsView()
             case .bookmarks: BookmarksView()
             case .settings: SettingsView()
+            case .exam: ExamIntroView()
             }
         }
     }
@@ -56,6 +58,7 @@ struct HomeView: View {
     private var modesSection: some View {
         VStack(spacing: 12) {
             SectionHeader(title: "Lernmodi", systemImage: "safari.fill")
+            ExamCard()
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 NavigationLink(value: HomeRoute.topics) {
                     ModeTile(
@@ -214,6 +217,47 @@ private struct HeaderButton: View {
                 .background(.white.opacity(0.14), in: Circle())
         }
         .accessibilityLabel(label)
+    }
+}
+
+/// Entry to the exam simulation, summarising the exam for the chosen licence.
+private struct ExamCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        NavigationLink(value: HomeRoute.exam) {
+            HStack(spacing: 14) {
+                Image(systemName: "doc.text.fill")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Theme.accentGradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Prüfungssimulation")
+                        .font(.headline)
+                        .foregroundStyle(Theme.primaryText)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.secondaryText)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.secondaryText)
+            }
+            .nauticalCard(padding: 14)
+        }
+        .buttonStyle(PressableCardStyle())
+    }
+
+    private var subtitle: String {
+        let papers = model.examPapers
+        guard !papers.isEmpty else { return "\(model.licence.target.title) · keine Prüfung erforderlich" }
+        let questions = papers.reduce(0) { $0 + $1.simulatedQuestionCount }
+        let minutes = papers.map { "\($0.minutes)" }.joined(separator: " + ")
+        return "\(model.licence.target.title) · \(questions) Fragen · \(minutes) Min."
     }
 }
 

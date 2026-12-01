@@ -122,6 +122,25 @@ Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grund
   Einstellungen führt sie der Vollständigkeit halber mit auf.
 - Standard ist „See + Binnen AMS“ ohne vorhandenen SBF, also alle Fragen beider Kataloge.
 
+## Prüfungssimulation
+
+Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in den Einstellungen:
+
+- Die Prüfung besteht aus einem oder zwei Prüfungsbögen (bei zwei Zeitangaben wie „60 + 35“ ein
+  Bogen See und ein Bogen Binnen), jeweils mit Zeitlimit.
+- Die Fragen werden pro Teil zufällig aus dem passenden Katalogteil gezogen; wie in der Prüfung gibt
+  es keine Rückmeldung, Antworten können bis zur Abgabe geändert werden. Bei Zeitablauf wird
+  automatisch abgegeben.
+- Auswertung pro Teil (ein Punkt pro richtiger Antwort; jeder Teil muss bestanden werden, SpFV § 8
+  Abs. 6), Durchsicht aller Fragen, „Fehler wiederholen“ und Verlauf der letzten Simulationen.
+  Beantwortete Fragen fließen in die Lernfächer ein.
+- Bestehensgrenzen (`ExamRules` in `BoatLicence/Models/Exam.swift`): Basisfragen 5 von 7,
+  spezifische Fragen 18 von 23, Navigationsaufgabe 7 von 9 – die SpFV selbst nennt keine Werte, sie
+  stammen aus den Richtlinien der beliehenen Verbände (übereinstimmend in Ausbildungsunterlagen).
+  Segeln 5 von 7 ist nach demselben Schema angenommen; für die Blöcke „ohne Motorfragen“ ist keine
+  Grenze hinterlegt, dort wird nur die Punktzahl angezeigt.
+- Die Navigationsaufgabe wird nicht simuliert.
+
 ## Lernsystem
 
 | Aktuelles Fach | Antwort | Neues Fach |
@@ -157,11 +176,11 @@ auch Systemelemente (z. B. „Zurück“, „Abbrechen“) deutsch erscheinen.
 ```
 BoatLicence/
   App/            Einstiegspunkt und Root-View (Anzeige der Lernrunden, Hinweis bei leerem Fach)
-  Models/         Question, LearningBin, QuestionProgress, Lernrunden, Führerschein-Tabelle (Licence)
+  Models/         Question, LearningBin, QuestionProgress, Lernrunden, Führerschein-Tabelle (Licence), Prüfung (Exam)
   Services/       QuestionRepository (JSON laden), ProgressStore (Speicherung),
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
-  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik, Einstellungen
+  Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Prüfungssimulation, Statistik, Einstellungen
   Resources/      questions.json (513 Fragen), Assets.xcassets (65 Binnen-Bilder als SVG), QuestionImages/Vorlagen/ (58 See-Bilder aus dem PDF)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
