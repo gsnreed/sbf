@@ -10,6 +10,7 @@ struct SettingsView: View {
             licenceSection
             examSection
             scopeSection
+            sourceSection
         }
         .scrollContentBackground(.hidden)
         .background(Theme.background.ignoresSafeArea())
@@ -132,6 +133,23 @@ struct SettingsView: View {
         .listRowBackground(Theme.card)
     }
 
+    // MARK: Source of the questions
+
+    private var sourceSection: some View {
+        Section {
+            Text("Fragen und Antworten stammen aus den amtlichen Fragen- und Antwortenkatalogen für den Sportbootführerschein Binnen und See (\(CatalogueSource.edition)) der Wasserstraßen- und Schifffahrtsverwaltung des Bundes.")
+                .font(.subheadline)
+            SourceLink(title: "Fragenkatalog Binnen", url: CatalogueSource.binnenCatalogue)
+            SourceLink(title: "Fragenkatalog See", url: CatalogueSource.seeCatalogue)
+            SourceLink(title: "Sportbootführerscheine", url: CatalogueSource.licences)
+        } header: {
+            Text("Quelle: \(CatalogueSource.name)")
+        } footer: {
+            Text("Der Wortlaut ist unverändert. Angepasst ist nur die Darstellung: Schallsignale stehen als • (kurz) und — (lang) im Text, die Antworten erscheinen in zufälliger Reihenfolge, und die Abbildungen sind eigene Zeichnungen nach den Vorlagen der Kataloge.")
+        }
+        .listRowBackground(Theme.card)
+    }
+
     private var scopeNotes: [String] {
         var notes: [String] = []
         let missing = model.missingSections
@@ -148,6 +166,35 @@ struct SettingsView: View {
         }
         notes.append("Dein Lernfortschritt bleibt für alle Fragen gespeichert, auch wenn du die Auswahl änderst.")
         return notes
+    }
+}
+
+/// A row that opens a page on ELWIS in the browser.
+private struct SourceLink: View {
+    let title: String
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            HStack {
+                Label {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(title)
+                            .foregroundStyle(Theme.primaryText)
+                        Text("auf ELWIS")
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                } icon: {
+                    Image(systemName: "doc.text.fill")
+                        .foregroundStyle(Theme.accent)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right.square")
+                    .foregroundStyle(Theme.secondaryText)
+            }
+        }
+        .accessibilityHint("Öffnet die Seite im Browser")
     }
 }
 

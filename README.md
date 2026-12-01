@@ -122,6 +122,23 @@ Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grund
   Einstellungen führt sie der Vollständigkeit halber mit auf.
 - Standard ist „See + Binnen AMS“ ohne vorhandenen SBF, also alle Fragen beider Kataloge.
 
+## Quelle der Fragen
+
+Die Fragen und Antworten stammen aus den amtlichen Fragen- und Antwortenkatalogen für den
+Sportbootführerschein Binnen und See (Stand 1. August 2023) der Wasserstraßen- und
+Schifffahrtsverwaltung des Bundes, veröffentlicht auf [ELWIS](https://www.elwis.de). Laut den
+[Nutzungsbedingungen von ELWIS](https://www.elwis.de/DE/Service/Haftungsausschluss-und-Nutzungsbedingungen/Haftungsausschluss-und-Nutzungsbedingungen-node)
+dürfen die Inhalte auch kommerziell genutzt werden, solange der Inhalt unverändert bleibt und
+www.elwis.de als Quelle genannt wird. Die App nennt die Quelle deshalb
+
+- in den Einstellungen (Abschnitt „Quelle: www.elwis.de“ mit Links zu beiden Katalogen),
+- unter der Themenliste und
+- unter jeder Frage in der Lernrunde („Quelle: Fragenkatalog Binnen/See, www.elwis.de“).
+
+Der Wortlaut der Fragen und Antworten bleibt unverändert; eigene Erklärungen gehören in das Feld
+`explanation`. Für eine Veröffentlichung im App Store gehört die Quellenangabe auch in die
+App-Beschreibung.
+
 ## Prüfungssimulation
 
 Auf der Startseite unter **Prüfungssimulation**. Grundlage ist die Auswahl in den Einstellungen:

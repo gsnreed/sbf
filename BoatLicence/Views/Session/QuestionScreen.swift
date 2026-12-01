@@ -238,6 +238,8 @@ struct QuestionContent: View {
                 FeedbackCard(answer: answer, explanation: question.explanation)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+
+            SourceFootnote(question: question)
         }
     }
 
@@ -415,5 +417,21 @@ struct FeedbackCard: View {
             return "Gemeistert! Dreimal hintereinander richtig."
         }
         return "Von „\(answer.previousBin.title)“ nach „\(answer.newBin.title)“ verschoben."
+    }
+}
+
+/// "Quelle: Fragenkatalog Binnen, www.elwis.de" below a question; opens the catalogue on ELWIS.
+struct SourceFootnote: View {
+    let question: Question
+
+    var body: some View {
+        let catalogue = CatalogueSource.catalogue(for: question)
+        Link(destination: catalogue.url) {
+            Label("Quelle: \(catalogue.title), \(CatalogueSource.name)", systemImage: "arrow.up.right.square")
+                .font(.caption)
+                .foregroundStyle(Theme.secondaryText)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHint("Öffnet den amtlichen Fragenkatalog auf ELWIS")
     }
 }
