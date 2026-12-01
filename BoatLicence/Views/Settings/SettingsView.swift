@@ -137,7 +137,7 @@ struct SettingsView: View {
         let missing = model.missingSections
         if !missing.isEmpty {
             let names = missing.map(\.title).joined(separator: " und ")
-            notes.append("\(names) sind noch nicht in der App enthalten – die App deckt den Binnen-Fragenkatalog ab.")
+            notes.append("\(names) sind noch nicht in der App enthalten – die App enthält die Fragenkataloge Binnen und See (Multiple Choice).")
         }
         if case .exam(let requirement) = model.examOutcome, requirement.withoutMotor != nil,
            !model.allQuestions.contains(where: \.isMotorQuestion) {

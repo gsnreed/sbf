@@ -10,6 +10,7 @@ final class LicenceTests: XCTestCase {
         Question(id: "i1", number: 73, topic: "Spezifische Fragen Binnen", question: "?", answers: ["a", "b"], correctAnswer: 0),
         Question(id: "i2", number: 74, topic: "Spezifische Fragen Binnen", question: "?", answers: ["a", "b"], correctAnswer: 0, isMotorQuestion: true),
         Question(id: "s1", number: 254, topic: "Spezifische Fragen Segeln", question: "?", answers: ["a", "b"], correctAnswer: 0),
+        Question(id: "e1", number: 73, topic: "Spezifische Fragen See", question: "?", answers: ["a", "b"], correctAnswer: 0),
         Question(id: "x1", number: 301, topic: "Eigene Fragen", question: "?", answers: ["a", "b"], correctAnswer: 0),
     ]
 
@@ -54,14 +55,18 @@ final class LicenceTests: XCTestCase {
         }
         XCTAssertEqual(r.totalQuestions, 69)
         XCTAssertEqual(r.timeText, "60 + 45 Min.")
-        XCTAssertEqual(r.missingSections, [.see, .navigation])
+        XCTAssertEqual(r.missingSections, [.navigation])
         XCTAssertEqual(ExamTable.outcome(for: LicenceSelection(target: .binnenAM, owned: .seeBinnenSBefore2012)), .conversionOnly)
     }
 
     // MARK: Question pool
 
     func testDefaultSelectionUsesWholeCatalogue() {
-        XCTAssertEqual(LicenceSelection.default, LicenceSelection(target: .binnenAMS, owned: .none))
+        XCTAssertEqual(LicenceSelection.default, LicenceSelection(target: .seeBinnenAMS, owned: .none))
+        XCTAssertEqual(ids(.seeBinnenAMS, .none), Set(catalogue.map(\.id)))
+    }
+
+    func testBinnenAMSLeavesOutSee() {
         XCTAssertEqual(ids(.binnenAMS, .none), ["b1", "b2", "i1", "i2", "s1", "x1"])
     }
 
@@ -73,9 +78,10 @@ final class LicenceTests: XCTestCase {
         XCTAssertEqual(ids(.binnenAM, .binnenSBefore2012), ["b1", "b2", "x1"])
     }
 
-    func testSeeOnlyWithBinnenLicenceNeedsNothingFromTheCatalogue() {
-        XCTAssertEqual(ids(.see, .binnenAM), ["x1"])
-        XCTAssertEqual(ids(.see, .none), ["b1", "b2", "x1"])
+    func testSeeUsesBasicAndSeeQuestions() {
+        XCTAssertEqual(ids(.see, .none), ["b1", "b2", "e1", "x1"])
+        // With a Binnen licence only the See part (and navigation, not in the app) remains.
+        XCTAssertEqual(ids(.see, .binnenAM), ["e1", "x1"])
     }
 
     func testSailingOnlyLeavesOutMarkedEngineQuestions() {
@@ -84,7 +90,7 @@ final class LicenceTests: XCTestCase {
         // "21 ohne Motorfragen" without the basic part.
         XCTAssertEqual(ids(.binnenS, .see), ["i1", "s1", "x1"])
         // See + Binnen S: the separate Basis part keeps its engine questions.
-        XCTAssertEqual(ids(.seeBinnenS, .none), ["b1", "b2", "i1", "s1", "x1"])
+        XCTAssertEqual(ids(.seeBinnenS, .none), ["b1", "b2", "i1", "s1", "e1", "x1"])
     }
 
     func testConversionKeepsWholeCatalogue() {
@@ -95,7 +101,7 @@ final class LicenceTests: XCTestCase {
 
     func testChangingTargetUpdatesPoolAndResetsInvalidOwned() {
         let model = AppModel(questions: catalogue, progress: ProgressManager(store: InMemoryProgressStore()))
-        XCTAssertEqual(model.questions.count, 6)
+        XCTAssertEqual(model.questions.count, 7)
 
         model.setTarget(.binnenAM)
         model.setOwned(.binnenSBefore2012)
@@ -108,7 +114,7 @@ final class LicenceTests: XCTestCase {
         XCTAssertTrue(model.missingSections.isEmpty)
 
         model.setTarget(.see)
-        XCTAssertEqual(model.missingSections, [.see, .navigation])
+        XCTAssertEqual(model.missingSections, [.navigation])
     }
 
     func testLicenceIsPersistedAndSurvivesReset() {

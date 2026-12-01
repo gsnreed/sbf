@@ -75,8 +75,8 @@ struct LicenceSelection: Codable, Equatable {
     var target: TargetLicence
     var owned: OwnedLicence
 
-    /// Without a choice the whole catalogue (Basis, Binnen, Segeln) is relevant.
-    static let `default` = LicenceSelection(target: .binnenAMS, owned: .none)
+    /// Without a choice the whole catalogue (Basis, See, Binnen, Segeln) is relevant.
+    static let `default` = LicenceSelection(target: .seeBinnenAMS, owned: .none)
 }
 
 /// A column of the exam overview.
@@ -101,20 +101,23 @@ enum ExamSection: String, CaseIterable, Identifiable {
         case .basis: return .basis
         case .binnen: return .binnen
         case .segeln: return .segeln
-        case .see, .navigation: return nil
+        case .see: return .see
+        case .navigation: return nil
         }
     }
 }
 
-/// The three parts of the bundled catalogue (SBF Binnen), recognised by their topic names.
+/// The parts of the bundled catalogues (SBF Binnen and SBF See), recognised by their topic names.
+/// The Basisfragen are identical in both catalogues and exist only once.
 enum CatalogPart: String, CaseIterable {
-    case basis, binnen, segeln
+    case basis, binnen, segeln, see
 
     static func part(forTopic topic: String) -> CatalogPart? {
         let name = topic.lowercased()
         if name.contains("basis") { return .basis }
         if name.contains("segeln") { return .segeln }
         if name.contains("binnen") { return .binnen }
+        if name.contains("fragen see") || name == "see" { return .see }
         return nil
     }
 }
@@ -157,6 +160,7 @@ struct ExamRequirement: Equatable {
         switch part {
         case .binnen, .segeln: return true
         case .basis: return withoutMotorIncludesBasis
+        case .see: return false
         }
     }
 }

@@ -30,14 +30,20 @@ neue Dateien einfach in die Ordner legen, in Xcode muss nichts hinzugefügt werd
 
 ## Fragenkatalog
 
-Die App enthält den amtlichen **Fragen- und Antwortenkatalog für den Sportbootführerschein Binnen**
-(ELWIS, gültig ab 01. August 2023) mit allen 300 Fragen in drei Themen:
+Die App enthält die amtlichen **Fragen- und Antwortenkataloge für den Sportbootführerschein Binnen
+und See** (ELWIS, gültig ab 01. August 2023) – insgesamt 513 Multiple-Choice-Fragen in vier Themen:
 
-| Thema | Fragen |
-|---|---|
-| Basisfragen | 1–72 |
-| Spezifische Fragen Binnen | 73–253 |
-| Spezifische Fragen Segeln | 254–300 |
+| Thema | Fragen | IDs |
+|---|---|---|
+| Basisfragen (in beiden Katalogen identisch) | 1–72 | `sbf-001` … `sbf-072` |
+| Spezifische Fragen Binnen | 73–253 | `sbf-073` … `sbf-253` |
+| Spezifische Fragen Segeln | 254–300 | `sbf-254` … `sbf-300` |
+| Spezifische Fragen See | 73–285 | `see-073` … `see-285` |
+
+Die Nummern sind die amtlichen Nummern des jeweiligen Katalogs; deshalb gibt es z. B. eine Frage 107
+bei Binnen und eine bei See (die App zeigt dazu das Thema an). Die **Navigationsaufgaben** des
+See-Katalogs (286–300, Kartenarbeit auf der Übungskarte D49) sind kein Multiple Choice und noch nicht
+in der App.
 
 Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 
@@ -78,9 +84,10 @@ IDs) werden übersprungen, statt die App lahmzulegen; die Statistik zeigt an, wi
 
 ### Bilder
 
-65 Fragen haben eine Abbildung. Alle sind als Vektorgrafiken (SVG) im Asset-Katalog
+Die 65 Abbildungen des Binnen-Katalogs sind als Vektorgrafiken (SVG) im Asset-Katalog
 `BoatLicence/Resources/Assets.xcassets` angelegt; das Feld `image` enthält den Namen des
-Image Sets, z. B. `frage_017`. Eine Übersicht mit Fragetext und richtiger Antwort steht in der
+Image Sets, z. B. `frage_017`. Die 58 Abbildungen der See-Fragen heißen `see_frage_NNN` und werden
+vorerst als Vorlage aus dem PDF angezeigt (farbig, `QuestionImages/Vorlagen/`). Eine Übersicht mit Fragetext und richtiger Antwort steht in der
 **[Bilder-Checkliste](Bilder-Checkliste.md)**.
 
 **Bild ersetzen oder neu hinzufügen (empfohlen: Vektorgrafik):**
@@ -111,9 +118,9 @@ Sportbootführerschein du machen möchtest und welchen du bereits besitzt. Grund
   (Umschreibung bei der DSV-Zentrale).
 - Lernfächer, Lernmodi, Themen, Suche und Statistik verwenden nur die Fragen, die du brauchst
   (z. B. ohne Segelfragen bei Binnen AM). Der Lernfortschritt aller Fragen bleibt gespeichert.
-- Spezifische Fragen See und Navigationsaufgaben sind (noch) nicht in der App; wird für dein Ziel
-  etwas davon gebraucht, weist die Startseite darauf hin.
-- Standard ist Binnen AMS ohne vorhandenen SBF, also der vollständige Binnen-Fragenkatalog.
+- Die Navigationsaufgaben (Kartenarbeit) sind (noch) nicht in der App; werden sie für dein Ziel
+  gebraucht, weist die Startseite darauf hin.
+- Standard ist „See + Binnen AMS“ ohne vorhandenen SBF, also alle Fragen beider Kataloge.
 
 ## Lernsystem
 
@@ -155,7 +162,7 @@ BoatLicence/
                   ProgressManager, LearningStatistics, LearningSession, AppModel
   Theme/          Farben, Wellen und wiederverwendbare UI-Komponenten
   Views/          Startseite, Themen (inkl. Suche und Merkliste), Lernrunde, Statistik, Einstellungen
-  Resources/      questions.json (300 Fragen), Assets.xcassets (inkl. 65 Fragen-Bilder als SVG)
+  Resources/      questions.json (513 Fragen), Assets.xcassets (65 Binnen-Bilder als SVG), QuestionImages/Vorlagen/ (58 See-Bilder aus dem PDF)
 BoatLicenceTests/ Unit-Tests für Fächer, Speicherung, Laden, Modi, Lernrunden und Statistik
 ```
 
