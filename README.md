@@ -75,7 +75,7 @@ Die Fragen liegen in **`BoatLicence/Resources/questions.json`**:
 | `correctAnswer` | ja | Index ab 0 (0–3). |
 | `number` | nein | Wird angezeigt und ist durchsuchbar. Standard: Position in der Datei. |
 | `topic` | nein | Standard: „Allgemein“. Themen erscheinen in der Reihenfolge ihres ersten Vorkommens. |
-| `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). |
+| `explanation` | nein | Optionale Erklärung nach dem Antworten (`null` = keine). Wird angezeigt, sobald die Rückmeldungskarte unter der Frage wieder eingeschaltet ist (in `QuestionScreen.swift` auskommentiert). |
 | `image` | nein | Bildname, siehe unten (`null` = kein Bild). |
 | `motor` | nein | `true` kennzeichnet eine Motorfrage. Für Binnen S („ohne Motorfragen“) werden solche Fragen ausgeblendet. Der amtliche Katalog kennzeichnet sie nicht; die 33 gekennzeichneten Fragen sind eine eigene Einordnung, siehe [Motorfragen](Motorfragen.md). Standard ist `false`. |
 

@@ -234,10 +234,13 @@ struct QuestionContent: View {
             }
             .allowsHitTesting(answer == nil)
 
-            if let answer {
-                FeedbackCard(answer: answer, explanation: question.explanation)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
+            // Feedback card ("Richtig!" / "Leider falsch" and the bin change) switched off for now;
+            // the answer buttons still show right and wrong. Remove the comment to bring it back.
+            // Note: it also shows `question.explanation`, should explanations be added later.
+            // if let answer {
+            //     FeedbackCard(answer: answer, explanation: question.explanation)
+            //         .transition(.move(edge: .bottom).combined(with: .opacity))
+            // }
 
             SourceFootnote(question: question)
         }
